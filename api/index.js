@@ -1367,7 +1367,7 @@ export default async function handler(req, res) {
       ]);
     }
 
-    // 19. Company Duties: GET /api/duties
+    // 19. Company Duties: GET /api/duties, POST /api/duties/start, POST /api/duties/end
     if (pathname === '/api/duties' && method === 'GET') {
       try {
         const q = await db.query('SELECT * FROM company_duties ORDER BY created_at DESC LIMIT 100');
@@ -1376,19 +1376,66 @@ export default async function handler(req, res) {
         return res.status(200).json([]);
       }
     }
+    if (pathname === '/api/duties/start' && method === 'POST') {
+      const body = await parseBody(req);
+      const authHeader = String(req.headers?.authorization || '');
+      const payload = verifyTokenPayload(authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '');
+      const driverId = body.driver_id || payload?.id || crypto.randomUUID();
+      const id = crypto.randomUUID();
+      const dutyCode = `DTY-${Date.now().toString().slice(-6)}`;
+      try {
+        const q = await db.query(
+          `INSERT INTO company_duties (id, duty_code, driver_id, driver_name, company_name, external_trip_id, vehicle_reg, start_km, status, duty_date, login_time, created_at)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'ON_DUTY', CURRENT_DATE::text, NOW()::text, NOW()) RETURNING *`,
+          [id, dutyCode, driverId, body.driver_name || 'SJT Driver', body.company_name || 'SJT Corporate', body.external_trip_id || 'Shift 1', body.vehicle_reg || 'KA04AF2564', Number(body.start_km) || 0]
+        );
+        return res.status(201).json(q.rows[0]);
+      } catch (err) {
+        return res.status(500).json({ error: err.message });
+      }
+    }
+    if (pathname === '/api/duties/end' && method === 'POST') {
+      const body = await parseBody(req);
+      const endKmVal = Number(body.end_km) || 0;
+      try {
+        const existing = (await db.query('SELECT * FROM company_duties WHERE id::text = $1 LIMIT 1', [String(body.duty_id || '')])).rows[0];
+        if (!existing) return res.status(404).json({ error: 'Duty record not found' });
+        const dailyKm = Math.max(0, endKmVal - Number(existing.start_km || 0));
+        const q = await db.query(
+          `UPDATE company_duties SET end_km = $1, daily_km = $2, toll_parking_allowance = $3, food_allowance = $4, status = 'SUBMITTED', logout_time = NOW()::text WHERE id = $5 RETURNING *`,
+          [endKmVal, dailyKm, Number(body.toll_parking) || 0, Number(body.food_allowance) || 0, existing.id]
+        );
+        return res.status(200).json(q.rows[0]);
+      } catch (err) {
+        return res.status(500).json({ error: err.message });
+      }
+    }
 
     // 20. Driver Availability: GET or PUT /api/driver/availability
     if (pathname === '/api/driver/availability') {
+      const authHeader = String(req.headers?.authorization || '');
+      const payload = verifyTokenPayload(authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '');
       if (method === 'PUT') {
         const body = await parseBody(req);
         const nextOnline = body.is_online !== undefined ? Boolean(body.is_online) : (body.isOnline !== undefined ? Boolean(body.isOnline) : true);
+        const area = body.service_area || 'Bengaluru Commercial Belt';
+        if (payload?.id) {
+          await db.query('UPDATE users SET is_online = $1, service_area = $2 WHERE id::text = $3', [nextOnline, area, String(payload.id)]).catch(() => {});
+        }
         return res.status(200).json({
           success: true,
           is_online: nextOnline,
           isOnline: nextOnline,
           status: nextOnline ? 'AVAILABLE' : 'OFFLINE',
-          service_area: body.service_area || 'Bengaluru Commercial Belt'
+          service_area: area
         });
+      }
+      if (payload?.id) {
+        const uRes = await db.query('SELECT is_online, service_area FROM users WHERE id::text = $1 LIMIT 1', [String(payload.id)]).catch(() => ({ rows: [] }));
+        if (uRes.rows[0]) {
+          const on = Boolean(uRes.rows[0].is_online);
+          return res.status(200).json({ success: true, is_online: on, isOnline: on, status: on ? 'AVAILABLE' : 'OFFLINE', service_area: uRes.rows[0].service_area || '' });
+        }
       }
       return res.status(200).json({ success: true, is_online: false, isOnline: false, status: 'OFFLINE' });
     }
@@ -1514,6 +1561,29 @@ export default async function handler(req, res) {
         },
         kyc: kycRow
       });
+    }
+
+    // 20c2. Auth Me & Logout
+    if (pathname === '/api/auth/me' && method === 'GET') {
+      const authHeader = String(req.headers?.authorization || '');
+      const payload = verifyTokenPayload(authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '');
+      if (!payload?.id) return res.status(401).json({ error: 'Unauthorized' });
+      const uRes = await db.query('SELECT id, email, name, phone, role, assigned_vehicle, duty_mode, kyc_status FROM users WHERE id::text = $1 LIMIT 1', [String(payload.id)]);
+      const u = uRes.rows[0];
+      if (!u) return res.status(401).json({ error: 'Session invalid' });
+      let kycRow = null;
+      if (u.role === 'DRIVER') {
+        const uDigits = String(u.phone || '').replace(/\D/g, '').slice(-10);
+        const kRes = await db.query(
+          `SELECT * FROM driver_kyc WHERE driver_id::text = $1 OR LOWER(driver_email) = LOWER($2) OR ($3 <> '' AND REPLACE(driver_phone, ' ', '') LIKE '%' || $3) ORDER BY submitted_at DESC LIMIT 1`,
+          [String(u.id), String(u.email), uDigits]
+        );
+        kycRow = normalizeKycRecord(kRes.rows[0] || null);
+      }
+      return res.status(200).json({ user: u, kyc: kycRow });
+    }
+    if (pathname === '/api/auth/logout' && method === 'POST') {
+      return res.status(200).json({ success: true });
     }
 
     // 20d. Driver KYC Status: GET /api/driver/kyc-status
