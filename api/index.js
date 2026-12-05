@@ -72,9 +72,9 @@ function parseLocationDetails(row) {
       exactAddress = doorstepMatch[1].trim();
     }
     const gpsMatch = notes.match(/📍\s*GPS(?:\s*Pin)?:\s*([0-9.-]+)\s*,\s*([0-9.-]+)/i) ||
-                     notes.match(/query=([0-9.-]+)%2C([0-9.-]+)/i) ||
-                     notes.match(/query=([0-9.-]+),([0-9.-]+)/i) ||
-                     notes.match(/destination=([0-9.-]+),([0-9.-]+)/i);
+      notes.match(/query=([0-9.-]+)%2C([0-9.-]+)/i) ||
+      notes.match(/query=([0-9.-]+),([0-9.-]+)/i) ||
+      notes.match(/destination=([0-9.-]+),([0-9.-]+)/i);
     if (gpsMatch && (pickupLat === null || pickupLng === null)) {
       pickupLat = parseFloat(gpsMatch[1]);
       pickupLng = parseFloat(gpsMatch[2]);
@@ -580,9 +580,9 @@ function extractLocationKeyServerless(text) {
 function isAirportLoc(text) {
   const clean = String(text || '').toLowerCase();
   return clean.includes('airport') || clean.includes('kempegowda') || clean.includes('blr') ||
-         clean.includes('kia') || clean.includes('bial') || clean.includes('terminal 1') ||
-         clean.includes('terminal 2') || clean.includes('t1') || clean.includes('t2') ||
-         clean.includes('devanahalli');
+    clean.includes('kia') || clean.includes('bial') || clean.includes('terminal 1') ||
+    clean.includes('terminal 2') || clean.includes('t1') || clean.includes('t2') ||
+    clean.includes('devanahalli');
 }
 
 function calculateRouteServerless(pickup, destination, tripType) {
@@ -613,22 +613,22 @@ function calculateRouteServerless(pickup, destination, tripType) {
       const R = 6371;
       const dLat = (c2.lat - c1.lat) * Math.PI / 180;
       const dLon = (c2.lng - c1.lng) * Math.PI / 180;
-      const a = Math.sin(dLat/2)**2 + Math.cos(c1.lat*Math.PI/180) * Math.cos(c2.lat*Math.PI/180) * Math.sin(dLon/2)**2;
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(c1.lat * Math.PI / 180) * Math.cos(c2.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       const airKm = R * c;
       const factor = airKm < 25 ? 1.38 : (airKm < 150 ? 1.24 : (airKm < 500 ? 1.26 : 1.28));
       const roadKm = Math.max(5, Math.round(airKm * factor));
       const isOutstation = roadKm > 45 || normTripType === 'OUTSTATION' || normTripType === 'ROUND_TRIP';
       const durSecs = isOutstation ? Math.round((roadKm / 55) * 3600) : Math.round((roadKm / 20) * 3600);
       const durMins = Math.round(durSecs / 60);
-      const durationText = durMins >= 60 
+      const durationText = durMins >= 60
         ? `~${Math.floor(durMins / 60)} hr ${durMins % 60 ? (durMins % 60) + ' mins' : ''}`.trim()
         : `~${durMins} mins`;
       const isMysore = k1.includes('mysor') || k2.includes('mysor');
       const isRameshwaram = k1.includes('rameshwar') || k2.includes('rameshwar') || k1.includes('rameswar') || k2.includes('rameswar');
       const routeVia = isRameshwaram
         ? 'via NH 44 (Salem - Madurai) & NH 87 (Pamban Bridge)'
-        : isOutstation 
+        : isOutstation
           ? (isMysore ? 'via Bengaluru-Mysuru Expressway (NH 275)' : 'via National & State Highway Corridors')
           : (roadKm >= 15 ? 'via Outer Ring Rd & City Corridors' : 'via City Arterial Roads');
 
@@ -804,7 +804,7 @@ function calculateDaysServerless(startDate, endDate) {
 function calculateFareQuoteServerless(input) {
   const normTripType = String(input.tripType || '').toUpperCase();
   const inputDistance = Number(input.distance_km || input.distanceKm || 0);
-  
+
   let route = calculateRouteServerless(input.pickup, input.destination, input.tripType);
   if (inputDistance > 0) {
     route = {
@@ -1068,7 +1068,7 @@ export default async function handler(req, res) {
     }
 
     // 6. Driver Accept Ride: POST /api/driver/available-bookings/:id/accept OR POST /api/bookings/:id/accept-ride
-    const isDriverAccept = 
+    const isDriverAccept =
       (pathname.startsWith('/api/driver/available-bookings/') && pathname.endsWith('/accept') && method === 'POST') ||
       (pathname.startsWith('/api/bookings/') && pathname.endsWith('/accept-ride') && method === 'POST');
 
@@ -1238,7 +1238,7 @@ export default async function handler(req, res) {
         const q = await db.query('SELECT * FROM bookings WHERE id::text = $1 OR booking_code = $1 LIMIT 1', [id]);
         if (q.rows.length === 0) return res.status(404).json({ error: 'Booking not found' });
         const b = formatBooking(q.rows[0]);
-      return res.status(200).json({ success: true, booking: b, ...b });
+        return res.status(200).json({ success: true, booking: b, ...b });
       }
     }
 
@@ -1333,7 +1333,7 @@ export default async function handler(req, res) {
       try {
         const q = await db.query('SELECT * FROM vehicles ORDER BY id');
         if (q.rows.length > 0) return res.status(200).json(q.rows);
-      } catch (_) {}
+      } catch (_) { }
       return res.status(200).json([
         { id: 'etios', name: 'Toyota Etios / Sedan', category: 'Sedans', seats: 4, ac: true, ratePerKm: 12, ratePerDay: 2200 },
         { id: 'ertiga', name: 'Maruti Ertiga (6+1 Seater)', category: 'MUV', seats: 6, ac: true, ratePerKm: 16, ratePerDay: 3200 },
@@ -1345,32 +1345,48 @@ export default async function handler(req, res) {
     // 18. Drivers: GET /api/drivers
     if (pathname === '/api/drivers' && method === 'GET') {
       try {
-        const q = await db.query("SELECT id, name, email, phone, role FROM users WHERE role = 'DRIVER'");
-        if (q.rows.length > 0) {
-          return res.status(200).json(q.rows.map(d => ({
-            id: String(d.id),
-            name: d.name,
-            phone: d.phone,
-            email: d.email,
-            status: 'AVAILABLE',
-            isOnline: true,
-            assignedVehicleReg: 'KA 05 AB 1234',
-            rating: 5.0,
-            experienceYears: 8
-          })));
+        const [uRes, kRes] = await Promise.all([
+          db.query("SELECT id, name, email, phone, role, assigned_vehicle, duty_mode, is_online, service_area, status, kyc_status FROM users WHERE role = 'DRIVER'"),
+          db.query('SELECT driver_id, driver_email, driver_phone, assigned_vehicle_reg, vehicle_reg, experience_years, kyc_status, vehicle_details FROM driver_kyc ORDER BY submitted_at DESC')
+        ]);
+        if (uRes.rows.length > 0) {
+          return res.status(200).json(uRes.rows.map(d => {
+            const dDigits = String(d.phone || '').replace(/\D/g, '').slice(-10);
+            const kyc = kRes.rows.find(k =>
+              String(k.driver_id) === String(d.id) ||
+              (d.email && k.driver_email && String(k.driver_email).toLowerCase() === String(d.email).toLowerCase()) ||
+              (dDigits.length >= 10 && String(k.driver_phone || '').replace(/\D/g, '').slice(-10) === dDigits)
+            );
+            return {
+              id: String(d.id),
+              name: d.name,
+              phone: d.phone,
+              email: d.email,
+              driverMode: d.duty_mode || kyc?.vehicle_details?.duty_mode || 'OFF_DUTY',
+              status: d.status || 'AVAILABLE',
+              isOnline: Boolean(d.is_online),
+              serviceArea: d.service_area || '',
+              assignedVehicleReg: d.assigned_vehicle || kyc?.assigned_vehicle_reg || kyc?.vehicle_reg || 'Not Assigned',
+              rating: 4.9,
+              experienceYears: kyc?.experience_years ? Number(kyc.experience_years) : 0,
+              kycStatus: kyc?.kyc_status || d.kyc_status || 'NOT_SUBMITTED'
+            };
+          }));
         }
-      } catch (_) {}
-      return res.status(200).json([
-        { id: 'drv_ramesh', name: 'Ramesh Kumar', phone: '+91 97259 85286', email: 'ramesh.driver@sjttravels.com', status: 'AVAILABLE', isOnline: true, assignedVehicleReg: 'KA 05 AB 1234', rating: 5.0, experienceYears: 9 },
-        { id: 'drv_suresh', name: 'Suresh Gowda', phone: '+91 98451 22334', email: 'suresh.driver@sjttravels.com', status: 'AVAILABLE', isOnline: true, assignedVehicleReg: 'KA 04 MP 5678', rating: 4.9, experienceYears: 7 },
-        { id: 'drv_manjunath', name: 'Manjunath R', phone: '+91 98801 44556', email: 'manju.driver@sjttravels.com', status: 'AVAILABLE', isOnline: true, assignedVehicleReg: 'KA 01 AE 9999', rating: 4.8, experienceYears: 11 }
-      ]);
+      } catch (_) { }
+      return res.status(200).json([]);
     }
 
     // 19. Company Duties: GET /api/duties, POST /api/duties/start, POST /api/duties/end
+    const formatIstDt = (d = new Date()) => new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', hour12: true
+    }).format(d);
+    const istDateOnly = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
+
     if (pathname === '/api/duties' && method === 'GET') {
       try {
-        const q = await db.query('SELECT * FROM company_duties ORDER BY created_at DESC LIMIT 100');
+        const q = await db.query('SELECT * FROM company_duties ORDER BY created_at DESC LIMIT 200');
         return res.status(200).json(q.rows);
       } catch (_) {
         return res.status(200).json([]);
@@ -1381,34 +1397,74 @@ export default async function handler(req, res) {
       const authHeader = String(req.headers?.authorization || '');
       const payload = verifyTokenPayload(authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '');
       const driverId = body.driver_id || payload?.id || crypto.randomUUID();
+      const companyName = String(body.company_name || body.companyName || '').trim();
+      const shiftName = String(body.shift_name || body.shiftName || 'Shift 1').trim().slice(0, 50);
+      const pickupLocation = String(body.pickup_location || body.pickupLocation || '').trim();
+      const destinationLocation = String(body.destination_location || body.destinationLocation || '').trim();
+      const startKmNum = Number(body.start_km ?? body.startKm ?? 0);
+      const externalTripId = String(body.external_trip_id || body.trip_id || body.tripId || body.externalTripId || '').trim() || `${shiftName} · ${companyName || 'Corporate'}`;
+      const routeDetails = body.route_details || body.routeDetails || `[${shiftName}] ${companyName} | ${pickupLocation} -> ${destinationLocation}`;
       const id = crypto.randomUUID();
-      const dutyCode = `DTY-${Date.now().toString().slice(-6)}`;
+      const dutyCode = `DUTY-${Math.floor(1000 + Math.random() * 9000)}`;
+      const now = new Date();
       try {
+        await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS shift_name TEXT').catch(() => {});
+        await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS external_trip_id TEXT').catch(() => {});
         const q = await db.query(
-          `INSERT INTO company_duties (id, duty_code, driver_id, driver_name, company_name, external_trip_id, vehicle_reg, start_km, status, duty_date, login_time, created_at)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'ON_DUTY', CURRENT_DATE::text, NOW()::text, NOW()) RETURNING *`,
-          [id, dutyCode, driverId, body.driver_name || 'SJT Driver', body.company_name || 'SJT Corporate', body.external_trip_id || 'Shift 1', body.vehicle_reg || 'KA04AF2564', Number(body.start_km) || 0]
+          `INSERT INTO company_duties (
+             id, duty_code, shift_name, driver_id, driver_name, company_name, external_trip_id,
+             pickup_location, destination_location, route_details, vehicle_reg, start_km,
+             status, duty_date, login_time, created_at
+           ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'ON_DUTY',$13,$14,NOW()) RETURNING *`,
+          [
+            id, dutyCode, shiftName, String(driverId), body.driver_name || payload?.name || 'SJT Driver', companyName || 'SJT Corporate',
+            externalTripId, pickupLocation, destinationLocation, routeDetails, body.vehicle_reg || 'KA04AF2564',
+            startKmNum, istDateOnly(now), formatIstDt(now)
+          ]
         );
-        return res.status(201).json(q.rows[0]);
+        return res.status(201).json({
+          message: 'Duty shift started successfully. Odometer logging is active.',
+          duty: q.rows[0],
+          ...q.rows[0]
+        });
       } catch (err) {
         return res.status(500).json({ error: err.message });
       }
     }
     if (pathname === '/api/duties/end' && method === 'POST') {
       const body = await parseBody(req);
-      const endKmVal = Number(body.end_km) || 0;
+      const endKmVal = Number(body.end_km ?? body.endKm ?? 0);
       try {
-        const existing = (await db.query('SELECT * FROM company_duties WHERE id::text = $1 LIMIT 1', [String(body.duty_id || '')])).rows[0];
+        const existing = (await db.query('SELECT * FROM company_duties WHERE id::text = $1 OR duty_code = $1 LIMIT 1', [String(body.duty_id || '')])).rows[0];
         if (!existing) return res.status(404).json({ error: 'Duty record not found' });
         const dailyKm = Math.max(0, endKmVal - Number(existing.start_km || 0));
         const q = await db.query(
-          `UPDATE company_duties SET end_km = $1, daily_km = $2, toll_parking_allowance = $3, food_allowance = $4, status = 'SUBMITTED', logout_time = NOW()::text WHERE id = $5 RETURNING *`,
-          [endKmVal, dailyKm, Number(body.toll_parking) || 0, Number(body.food_allowance) || 0, existing.id]
+          `UPDATE company_duties SET end_km = $1, daily_km = $2, toll_parking_allowance = $3, food_allowance = $4, status = 'SUBMITTED', logout_time = $5 WHERE id = $6 RETURNING *`,
+          [endKmVal, dailyKm, Number(body.toll_parking ?? body.tollParking ?? 0) || 0, Number(body.food_allowance ?? body.foodAllowance ?? 0) || 0, formatIstDt(new Date()), existing.id]
         );
-        return res.status(200).json(q.rows[0]);
+        return res.status(200).json({
+          message: 'Duty completed and logged successfully.',
+          duty: q.rows[0],
+          ...q.rows[0]
+        });
       } catch (err) {
         return res.status(500).json({ error: err.message });
       }
+    }
+
+    // 19b. Corporate Client Companies: GET /api/companies
+    if (pathname === '/api/companies' && method === 'GET') {
+      try {
+        const q = await db.query('SELECT * FROM companies ORDER BY created_at DESC, name ASC');
+        return res.status(200).json(q.rows);
+      } catch (_) {}
+      return res.status(200).json([
+        { id: 'comp-infosys', name: 'Infosys Limited', client_type: 'CORPORATE' },
+        { id: 'comp-janani', name: 'JANANI TOURS AND TRAVELS PRIVETE LIMITED', client_type: 'CORPORATE' },
+        { id: 'comp-kridl', name: 'KRIDL BBMP BANGALORE', client_type: 'CORPORATE' },
+        { id: 'comp-wipro', name: 'Wipro Technologies', client_type: 'CORPORATE' },
+        { id: 'comp-amazon', name: 'Amazon Development Centre India', client_type: 'CORPORATE' }
+      ]);
     }
 
     // 20. Driver Availability: GET or PUT /api/driver/availability
@@ -1420,7 +1476,7 @@ export default async function handler(req, res) {
         const nextOnline = body.is_online !== undefined ? Boolean(body.is_online) : (body.isOnline !== undefined ? Boolean(body.isOnline) : true);
         const area = body.service_area || 'Bengaluru Commercial Belt';
         if (payload?.id) {
-          await db.query('UPDATE users SET is_online = $1, service_area = $2 WHERE id::text = $3', [nextOnline, area, String(payload.id)]).catch(() => {});
+          await db.query('UPDATE users SET is_online = $1, service_area = $2 WHERE id::text = $3', [nextOnline, area, String(payload.id)]).catch(() => { });
         }
         return res.status(200).json({
           success: true,
@@ -1678,10 +1734,26 @@ export default async function handler(req, res) {
       const body = await parseBody(req);
       const isValidUuid = (str) => Boolean(str && typeof str === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str));
       const kycId = isValidUuid(body.id) ? body.id : crypto.randomUUID();
-      const driverId = isValidUuid(body.driver_id) ? body.driver_id : crypto.randomUUID();
       const driverName = body.driver_name || body.name || 'Registered Driver';
       const driverPhone = body.driver_phone || body.phone || '';
-      const driverEmail = body.driver_email || body.email || (driverPhone ? `driver.${driverPhone.replace(/\D/g, '')}@sjttravels.com` : '');
+      const phoneDigits = String(driverPhone || '').replace(/\D/g, '').slice(-10);
+      const driverEmail = String(body.driver_email || body.email || (phoneDigits ? `driver.91${phoneDigits}@sjttravels.com` : '')).trim().toLowerCase();
+
+      // Resolve target driver user record from users table so KYC always links to the real driver
+      let matchedUser = null;
+      try {
+        const uQ = await db.query(
+          `SELECT id FROM users WHERE role = 'DRIVER' AND (
+             ($1 <> '' AND id::text = $1)
+             OR ($2 <> '' AND LOWER(email) = $2)
+             OR ($3 <> '' AND REGEXP_REPLACE(COALESCE(phone, ''), '\\D', '', 'g') LIKE '%' || $3)
+           ) LIMIT 1`,
+          [isValidUuid(body.driver_id) ? String(body.driver_id) : '', driverEmail, phoneDigits]
+        );
+        matchedUser = uQ.rows[0] || null;
+      } catch { }
+
+      const driverId = matchedUser?.id || (isValidUuid(body.driver_id) ? body.driver_id : crypto.randomUUID());
       const vehicleReg = body.vehicle_reg || '';
       const aadharNumber = body.aadhaar_number || body.aadhar_number || body.aadhaar || '';
       const vehiclePref = body.vehicle_preference || body.vehicle_type || 'Commercial Fleet';
@@ -1727,30 +1799,36 @@ export default async function handler(req, res) {
       const liveFaceUrl = faceDocObj?.data || docsObj.passport_photo?.data || null;
       const licenseDocUrl = docsObj.dl?.data || null;
 
+      let savedRow = null;
       try {
         const existing = await db.query(
-          'SELECT id FROM driver_kyc WHERE driver_id::text = $1 OR LOWER(driver_email) = LOWER($2) LIMIT 1',
-          [String(driverId), String(driverEmail)]
+          `SELECT id FROM driver_kyc
+           WHERE driver_id::text = $1
+              OR ($2 <> '' AND LOWER(driver_email) = LOWER($2))
+              OR ($3 <> '' AND REGEXP_REPLACE(COALESCE(driver_phone, ''), '\\D', '', 'g') LIKE '%' || $3)
+           LIMIT 1`,
+          [String(driverId), String(driverEmail), phoneDigits]
         );
         if (existing.rows[0]) {
-          await db.query(`
+          const upd = await db.query(`
             UPDATE driver_kyc SET
-              driver_name = $1, driver_phone = $2, license_number = $3,
-              aadhar_number = $4, pan_number = $5, experience_years = $6, address = $7,
-              vehicle_reg = $8, vehicle_type = $9,
-              documents = $10::jsonb, vehicle_details = $11::jsonb,
-              face_document = $12::jsonb, live_face_photo_url = COALESCE($13, live_face_photo_url),
-              license_doc_url = COALESCE($14, license_doc_url),
+              driver_id = $1, driver_name = $2, driver_phone = $3, driver_email = $4, license_number = $5,
+              aadhar_number = $6, pan_number = $7, experience_years = $8, address = $9,
+              vehicle_reg = $10, vehicle_type = $11,
+              documents = $12::jsonb, vehicle_details = $13::jsonb,
+              face_document = $14::jsonb, live_face_photo_url = COALESCE($15, live_face_photo_url),
+              license_doc_url = COALESCE($16, license_doc_url),
               kyc_status = 'PENDING', submitted_at = NOW()
-            WHERE id = $15
+            WHERE id = $17 RETURNING *
           `, [
-            driverName, driverPhone, body.license_number || '',
+            driverId, driverName, driverPhone, driverEmail, body.license_number || '',
             aadharNumber, body.pan_number || '', Number(body.experience_years) || 0, body.address || '',
             vehicleReg, body.vehicle_type || 'Commercial Fleet',
             documentsJson, vehicleDetails, faceDocJson, liveFaceUrl, licenseDocUrl, existing.rows[0].id
           ]);
+          savedRow = upd.rows[0];
         } else {
-          await db.query(`
+          const ins = await db.query(`
             INSERT INTO driver_kyc (
               id, driver_id, driver_name, driver_phone, driver_email,
               license_number, aadhar_number, pan_number, experience_years, address,
@@ -1758,18 +1836,19 @@ export default async function handler(req, res) {
               documents, vehicle_details, face_document, live_face_photo_url, license_doc_url,
               kyc_status, submitted_at
             ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14::jsonb, $15::jsonb, $16::jsonb, $17, $18, 'PENDING', NOW())
+            RETURNING *
           `, [
             kycId, driverId, driverName, driverPhone, driverEmail,
             body.license_number || '', aadharNumber, body.pan_number || '', Number(body.experience_years) || 0, body.address || '',
             vehiclePref, vehicleReg, body.vehicle_type || 'Commercial Fleet',
             documentsJson, vehicleDetails, faceDocJson, liveFaceUrl, licenseDocUrl
           ]);
+          savedRow = ins.rows[0];
         }
 
-        const phoneDigits = String(driverPhone || '').replace(/\D/g, '').slice(-10);
         await db.query(
           `UPDATE users SET kyc_status = $1, assigned_vehicle = COALESCE(NULLIF($2, ''), assigned_vehicle), duty_mode = $3
-           WHERE id::text = $4 OR LOWER(email) = LOWER($5) OR ($6 <> '' AND REPLACE(phone, ' ', '') LIKE '%' || $6)`,
+           WHERE id::text = $4 OR LOWER(email) = LOWER($5) OR ($6 <> '' AND REGEXP_REPLACE(COALESCE(phone, ''), '\\D', '', 'g') LIKE '%' || $6)`,
           ['PENDING', vehicleReg, dutyMode, String(driverId), String(driverEmail), phoneDigits]
         );
       } catch (err) {
@@ -1779,7 +1858,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         success: true,
         message: 'Driver induction dossier submitted successfully for admin review.',
-        kyc: normalizeKycRecord({
+        kyc: normalizeKycRecord(savedRow || {
           id: kycId,
           driver_id: driverId,
           driver_name: driverName,
@@ -1799,11 +1878,51 @@ export default async function handler(req, res) {
 
     // 22. Admin KYC Requests: GET /api/admin/kyc-requests
     if (pathname === '/api/admin/kyc-requests' && method === 'GET') {
+      const qs = new URLSearchParams(search || '');
+      const lite = qs.get('lite') === '1' || qs.get('lite') === 'true';
       try {
+        if (lite) {
+          const q = await db.query(`
+            SELECT id, driver_id, driver_name, driver_phone, driver_email, license_number, badge_number, aadhar_number, pan_number,
+                   vehicle_preference, experience_years, address, vehicle_reg, vehicle_type, vehicle_details, face_verified, govt_verified,
+                   rto_dl_status, uidai_aadhar_status, police_clearance_status, kyc_status, rejection_reason, assigned_vehicle_reg,
+                   reviewed_by, submitted_at, verified_at, live_face_photo_url, license_doc_url,
+                   CASE WHEN jsonb_typeof(documents) = 'object' AND documents <> '{}'::jsonb THEN (
+                     SELECT jsonb_object_agg(k, jsonb_build_object('file_name', v->>'file_name', 'status', v->>'status', 'expires_at', v->>'expires_at', 'storage_key', v->>'storage_key', 'has_data', (v ? 'data' OR v ? 'data_url' OR v ? 'storage_key')))
+                     FROM jsonb_each(documents) AS t(k, v)
+                   ) ELSE '{}'::jsonb END AS documents,
+                   CASE WHEN face_document IS NOT NULL AND jsonb_typeof(face_document) = 'object' THEN
+                     jsonb_build_object('file_name', face_document->>'file_name', 'status', face_document->>'status', 'storage_key', face_document->>'storage_key', 'has_data', true)
+                   ELSE NULL END AS face_document
+            FROM driver_kyc ORDER BY submitted_at DESC LIMIT 100
+          `);
+          return res.status(200).json(q.rows.map(normalizeKycRecord));
+        }
         const q = await db.query('SELECT * FROM driver_kyc ORDER BY submitted_at DESC LIMIT 100');
         return res.status(200).json(q.rows.map(normalizeKycRecord));
-      } catch (_) {}
+      } catch (_) { }
       return res.status(200).json([]);
+    }
+
+    if (pathname.startsWith('/api/admin/kyc/') && pathname.includes('/document/') && method === 'GET') {
+      const rest = pathname.replace('/api/admin/kyc/', '');
+      const [kycId, , docKey] = rest.split('/');
+      try {
+        const q = await db.query('SELECT documents, face_document, live_face_photo_url, license_doc_url FROM driver_kyc WHERE id::text = $1 OR driver_id::text = $1 LIMIT 1', [kycId]);
+        const rec = q.rows[0];
+        if (!rec) return res.status(404).json({ error: 'KYC not found.' });
+        if (docKey === 'face' || docKey === 'passport_photo') {
+          const item = rec.face_document?.data ? rec.face_document : (rec.documents?.passport_photo || rec.face_document);
+          const url = item?.data || item?.data_url || rec.live_face_photo_url || null;
+          return res.status(200).json({ data: url, file_name: item?.file_name || 'passport_photo.jpg' });
+        }
+        const item = rec.documents?.[docKey];
+        const url = item?.data || item?.data_url || (docKey === 'dl' ? rec.license_doc_url : null) || null;
+        if (!url) return res.status(404).json({ error: 'Document not attached.' });
+        return res.status(200).json({ data: url, file_name: item?.file_name || `${docKey}.jpg` });
+      } catch (err) {
+        return res.status(500).json({ error: err.message });
+      }
     }
 
     // 23. Admin KYC Review: POST /api/admin/kyc/:id/review
@@ -1841,12 +1960,49 @@ export default async function handler(req, res) {
         const updatedKyc = kycRes.rows[0];
         if (updatedKyc) {
           const phoneDigits = String(updatedKyc.driver_phone || '').replace(/\D/g, '').slice(-10);
-          await db.query(
-            `UPDATE users SET kyc_status = $1, assigned_vehicle = COALESCE($2, assigned_vehicle)
-             WHERE id::text = $3 OR LOWER(email) = LOWER($4) OR ($5 <> '' AND REPLACE(phone, ' ', '') LIKE '%' || $5)`,
-            [status, assignedVehicle || updatedKyc.assigned_vehicle_reg || updatedKyc.vehicle_reg || null, String(updatedKyc.driver_id || ''), String(updatedKyc.driver_email || ''), phoneDigits]
-          );
-          return res.status(200).json({ success: true, status, kyc: normalizeKycRecord(updatedKyc) });
+          const finalVehicleReg = assignedVehicle || updatedKyc.assigned_vehicle_reg || updatedKyc.vehicle_reg || null;
+          let credentials = null;
+          if (status === 'APPROVED') {
+            const finalLoginEmail = String(body.login_id || updatedKyc.driver_email || (phoneDigits ? `driver.91${phoneDigits}@sjttravels.com` : '')).trim().toLowerCase();
+            const explicitPassword = String(body.password || '').trim();
+            const existingUsers = await db.query(
+              `SELECT * FROM users WHERE id::text = $1 OR LOWER(email) = LOWER($2) OR ($3 <> '' AND REGEXP_REPLACE(COALESCE(phone, ''), '\\D', '', 'g') LIKE '%' || $3) LIMIT 1`,
+              [String(updatedKyc.driver_id || ''), finalLoginEmail, phoneDigits]
+            );
+            if (existingUsers.rows[0]) {
+              const u = existingUsers.rows[0];
+              const nextPw = explicitPassword ? await hashPassword(explicitPassword) : u.password;
+              await db.query(
+                `UPDATE users SET email = $1, password = $2, name = $3, phone = $4, assigned_vehicle = COALESCE($5, assigned_vehicle), role = 'DRIVER', status = 'ACTIVE', kyc_status = 'APPROVED' WHERE id = $6`,
+                [finalLoginEmail || u.email, nextPw, updatedKyc.driver_name || u.name, updatedKyc.driver_phone || u.phone, finalVehicleReg, u.id]
+              );
+              await db.query('UPDATE driver_kyc SET driver_id = $1 WHERE id = $2', [u.id, updatedKyc.id]);
+              updatedKyc.driver_id = u.id;
+            } else {
+              const newUserId = /^[0-9a-f-]{36}$/i.test(String(updatedKyc.driver_id || '')) ? updatedKyc.driver_id : crypto.randomUUID();
+              const hashedPw = await hashPassword(explicitPassword || 'driver123');
+              await db.query(
+                `INSERT INTO users (id, email, password, name, phone, role, assigned_vehicle, duty_mode, is_online, status, kyc_status)
+                 VALUES ($1, $2, $3, $4, $5, 'DRIVER', $6, $7, FALSE, 'ACTIVE', 'APPROVED')`,
+                [newUserId, finalLoginEmail, hashedPw, updatedKyc.driver_name, updatedKyc.driver_phone, finalVehicleReg, updatedKyc.vehicle_details?.duty_mode || 'COMPANY_DUTY']
+              );
+              await db.query('UPDATE driver_kyc SET driver_id = $1 WHERE id = $2', [newUserId, updatedKyc.id]);
+              updatedKyc.driver_id = newUserId;
+            }
+            credentials = {
+              login_id: finalLoginEmail,
+              phone: updatedKyc.driver_phone,
+              password: explicitPassword || '(Driver Signup Password / PIN)',
+              name: updatedKyc.driver_name,
+              assigned_vehicle: finalVehicleReg
+            };
+          } else {
+            await db.query(
+              `UPDATE users SET kyc_status = $1 WHERE id::text = $2 OR LOWER(email) = LOWER($3) OR ($4 <> '' AND REGEXP_REPLACE(COALESCE(phone, ''), '\\D', '', 'g') LIKE '%' || $4)`,
+              [status, String(updatedKyc.driver_id || ''), String(updatedKyc.driver_email || ''), phoneDigits]
+            );
+          }
+          return res.status(200).json({ success: true, status, kyc: normalizeKycRecord(updatedKyc), credentials });
         }
       } catch (err) {
         return res.status(500).json({ error: err.message || 'Failed to update KYC review.' });

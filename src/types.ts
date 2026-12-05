@@ -160,6 +160,7 @@ export interface DriverKycApplication {
   vehicle_reg?: string;
   vehicle_type?: string;
   vehicle_model?: string;
+  year?: string;
   seating_capacity?: number | string;
   vehicle_ownership?: 'ATTACHED' | 'OWNED' | string;
   fuel_type?: 'Diesel' | 'Petrol' | 'CNG' | 'EV' | string;

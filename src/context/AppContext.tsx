@@ -1115,6 +1115,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setCurrentUser(resultUser);
     localStorage.setItem('sjt_user', JSON.stringify(resultUser));
+    if (resultUser.role === 'DRIVER') {
+      localStorage.removeItem('sjt_driver_kyc');
+      localStorage.removeItem('sjt_driver_is_online');
+      setDriverKyc(null);
+    }
 
     if (targetView) {
       setActiveView(targetView);
@@ -1133,10 +1138,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const submitDriverKyc = async (formData: Partial<DriverKycApplication>): Promise<DriverKycApplication> => {
     const kycRecord: DriverKycApplication = {
       id: formData.id || `ind_${Date.now()}`,
-      driver_id: currentUser?.id || currentDriverId || formData.driver_id || `drv_${Date.now()}`,
-      driver_name: currentUser?.name || formData.driver_name || 'SJT Driver',
-      driver_email: currentUser?.email || formData.driver_email || '',
-      driver_phone: currentUser?.phone || formData.driver_phone || '',
+      driver_id: formData.driver_id || currentUser?.id || currentDriverId || `drv_${Date.now()}`,
+      driver_name: formData.driver_name || currentUser?.name || 'SJT Driver',
+      driver_email: formData.driver_email || currentUser?.email || '',
+      driver_phone: formData.driver_phone || currentUser?.phone || '',
       vendor_name: formData.vendor_name || 'SJT Logistics Partner',
       father_name: formData.father_name || '',
       dob: formData.dob || '',
@@ -1175,6 +1180,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       vehicle_reg: formData.vehicle_reg || '',
       vehicle_type: formData.vehicle_type || 'Commercial Fleet',
       vehicle_model: formData.vehicle_model || '',
+      year: formData.year || '',
       seating_capacity: formData.seating_capacity || 4,
       vehicle_ownership: formData.vehicle_ownership || 'ATTACHED',
       fuel_type: formData.fuel_type || 'Diesel',

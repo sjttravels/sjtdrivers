@@ -568,9 +568,23 @@ export const DriverWebsite: React.FC = () => {
   const [dutyShift, setDutyShift] = useState<string>('Shift 1');
   const [showCustomShiftInput, setShowCustomShiftInput] = useState<boolean>(false);
   const [customShiftName, setCustomShiftName] = useState<string>('');
+  const [companyOptions, setCompanyOptions] = useState<Array<{ id: string; name: string }>>([]);
+  const [dutyCompanySelect, setDutyCompanySelect] = useState<string>('');
   const [dutyCompany, setDutyCompany] = useState<string>('');
+  const [dutyTripId, setDutyTripId] = useState<string>('');
   const [dutyPickup, setDutyPickup] = useState<string>('');
   const [dutyDestination, setDutyDestination] = useState<string>('');
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${DRIVER_API_BASE}/api/companies`)
+      .then(r => r.ok ? r.json() : [])
+      .then(list => {
+        if (active && Array.isArray(list)) setCompanyOptions(list);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [activeTab]);
   const [dutyOdometer, setDutyOdometer] = useState<string>('');
   const [dutyEndOdometer, setDutyEndOdometer] = useState<string>('');
   const [dutyCheckInSaving, setDutyCheckInSaving] = useState<boolean>(false);
@@ -928,6 +942,9 @@ export const DriverWebsite: React.FC = () => {
       
       const cleanPhone = regPhone.trim();
       const autoEmail = regEmail.trim() || `driver.${cleanPhone.replace(/\D/g, '')}@sjttravels.com`;
+      localStorage.removeItem('sjt_driver_kyc');
+      localStorage.removeItem('sjt_driver_is_online');
+      localStorage.removeItem('sjt_active_chauffeur');
 
       // 1. Create Driver User Account with Driver's Own Password
       let registeredUser = null;
@@ -991,6 +1008,7 @@ export const DriverWebsite: React.FC = () => {
         vehicle_reg: regVehicleReg.trim().toUpperCase(),
         vehicle_type: regVehicleType,
         vehicle_model: regMakeModel.trim(),
+        year: regYear.trim(),
         seating_capacity: Number(regSeats) || 4,
         vehicle_ownership: regOwnership,
         fuel_type: regFuelType,
@@ -1364,7 +1382,11 @@ export const DriverWebsite: React.FC = () => {
     setDutyCheckInError('');
 
     if (!dutyCompany.trim()) {
-      setDutyCheckInError('Please enter the assigned company or client name.');
+      setDutyCheckInError('Please select or enter the assigned company or client name.');
+      return;
+    }
+    if (!dutyTripId.trim()) {
+      setDutyCheckInError('Please enter the Trip ID / Duty Reference ID for this shift.');
       return;
     }
     if (!dutyPickup.trim()) {
@@ -1399,13 +1421,13 @@ export const DriverWebsite: React.FC = () => {
       const duty = await startCompanyDuty({
         companyName: dutyCompany.trim(),
         shiftName: dutyShift,
-        externalTripId: `${dutyShift} - ${dutyCompany.trim()}`,
+        externalTripId: dutyTripId.trim(),
         vehicleReg,
         vehicleName: vehicleType,
         startKm,
         pickupLocation: dutyPickup.trim(),
         destinationLocation: dutyDestination.trim(),
-        routeDetails: `[${dutyShift}] ${dutyCompany.trim()} | ${dutyPickup.trim()} → ${dutyDestination.trim()}`,
+        routeDetails: `[${dutyShift}] ${dutyCompany.trim()} (${dutyTripId.trim()}) | ${dutyPickup.trim()} → ${dutyDestination.trim()}`,
         driverId,
         driverName
       });
@@ -1497,6 +1519,9 @@ export const DriverWebsite: React.FC = () => {
       setDutyShift(nextShift);
       setDutyOdometer(String(endKm));
       setDutyEndOdometer('');
+      setDutyCompanySelect('');
+      setDutyCompany('');
+      setDutyTripId('');
       setDutyPickup('');
       setDutyDestination('');
       setActiveDutyLogId(null);
@@ -3811,23 +3836,66 @@ export const DriverWebsite: React.FC = () => {
                   </div>
                 ) : (
                   <form onSubmit={handleDutyCheckIn} className="space-y-4 pt-2">
-                    {/* Assigned Company */}
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">
-                        Assigned Company / Client Name <span className="text-red-400">*</span>
-                      </label>
-                      <div className="relative">
-                        <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                        <input
-                          id="shift-company-input"
-                          type="text"
-                          required
-                          maxLength={160}
-                          value={dutyCompany}
-                          onChange={e => setDutyCompany(e.target.value)}
-                          placeholder="Type company or client name (e.g. Infosys, Janani, Amazon)"
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-                        />
+                    {/* Assigned Company Dropdown (from Admin) + Trip ID */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-300 mb-1">
+                          Assigned Company / Client Name <span className="text-red-400">*</span>
+                        </label>
+                        <div className="relative">
+                          <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <select
+                            value={dutyCompanySelect}
+                            onChange={e => {
+                              const val = e.target.value;
+                              setDutyCompanySelect(val);
+                              if (val && val !== '__OTHER__') {
+                                setDutyCompany(val);
+                              } else if (val === '__OTHER__') {
+                                setDutyCompany('');
+                              } else {
+                                setDutyCompany('');
+                              }
+                            }}
+                            className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                          >
+                            <option value="">-- Select Company ({companyOptions.length} Active) --</option>
+                            {companyOptions.map(c => (
+                              <option key={c.id || c.name} value={c.name}>{c.name}</option>
+                            ))}
+                            <option value="__OTHER__">+ Other / Custom Company...</option>
+                          </select>
+                        </div>
+                        {(dutyCompanySelect === '__OTHER__' || (dutyCompanySelect === '' && companyOptions.length === 0)) && (
+                          <input
+                            id="shift-company-input"
+                            type="text"
+                            required
+                            maxLength={160}
+                            value={dutyCompany}
+                            onChange={e => setDutyCompany(e.target.value)}
+                            placeholder="Type company or client name (e.g. Infosys, Janani, Amazon)"
+                            className="mt-2 w-full px-3 py-2 bg-slate-800 border border-blue-500/60 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                          />
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-300 mb-1">
+                          Shift Trip ID / Reference # <span className="text-red-400">*</span>
+                        </label>
+                        <div className="relative">
+                          <FileText className="w-4 h-4 text-amber-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <input
+                            type="text"
+                            required
+                            maxLength={100}
+                            value={dutyTripId}
+                            onChange={e => setDutyTripId(e.target.value)}
+                            placeholder="Enter Trip ID (e.g. INF-101 / TRP-245)"
+                            className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-mono font-bold text-amber-300 placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                          />
+                        </div>
                       </div>
                     </div>
 
