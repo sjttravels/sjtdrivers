@@ -1411,7 +1411,10 @@ export default async function handler(req, res) {
         await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS shift_name TEXT').catch(() => {});
         await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS external_trip_id TEXT').catch(() => {});
         const q = await db.query(
-          `INSERT INTO company_duties (
+          `INSERT INTO company_duties (id, duty_code, driver_id, driver_name, company_name, external_trip_id, vehicle_reg, start_km, status, duty_date, login_time, created_at)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'ON_DUTY', CURRENT_DATE::text, NOW()::text, NOW()) RETURNING *`,
+          [id, dutyCode, driverId, body.driver_name || 'SJT Driver', body.company_name || 'SJT Corporate', body.external_trip_id || 'Shift 1', body.vehicle_reg || 'KA04AF2564', Number(body.start_km) || 0]
+            `INSERT INTO company_duties (
              id, duty_code, shift_name, driver_id, driver_name, company_name, external_trip_id,
              pickup_location, destination_location, route_details, vehicle_reg, start_km,
              status, duty_date, login_time, created_at
@@ -1457,7 +1460,7 @@ export default async function handler(req, res) {
       try {
         const q = await db.query('SELECT * FROM companies ORDER BY created_at DESC, name ASC');
         return res.status(200).json(q.rows);
-      } catch (_) {}
+      } catch (_) { }
       return res.status(200).json([
         { id: 'comp-infosys', name: 'Infosys Limited', client_type: 'CORPORATE' },
         { id: 'comp-janani', name: 'JANANI TOURS AND TRAVELS PRIVETE LIMITED', client_type: 'CORPORATE' },
