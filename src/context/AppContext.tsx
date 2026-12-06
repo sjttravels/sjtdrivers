@@ -715,7 +715,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         shouldFetchFull && hasSession && canAccess('accounts')
           ? fetch(`${API_BASE}/api/invoices`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
         shouldFetchFull && hasSession && isAdmin
-          ? fetch(`${API_BASE}/api/admin/kyc-requests`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
+          ? fetch(`${API_BASE}/api/admin/kyc-requests?lite=1`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
         shouldFetchFull && hasSession && canAccess('drivers')
           ? fetch(`${API_BASE}/api/drivers`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
         shouldFetchFull && hasSession && isAdmin
@@ -728,7 +728,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ? fetch(`${API_BASE}/api/accounts/transactions`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
         shouldFetchFull && hasSession && canAccess('accounts')
           ? fetch(`${API_BASE}/api/accounts/summary`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
-        isDriver && currentUser
+        isDriver && currentUser && (!silent || driverKyc?.kyc_status !== 'APPROVED')
           ? fetch(`${API_BASE}/api/driver/kyc-status?${new URLSearchParams({
               ...(currentUser.id ? { driver_id: String(currentUser.id) } : {}),
               ...(currentUser.email ? { email: String(currentUser.email) } : {}),

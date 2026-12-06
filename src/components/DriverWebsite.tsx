@@ -397,6 +397,7 @@ export const DriverWebsite: React.FC = () => {
                   className="hidden" 
                   onChange={e => {
                     const f = e.target.files?.[0];
+                    e.target.value = '';
                     if (f) handleFileUpload(docKey, f);
                   }} 
                 />
@@ -426,6 +427,7 @@ export const DriverWebsite: React.FC = () => {
               className="hidden" 
               onChange={e => {
                 const f = e.target.files?.[0];
+                e.target.value = '';
                 if (f) handleFileUpload(docKey, f);
               }} 
             />
@@ -942,7 +944,10 @@ export const DriverWebsite: React.FC = () => {
       
       const cleanPhone = regPhone.trim();
       const autoEmail = regEmail.trim() || `driver.${cleanPhone.replace(/\D/g, '')}@sjttravels.com`;
+      localStorage.removeItem('sjt_token');
+      localStorage.removeItem('sjt_user');
       localStorage.removeItem('sjt_driver_kyc');
+      localStorage.removeItem('sjt_kyc_list');
       localStorage.removeItem('sjt_driver_is_online');
       localStorage.removeItem('sjt_active_chauffeur');
 
@@ -1083,6 +1088,7 @@ export const DriverWebsite: React.FC = () => {
         submitted_at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       setShowAuthGate(false);
+      resetOnboardingFormState();
       await refreshData(true);
       await refreshDriverKyc().catch(() => null);
     } catch (err: any) {
@@ -1151,9 +1157,87 @@ export const DriverWebsite: React.FC = () => {
     }
   };
 
-  // Sign Out / Switch Driver
+  const resetOnboardingFormState = () => {
+    setRegName('');
+    setRegPhone('');
+    setRegEmail('');
+    setRegDl('');
+    setRegDlIssueDate('');
+    setRegDlExpiryDate('');
+    setRegAadhaar('');
+    setRegPan('');
+    setRegGovtIdIssueDate('');
+    setRegGovtIdExpiryDate('');
+    setRegVehicleReg('');
+    setRegMakeModel('');
+    setRegYear('');
+    setRegColor('');
+    setRegSeats('');
+    setRegBaseArea('');
+    setRegDocs({});
+    setRegVendorName('');
+    setRegFatherName('');
+    setRegDob('');
+    setRegOtherEducation('');
+    setRegTotalExp('');
+    setRegInductedDate('');
+    setRegPoliceIssueDate('');
+    setRegPoliceExpiryDate('');
+    setRegMedicalIssueDate('');
+    setRegMedicalExpiryDate('');
+    setRegBgvAgency('');
+    setRegDutiesPerDay('');
+    setRegCompaniesServing('');
+    setRegEmergencyContactName('');
+    setRegEmergencyContactPhone('');
+    setRegRef1Name('');
+    setRegRef1Phone('');
+    setRegRef2Name('');
+    setRegRef2Phone('');
+    setRegRcIssueDate('');
+    setRegRcExpiryDate('');
+    setRegInsuranceIssueDate('');
+    setRegInsuranceExpiryDate('');
+    setRegFcIssueDate('');
+    setRegFcExpiryDate('');
+    setRegPermitIssueDate('');
+    setRegPermitExpiryDate('');
+    setRegTaxIssueDate('');
+    setRegTaxExpiryDate('');
+    setRegEmissionIssueDate('');
+    setRegEmissionExpiryDate('');
+    setRegFingerprintAck(false);
+    setRegSignatureAck(false);
+    setRegPassword('');
+    setRegError('');
+  };
+
+  // Sign Out / Switch Driver (thoroughly clears previous driver session & KYC form state)
   const handleDriverSignOut = () => {
+    try { logout(); } catch {}
     localStorage.removeItem('sjt_driver_logged_in');
+    localStorage.removeItem('sjt_token');
+    localStorage.removeItem('sjt_user');
+    localStorage.removeItem('sjt_driver_kyc');
+    localStorage.removeItem('sjt_kyc_list');
+    localStorage.removeItem('sjt_active_chauffeur');
+    localStorage.removeItem('sjt_driver_is_online');
+    localStorage.removeItem('sjt_driver_mode');
+    localStorage.removeItem('sjt_driver_onboarded_type');
+    setActiveChauffeur({
+      id: '',
+      name: '',
+      phone: '',
+      email: '',
+      vehicleReg: '',
+      vehicleType: '',
+      rating: '5.0 ★',
+      trips: '0 trips',
+      avatar: 'SC',
+      onboardedType: 'COMPANY_DUTY'
+    });
+    setSubmittedKycResult(null);
+    resetOnboardingFormState();
     setShowAuthGate(true);
   };
 
@@ -5234,16 +5318,56 @@ export const DriverWebsite: React.FC = () => {
                                 </span>
                               </div>
                             </div>
-                            {docSrc && (
-                              <button
-                                type="button"
-                                onClick={() => setPreviewingImage({ url: docSrc, title: label })}
-                                className="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold shrink-0 cursor-pointer flex items-center gap-1"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View</span>
-                              </button>
-                            )}
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              {docSrc && (
+                                <button
+                                  type="button"
+                                  onClick={() => setPreviewingImage({ url: docSrc, title: label })}
+                                  className="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold shrink-0 cursor-pointer flex items-center gap-1"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>View</span>
+                                </button>
+                              )}
+                              <label className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">
+                                <span>Replace</span>
+                                <input
+                                  type="file"
+                                  accept="image/*,application/pdf"
+                                  className="hidden"
+                                  onChange={e => {
+                                    const file = e.target.files?.[0];
+                                    e.target.value = '';
+                                    if (!file) return;
+                                    if (file.size > 8 * 1024 * 1024) {
+                                      alert('File size exceeds 8 MB.');
+                                      return;
+                                    }
+                                    const reader = new FileReader();
+                                    reader.onload = async () => {
+                                      if (typeof reader.result !== 'string') return;
+                                      const docPayload = { file_name: file.name, data: reader.result, status: 'PENDING' as const };
+                                      try {
+                                        await submitDriverKyc({
+                                          driver_id: currentUser?.id || driverKyc?.driver_id,
+                                          driver_name: driverName,
+                                          driver_phone: driverPhone,
+                                          driver_email: currentUser?.email || driverKyc?.driver_email,
+                                          vehicle_reg: vehicleReg,
+                                          documents: { [key]: docPayload } as any,
+                                          ...(key === 'passport_photo' ? { face_document: docPayload } : {})
+                                        });
+                                        await refreshDriverKyc().catch(() => null);
+                                        alert(`✓ ${label} updated and synced with Admin.`);
+                                      } catch (err: any) {
+                                        alert(err?.message || 'Could not update document.');
+                                      }
+                                    };
+                                    reader.readAsDataURL(file);
+                                  }}
+                                />
+                              </label>
+                            </div>
                           </div>
                         );
                       })}
