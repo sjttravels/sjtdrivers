@@ -1388,6 +1388,7 @@ export default async function handler(req, res) {
 
     if (pathname === '/api/duties' && method === 'GET') {
       try {
+        const q = await db.query('SELECT * FROM company_duties ORDER BY created_at DESC LIMIT 100');
         const q = await db.query('SELECT * FROM company_duties ORDER BY created_at DESC LIMIT 200');
         return res.status(200).json(q.rows);
       } catch (_) {
@@ -1407,11 +1408,12 @@ export default async function handler(req, res) {
       const externalTripId = String(body.external_trip_id || body.trip_id || body.tripId || body.externalTripId || '').trim() || `${shiftName} · ${companyName || 'Corporate'}`;
       const routeDetails = body.route_details || body.routeDetails || `[${shiftName}] ${companyName} | ${pickupLocation} -> ${destinationLocation}`;
       const id = crypto.randomUUID();
+      const dutyCode = `DTY-${Date.now().toString().slice(-6)}`;
       const dutyCode = `DUTY-${Math.floor(1000 + Math.random() * 9000)}`;
       const now = new Date();
       try {
-        await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS shift_name TEXT').catch(() => {});
-        await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS external_trip_id TEXT').catch(() => {});
+        await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS shift_name TEXT').catch(() => { });
+        await db.query('ALTER TABLE company_duties ADD COLUMN IF NOT EXISTS external_trip_id TEXT').catch(() => { });
         const q = await db.query(
           `INSERT INTO company_duties (id, duty_code, driver_id, driver_name, company_name, external_trip_id, vehicle_reg, start_km, status, duty_date, login_time, created_at)
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'ON_DUTY', CURRENT_DATE::text, NOW()::text, NOW()) RETURNING *`,
@@ -1422,11 +1424,13 @@ export default async function handler(req, res) {
              status, duty_date, login_time, created_at
            ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'ON_DUTY',$13,$14,NOW()) RETURNING *`,
           [
+            id, dutyCode, shiftName, String(driverId), body.driver_name || 'SJT Driver', companyName || 'SJT Corporate',
             id, dutyCode, shiftName, String(driverId), body.driver_name || payload?.name || 'SJT Driver', companyName || 'SJT Corporate',
             externalTripId, pickupLocation, destinationLocation, routeDetails, body.vehicle_reg || 'KA04AF2564',
             startKmNum, istDateOnly(now), formatIstDt(now)
           ]
         );
+        return res.status(201).json(q.rows[0]);
         return res.status(201).json({
           message: 'Duty shift started successfully. Odometer logging is active.',
           duty: q.rows[0],
@@ -1438,15 +1442,20 @@ export default async function handler(req, res) {
     }
     if (pathname === '/api/duties/end' && method === 'POST') {
       const body = await parseBody(req);
+      const endKmVal = Number(body.end_km) || 0;
       const endKmVal = Number(body.end_km ?? body.endKm ?? 0);
       try {
+        const existing = (await db.query('SELECT * FROM company_duties WHERE id::text = $1 LIMIT 1', [String(body.duty_id || '')])).rows[0];
         const existing = (await db.query('SELECT * FROM company_duties WHERE id::text = $1 OR duty_code = $1 LIMIT 1', [String(body.duty_id || '')])).rows[0];
         if (!existing) return res.status(404).json({ error: 'Duty record not found' });
         const dailyKm = Math.max(0, endKmVal - Number(existing.start_km || 0));
         const q = await db.query(
-          `UPDATE company_duties SET end_km = $1, daily_km = $2, toll_parking_allowance = $3, food_allowance = $4, status = 'SUBMITTED', logout_time = $5 WHERE id = $6 RETURNING *`,
+          `UPDATE company_duties SET end_km = $1, daily_km = $2, toll_parking_allowance = $3, food_allowance = $4, status = 'SUBMITTED', logout_time = NOW()::text WHERE id = $5 RETURNING *`,
+          [endKmVal, dailyKm, Number(body.toll_parking) || 0, Number(body.food_allowance) || 0, existing.id]
+            `UPDATE company_duties SET end_km = $1, daily_km = $2, toll_parking_allowance = $3, food_allowance = $4, status = 'SUBMITTED', logout_time = $5 WHERE id = $6 RETURNING *`,
           [endKmVal, dailyKm, Number(body.toll_parking ?? body.tollParking ?? 0) || 0, Number(body.food_allowance ?? body.foodAllowance ?? 0) || 0, formatIstDt(new Date()), existing.id]
         );
+        return res.status(200).json(q.rows[0]);
         return res.status(200).json({
           message: 'Duty completed and logged successfully.',
           duty: q.rows[0],

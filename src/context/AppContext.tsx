@@ -730,10 +730,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ? fetch(`${API_BASE}/api/accounts/summary`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
         isDriver && currentUser && (!silent || driverKyc?.kyc_status !== 'APPROVED')
           ? fetch(`${API_BASE}/api/driver/kyc-status?${new URLSearchParams({
-              ...(currentUser.id ? { driver_id: String(currentUser.id) } : {}),
-              ...(currentUser.email ? { email: String(currentUser.email) } : {}),
-              ...(currentUser.phone ? { phone: String(currentUser.phone) } : {})
-            }).toString()}`, { headers: sessionHeaders() }).catch(() => null)
+            ...(currentUser.id ? { driver_id: String(currentUser.id) } : {}),
+            ...(currentUser.email ? { email: String(currentUser.email) } : {}),
+            ...(currentUser.phone ? { phone: String(currentUser.phone) } : {})
+          }).toString()}`, { headers: sessionHeaders() }).catch(() => null)
           : Promise.resolve(null)
       ]);
 
@@ -1770,6 +1770,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const result = await res.json();
     if (!res.ok) throw new Error(result.error || 'Failed to start duty');
 
+    if (result.duty) {
+      const d = result.duty;
+      const mapped: CompanyDutyLog = {
+        ...d,
+        id: d.id,
+        _id: d.id,
+        shiftName: d.shift_name || params.shiftName || 'Shift 1',
+        shift_name: d.shift_name || params.shiftName || 'Shift 1',
+        dutyDate: d.duty_date,
+        driverId: d.driver_id || driverId,
+        driverName: d.driver_name || driverName,
+        companyName: d.company_name || params.companyName,
+        externalTripId: d.external_trip_id || params.externalTripId,
+        vehicleReg: d.vehicle_reg || params.vehicleReg,
+        pickupLocation: d.pickup_location || params.pickupLocation,
+        destinationLocation: d.destination_location || params.destinationLocation,
+        routeDetails: d.route_details || params.routeDetails,
+        loginTime: d.login_time,
+        logoutTime: d.logout_time,
+        startKm: Number(d.start_km ?? params.startKm ?? 0),
+        dailyKm: Number(d.daily_km ?? 0),
+        status: d.status || 'ON_DUTY'
+      };
+      setDutyLogs(prev => [mapped, ...prev.filter(item => String(item.id) !== String(mapped.id))]);
+    }
+
     triggerNotification({
       type: 'DUTY_SUBMITTED',
       title: 'Company Duty Started',
@@ -1801,6 +1827,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
     const result = await res.json();
     if (!res.ok) throw new Error(result.error || 'Failed to end duty');
+
+    setDutyLogs(prev => prev.map(d => {
+      if (String(d.id) === String(params.dutyId) || String((d as any)._id) === String(params.dutyId)) {
+        const sKm = Number(d.startKm ?? (d as any).start_km ?? 0);
+        return {
+          ...d,
+          endKm: params.endKm,
+          end_km: params.endKm,
+          dailyKm: Number(result.duty?.daily_km ?? Math.max(0, params.endKm - sKm)),
+          daily_km: Number(result.duty?.daily_km ?? Math.max(0, params.endKm - sKm)),
+          logoutTime: result.duty?.logout_time || new Date().toISOString(),
+          logout_time: result.duty?.logout_time || new Date().toISOString(),
+          status: result.duty?.status || 'SUBMITTED'
+        };
+      }
+      return d;
+    }));
 
     triggerNotification({
       type: 'DUTY_SUBMITTED',

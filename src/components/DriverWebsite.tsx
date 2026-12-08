@@ -345,51 +345,51 @@ export const DriverWebsite: React.FC = () => {
   ) => {
     const currentDoc = regDocs[docKey];
     return (
-      <div className="mt-2 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs space-y-2">
+      <div className="mt-2 p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <span className="font-bold text-slate-300 text-[11px] flex items-center gap-1.5 min-w-0">
-            <FileText className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+          <span className="font-bold text-[#0F2A5A] text-[11px] flex items-center gap-1.5 min-w-0">
+            <FileText className="w-3.5 h-3.5 text-blue-600 shrink-0" />
             <span className="break-words">{title}</span>
-            {required && <span className="text-red-400 shrink-0">*</span>}
+            {required && <span className="text-red-500 shrink-0">*</span>}
           </span>
           {currentDoc?.data ? (
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black border border-emerald-500/30 flex items-center gap-1 shrink-0">
-              <CheckCircle className="w-3 h-3 text-emerald-400" />
+            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black border border-emerald-300 flex items-center gap-1 shrink-0">
+              <CheckCircle className="w-3 h-3 text-emerald-600" />
               <span>Uploaded ✓</span>
             </span>
           ) : (
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-bold border border-amber-500/30 shrink-0">
+            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-300 shrink-0">
               {hint || 'Image Required'}
             </span>
           )}
         </div>
         
         {currentDoc?.data ? (
-          <div className="flex items-center gap-2.5 p-1.5 bg-slate-900 rounded-lg border border-slate-700/60">
+          <div className="flex items-center gap-2.5 p-1.5 bg-white rounded-lg border border-sky-200">
             <div 
               onClick={() => setPreviewingImage({ title, url: currentDoc.data! })}
-              className="w-14 h-12 rounded-lg overflow-hidden bg-slate-800 border border-slate-600 shrink-0 cursor-pointer hover:ring-2 hover:ring-blue-400 transition relative group"
+              className="w-14 h-12 rounded-lg overflow-hidden bg-sky-100 border border-sky-300 shrink-0 cursor-pointer hover:ring-2 hover:ring-blue-500 transition relative group"
               title="Click to zoom image"
             >
               <img src={currentDoc.data} alt={title} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+              <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
                 <Eye className="w-3.5 h-3.5 text-white" />
               </div>
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-bold text-[11px] text-white truncate">{currentDoc.file_name || sampleFileName}</div>
-              <div className="text-[10px] text-emerald-400 font-semibold">Document Attached</div>
+              <div className="font-bold text-[11px] text-[#0F2A5A] truncate">{currentDoc.file_name || sampleFileName}</div>
+              <div className="text-[10px] text-emerald-700 font-semibold">Document Attached</div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewingImage({ title, url: currentDoc.data! })}
-                className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-blue-300 rounded text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1 bg-sky-100 hover:bg-sky-200 text-blue-700 rounded text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
               >
                 <Eye className="w-3 h-3" />
                 <span>View</span>
               </button>
-              <label className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] font-bold cursor-pointer transition">
+              <label className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-[10px] font-bold cursor-pointer transition">
                 <span>Change</span>
                 <input 
                   type="file" 
@@ -405,7 +405,7 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleRemoveDoc(docKey)}
-                className="p-1 hover:bg-red-950/60 text-red-400 hover:text-red-300 rounded transition cursor-pointer"
+                className="p-1 hover:bg-red-100 text-red-600 hover:text-red-700 rounded transition cursor-pointer"
                 title="Remove file"
               >
                 <X className="w-3.5 h-3.5" />
@@ -413,9 +413,9 @@ export const DriverWebsite: React.FC = () => {
             </div>
           </div>
         ) : (
-          <label className="flex flex-col items-center justify-center p-3 rounded-lg border-2 border-dashed border-slate-700 hover:border-blue-500/60 bg-slate-900/60 hover:bg-slate-900 cursor-pointer transition text-center group">
-            <Camera className="w-5 h-5 text-slate-400 group-hover:text-blue-400 mb-1 transition" />
-            <span className="text-[11px] font-bold text-slate-300 group-hover:text-white">
+          <label className="flex flex-col items-center justify-center p-3 rounded-lg border-2 border-dashed border-sky-300 hover:border-blue-500 bg-white hover:bg-sky-50/70 cursor-pointer transition text-center group">
+            <Camera className="w-5 h-5 text-blue-500 group-hover:text-blue-600 mb-1 transition" />
+            <span className="text-[11px] font-bold text-[#0F2A5A] group-hover:text-blue-700">
               Upload or Take Photo of {title}
             </span>
             <span className="text-[9px] text-slate-500 mt-0.5">
@@ -591,6 +591,7 @@ export const DriverWebsite: React.FC = () => {
   const [dutyEndOdometer, setDutyEndOdometer] = useState<string>('');
   const [dutyCheckInSaving, setDutyCheckInSaving] = useState<boolean>(false);
   const [dutyCheckInError, setDutyCheckInError] = useState<string>('');
+  const [shiftSwitchNotice, setShiftSwitchNotice] = useState<string>('');
   const [dutyTimerSeconds, setDutyTimerSeconds] = useState<number>(0);
   const [activeDutyLogId, setActiveDutyLogId] = useState<string | null>(null);
   const [completedShiftSummary, setCompletedShiftSummary] = useState<{
@@ -662,14 +663,88 @@ export const DriverWebsite: React.FC = () => {
     return () => clearInterval(interval);
   }, [refreshData]);
 
-  // Load Driver Duties & Shift Stats for Today
-  const myDutyLogs = dutyLogs.filter(d => String(d.driver_id || d.driverId) === String(driverId));
+  // Load Driver Duties & Shift Stats for Today + Selected Month
+  const driverPhoneLast10 = String(driverPhone || '').replace(/\D/g, '').slice(-10);
+  const myDutyLogs = useMemo(() => {
+    return dutyLogs.filter(d => {
+      const dId = String(d.driver_id || d.driverId || '');
+      if (dId && String(driverId) && dId === String(driverId)) return true;
+      const dName = String(d.driver_name || d.driverName || '').trim().toLowerCase();
+      if (driverName && dName && dName === driverName.trim().toLowerCase()) return true;
+      const dPhone = String((d as any).driver_phone || (d as any).driverPhone || '').replace(/\D/g, '').slice(-10);
+      return Boolean(driverPhoneLast10.length >= 10 && dPhone === driverPhoneLast10);
+    });
+  }, [dutyLogs, driverId, driverName, driverPhoneLast10]);
+
   const indiaToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+  const [selectedDutyMonth, setSelectedDutyMonth] = useState<string>(() => indiaToday.slice(0, 7));
+
+  const getDutyIsoDate = (d: any): string => {
+    const raw = d.duty_date || d.dutyDate || d.created_at || d.createdAt || d.login_time || d.loginTime || '';
+    const str = String(raw).trim();
+    const isoMatch = str.match(/(\d{4}-\d{2}-\d{2})/);
+    if (isoMatch) return isoMatch[1];
+    if (str) {
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(parsed);
+      }
+    }
+    return '';
+  };
+
+  const formatIstTimeShort = (val: any): string => {
+    if (!val) return 'Pending';
+    const str = String(val).trim();
+    const d = new Date(str);
+    if (!isNaN(d.getTime()) && /\d{4}-\d{2}-\d{2}/.test(str)) {
+      return d.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+    return str;
+  };
 
   const todayDuties = myDutyLogs.filter(d => {
-    const dDate = d.duty_date || d.dutyDate || (d.created_at || d.createdAt || '').slice(0, 10);
+    const dDate = getDutyIsoDate(d);
     return dDate === indiaToday && String(d.status).toUpperCase() !== 'REJECTED';
   });
+
+  const monthDuties = useMemo(() => {
+    return myDutyLogs.filter(d => {
+      if (String(d.status || '').toUpperCase() === 'REJECTED') return false;
+      const dDate = getDutyIsoDate(d);
+      return selectedDutyMonth === 'ALL' ? true : dDate.startsWith(selectedDutyMonth);
+    });
+  }, [myDutyLogs, selectedDutyMonth]);
+
+  const monthCompletedShiftsCount = monthDuties.filter(d => d.logoutTime || d.logout_time || ['SUBMITTED', 'VERIFIED_BY_ADMIN', 'COMPLETED'].includes(String(d.status || '').toUpperCase())).length;
+  const monthTotalKm = monthDuties.reduce((sum, d) => sum + Number(d.dailyKm ?? d.daily_km ?? 0), 0);
+  const monthDaysWorked = useMemo(() => {
+    const set = new Set<string>();
+    monthDuties.forEach(d => {
+      const dt = getDutyIsoDate(d);
+      if (dt) set.add(dt);
+    });
+    return set.size;
+  }, [monthDuties]);
+
+  const dailyGroupedMonthDuties = useMemo(() => {
+    const map = new Map<string, typeof monthDuties>();
+    monthDuties.forEach(d => {
+      const dt = getDutyIsoDate(d) || indiaToday;
+      const arr = map.get(dt) || [];
+      arr.push(d);
+      map.set(dt, arr);
+    });
+    return Array.from(map.entries())
+      .sort((a, b) => b[0].localeCompare(a[0]))
+      .map(([date, list]) => ({
+        date,
+        shiftsCount: list.length,
+        completedCount: list.filter(item => item.logoutTime || item.logout_time || ['SUBMITTED', 'VERIFIED_BY_ADMIN', 'COMPLETED'].includes(String(item.status || '').toUpperCase())).length,
+        totalKm: list.reduce((s, item) => s + Number(item.dailyKm ?? item.daily_km ?? 0), 0),
+        duties: [...list].reverse()
+      }));
+  }, [monthDuties, indiaToday]);
 
   const getTodayShiftDuty = (sName: string) => {
     const target = sName.trim().toLowerCase();
@@ -1501,6 +1576,7 @@ export const DriverWebsite: React.FC = () => {
     }
 
     setDutyCheckInSaving(true);
+    setShiftSwitchNotice('');
     try {
       const duty = await startCompanyDuty({
         companyName: dutyCompany.trim(),
@@ -1573,16 +1649,18 @@ export const DriverWebsite: React.FC = () => {
       const durationFormatted = hrs > 0 ? `${hrs}h ${mins}m` : `${mins} mins`;
       const durationHours = (totalSecs / 3600).toFixed(1);
 
-      // Determine next shift name (e.g. Shift 1 -> Shift 2)
+      // Calculate next sequential shift (e.g. Shift 1 -> Shift 2, Shift 10 -> Shift 11)
       let nextShift = 'Shift 2';
-      const match = (currentActiveDuty?.shiftName || dutyShift).match(/\d+/);
+      const sName = currentActiveDuty?.shiftName || (currentActiveDuty as any)?.shift_name || dutyShift;
+      const match = String(sName).match(/\d+/);
       if (match) {
         const nextNum = parseInt(match[0], 10) + 1;
         nextShift = `Shift ${nextNum}`;
+      } else if (nextAvailableShift) {
+        nextShift = nextAvailableShift;
       }
 
       const kmRun = endKm - startKmVal;
-      const sName = currentActiveDuty?.shiftName || dutyShift;
       const cName = currentActiveDuty?.companyName || currentActiveDuty?.company_name || dutyCompany || 'Corporate Client';
       const rName = `${currentActiveDuty?.pickupLocation || dutyPickup || 'Origin'} → ${currentActiveDuty?.destinationLocation || dutyDestination || 'Destination'}`;
 
@@ -1599,7 +1677,7 @@ export const DriverWebsite: React.FC = () => {
         nextShiftName: nextShift
       });
 
-      // Advance shift selector and prefill next starting odometer with end KM
+      // Automatically switch to the next shift & prefill next starting odometer
       setDutyShift(nextShift);
       setDutyOdometer(String(endKm));
       setDutyEndOdometer('');
@@ -1610,6 +1688,7 @@ export const DriverWebsite: React.FC = () => {
       setDutyDestination('');
       setActiveDutyLogId(null);
       setDutyTimerSeconds(0);
+      setShiftSwitchNotice(`✓ ${sName} checked out (${kmRun} KM logged)! Automatically switched to ${nextShift} (Start KM: ${endKm} ready).`);
     } catch (err: any) {
       alert(err.message || 'Could not complete duty shift.');
     }
@@ -1692,38 +1771,38 @@ export const DriverWebsite: React.FC = () => {
   // =========================================================================
   if (showAuthGate) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#020B1F] via-[#071B49] to-[#0A122C] text-slate-100 flex flex-col justify-center items-center p-3 sm:p-6 relative overflow-x-hidden font-sans">
-        {/* Animated Background Ambient Glows */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="min-h-screen bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100 text-slate-900 flex flex-col justify-center items-center p-3 sm:p-6 relative overflow-x-hidden font-sans">
+        {/* Soft Ambient Light Blue Glows */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-sky-300/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-300/25 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Central Authentication Modal Container */}
-        <div className={`w-full ${authMode === 'SIGNUP' ? 'max-w-2xl' : 'max-w-xl'} bg-slate-900/90 backdrop-blur-xl border border-blue-500/30 rounded-3xl shadow-2xl p-4 sm:p-8 relative z-10 animate-fade-in my-4 sm:my-6`}>
-          {/* Header & 3D Logo */}
+        <div className={`w-full ${authMode === 'SIGNUP' ? 'max-w-2xl' : 'max-w-xl'} bg-white/95 backdrop-blur-xl border-2 border-sky-200 rounded-3xl shadow-xl p-4 sm:p-8 relative z-10 animate-fade-in my-4 sm:my-6`}>
+          {/* Header & Logo */}
           <div className="text-center space-y-2 mb-5 sm:mb-6">
-            <div className="inline-flex p-3 rounded-2xl bg-white/5 border border-white/10 shadow-inner mb-1">
+            <div className="inline-flex p-3 rounded-2xl bg-sky-50 border border-sky-200 shadow-xs mb-1">
               <img src="/sjt_logo.png" alt="SJT Logo" className="h-12 w-auto object-contain mx-auto" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight flex flex-wrap items-center justify-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-black text-[#0F2A5A] tracking-tight flex flex-wrap items-center justify-center gap-2">
               <span>SJT DRIVER PORTAL</span>
               <span className="bg-[#ED1735] text-white text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
                 Fleet Web
               </span>
             </h1>
-            <p className="text-xs text-blue-200">
+            <p className="text-xs text-slate-600 font-medium">
               Sharanajyoti Tours & Travels Pvt. Ltd. • Official Driver Dispatch & Shift Console
             </p>
           </div>
 
           {/* Mode Switcher Pills: Driver Login vs Partner Induction vs Track KYC Status */}
-          <div className="grid grid-cols-3 gap-1.5 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800 mb-5 text-[11px] sm:text-xs">
+          <div className="grid grid-cols-3 gap-1.5 bg-sky-50 p-1.5 rounded-2xl border border-sky-200 mb-5 text-[11px] sm:text-xs">
             <button
               type="button"
               onClick={() => { setAuthMode('LOGIN'); setLoginError(''); }}
               className={`py-2.5 px-2 rounded-xl font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                 authMode === 'LOGIN'
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-gradient-to-r from-blue-600 to-sky-600 text-white shadow-md'
+                  : 'text-slate-600 hover:text-blue-800 hover:bg-sky-100'
               }`}
             >
               <User className="w-3.5 h-3.5 shrink-0" />
@@ -1734,8 +1813,8 @@ export const DriverWebsite: React.FC = () => {
               onClick={() => { setAuthMode('SIGNUP'); setRegError(''); }}
               className={`py-2.5 px-2 rounded-xl font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                 authMode === 'SIGNUP'
-                  ? 'bg-gradient-to-r from-[#ED1735] to-rose-600 text-white shadow-lg'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-gradient-to-r from-[#ED1735] to-rose-600 text-white shadow-md'
+                  : 'text-slate-600 hover:text-blue-800 hover:bg-sky-100'
               }`}
             >
               <Award className="w-3.5 h-3.5 shrink-0" />
@@ -1746,8 +1825,8 @@ export const DriverWebsite: React.FC = () => {
               onClick={() => { setAuthMode('STATUS'); setStatusLookupError(''); }}
               className={`py-2.5 px-2 rounded-xl font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                 authMode === 'STATUS'
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
+                  : 'text-slate-600 hover:text-blue-800 hover:bg-sky-100'
               }`}
             >
               <FileCheck className="w-3.5 h-3.5 shrink-0" />
@@ -1761,40 +1840,40 @@ export const DriverWebsite: React.FC = () => {
               {/* Driver Credentials Login Form */}
               <form onSubmit={handleDriverLogin} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
                     Driver Mobile Number or Email
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
                       value={loginIdentifier}
                       onChange={e => setLoginIdentifier(e.target.value)}
                       placeholder="Enter registered mobile number or email"
-                      className="w-full pl-9 pr-3 py-3 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                      className="w-full pl-9 pr-3 py-3 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
                     Driver Security PIN / Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type={showPin ? 'text' : 'password'}
                       required
                       value={loginPin}
                       onChange={e => setLoginPin(e.target.value)}
                       placeholder="Enter driver password / PIN"
-                      className="w-full pl-9 pr-10 py-3 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-mono"
+                      className="w-full pl-9 pr-10 py-3 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-mono"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPin(!showPin)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-700 cursor-pointer"
                     >
                       {showPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -1802,8 +1881,8 @@ export const DriverWebsite: React.FC = () => {
                 </div>
 
                 {loginError && (
-                  <div className="p-3 rounded-xl bg-red-950/60 border border-red-500/50 text-red-300 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-center gap-2 font-medium">
+                    <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
                     <span>{loginError}</span>
                   </div>
                 )}
@@ -1811,7 +1890,7 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loginLoading}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-900/40 text-white font-black text-sm active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 shadow-lg text-white font-black text-sm active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>{loginLoading ? 'Logging in…' : 'Login'}</span>
@@ -1914,13 +1993,13 @@ export const DriverWebsite: React.FC = () => {
                 /* Complete Driver & Vehicle Induction Form */
                 <form onSubmit={handleDriverSignup} className="space-y-4">
                   {/* DUTY PROFILE SELECTOR — SHOWN ONLY DURING PARTNER INDUCTION */}
-                  <div className="bg-slate-950/90 p-3.5 rounded-2xl border border-blue-500/30 space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-black uppercase tracking-wider text-slate-300">
-                      <span className="flex items-center gap-1.5 text-amber-300">
+                  <div className="bg-sky-50 p-3.5 rounded-2xl border border-sky-200 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-black uppercase tracking-wider text-[#0F2A5A]">
+                      <span className="flex items-center gap-1.5 text-blue-700">
                         <Sliders className="w-3.5 h-3.5 shrink-0" />
                         <span>Select Working Duty Profile:</span>
                       </span>
-                      <span className="text-[10px] text-slate-400 lowercase">during onboarding</span>
+                      <span className="text-[10px] text-slate-500 lowercase">during onboarding</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1929,18 +2008,18 @@ export const DriverWebsite: React.FC = () => {
                         onClick={() => setAuthDutyChoice('COMPANY_DUTY')}
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                           authDutyChoice === 'COMPANY_DUTY'
-                            ? 'bg-blue-900/60 border-blue-400 text-white shadow-lg ring-2 ring-blue-500/40'
-                            : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800'
+                            ? 'bg-blue-600 border-blue-700 text-white shadow-md ring-2 ring-blue-300'
+                            : 'bg-white border-sky-200 text-slate-600 hover:text-[#0F2A5A] hover:bg-sky-100/70'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-black">
-                          <span className="flex items-center gap-1.5 text-blue-300">
-                            <Building2 className="w-4 h-4 text-blue-400 shrink-0" />
+                          <span className={`flex items-center gap-1.5 ${authDutyChoice === 'COMPANY_DUTY' ? 'text-white' : 'text-blue-700'}`}>
+                            <Building2 className="w-4 h-4 shrink-0" />
                             <span>Company Duty</span>
                           </span>
-                          {authDutyChoice === 'COMPANY_DUTY' && <Check className="w-4 h-4 text-blue-400 shrink-0" />}
+                          {authDutyChoice === 'COMPANY_DUTY' && <Check className="w-4 h-4 text-white shrink-0" />}
                         </div>
-                        <p className="text-[11px] text-slate-300 mt-1.5 leading-snug">
+                        <p className={`text-[11px] mt-1.5 leading-snug ${authDutyChoice === 'COMPANY_DUTY' ? 'text-sky-100' : 'text-slate-600'}`}>
                           Corporate staff shifts, daily route & KM odometer logging (Shift 1 to 10+)
                         </p>
                       </button>
@@ -1950,18 +2029,18 @@ export const DriverWebsite: React.FC = () => {
                         onClick={() => setAuthDutyChoice('REGULAR')}
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                           authDutyChoice === 'REGULAR'
-                            ? 'bg-emerald-950/80 border-emerald-400 text-white shadow-lg ring-2 ring-emerald-500/40'
-                            : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800'
+                            ? 'bg-emerald-600 border-emerald-700 text-white shadow-md ring-2 ring-emerald-300'
+                            : 'bg-white border-sky-200 text-slate-600 hover:text-[#0F2A5A] hover:bg-emerald-50/60'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-black">
-                          <span className="flex items-center gap-1.5 text-emerald-300">
-                            <Car className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <span className={`flex items-center gap-1.5 ${authDutyChoice === 'REGULAR' ? 'text-white' : 'text-emerald-700'}`}>
+                            <Car className="w-4 h-4 shrink-0" />
                             <span>Daily Trips</span>
                           </span>
-                          {authDutyChoice === 'REGULAR' && <Check className="w-4 h-4 text-emerald-400 shrink-0" />}
+                          {authDutyChoice === 'REGULAR' && <Check className="w-4 h-4 text-white shrink-0" />}
                         </div>
-                        <p className="text-[11px] text-emerald-200/90 mt-1.5 leading-relaxed font-semibold">
+                        <p className={`text-[11px] mt-1.5 leading-relaxed font-semibold ${authDutyChoice === 'REGULAR' ? 'text-emerald-50' : 'text-emerald-700'}`}>
                           Local Trips • Outstation • Airport • Tourists • Packages • RAC
                         </p>
                       </button>
@@ -1969,17 +2048,17 @@ export const DriverWebsite: React.FC = () => {
                   </div>
 
                   {/* Official Induction Dossier Header */}
-                  <div className="p-3 bg-slate-950/90 rounded-2xl border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="p-3 bg-sky-50 rounded-2xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-xs font-black text-white flex items-center gap-1.5">
+                      <div className="text-xs font-black text-[#0F2A5A] flex items-center gap-1.5">
                         <Award className="w-4 h-4 text-[#ED1735] shrink-0" />
                         <span>Driver & Vehicle Induction Dossier (JCPenney / SJT Standards)</span>
                       </div>
-                      <p className="text-[10px] text-slate-400 mt-0.5">
+                      <p className="text-[10px] text-slate-600 mt-0.5">
                         Driver Details + Vehicle Details + Document Validity Dates + 18-Point Physical Safety Checklist
                       </p>
                     </div>
-                    <span className="text-[10px] font-bold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-2.5 py-1 rounded-lg shrink-0 self-start sm:self-center">
+                    <span className="text-[10px] font-bold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg shrink-0 self-start sm:self-center">
                       Official KYC Dossier
                     </span>
                   </div>
@@ -2879,13 +2958,13 @@ export const DriverWebsite: React.FC = () => {
           {/* TAB C: TRACK KYC VERIFICATION STATUS */}
           {authMode === 'STATUS' && (
             <div className="space-y-4 animate-fade-in">
-              <form onSubmit={handleCheckKycStatus} className="p-4 bg-slate-950/90 rounded-2xl border border-emerald-500/30 space-y-3">
+              <form onSubmit={handleCheckKycStatus} className="p-4 bg-sky-50 rounded-2xl border border-sky-200 space-y-3">
                 <div className="space-y-1">
-                  <div className="text-xs font-black text-white flex items-center gap-1.5">
-                    <FileCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="text-xs font-black text-[#0F2A5A] flex items-center gap-1.5">
+                    <FileCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Track Driver KYC Application Status</span>
                   </div>
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[10px] text-slate-600">
                     Enter your Registered Mobile Number, Email, or Application ID to view live KYC updates
                   </p>
                 </div>
@@ -2897,7 +2976,7 @@ export const DriverWebsite: React.FC = () => {
                     value={statusLookupInput}
                     onChange={e => setStatusLookupInput(e.target.value)}
                     placeholder="Enter mobile number, email, or Application ID"
-                    className="flex-1 px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-emerald-500"
+                    className="flex-1 px-3 py-2.5 bg-white border border-sky-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 outline-none focus:border-emerald-500"
                   />
                   <button
                     type="submit"
@@ -2909,26 +2988,26 @@ export const DriverWebsite: React.FC = () => {
                 </div>
 
                 {statusLookupError && (
-                  <div className="p-2.5 bg-red-950/60 border border-red-500/50 rounded-xl text-red-300 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  <div className="p-2.5 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                     <span>{statusLookupError}</span>
                   </div>
                 )}
               </form>
 
               {statusLookupResult && (
-                <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-3 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                <div className="p-4 bg-white rounded-2xl border border-sky-200 space-y-3 text-xs shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 pb-2.5">
                     <div className="min-w-0">
-                      <div className="font-black text-white text-sm truncate">{statusLookupResult.driver_name}</div>
-                      <div className="text-[10px] text-slate-400 font-mono">
+                      <div className="font-black text-[#0F2A5A] text-sm truncate">{statusLookupResult.driver_name}</div>
+                      <div className="text-[10px] text-slate-500 font-mono">
                         {statusLookupResult.driver_phone} {statusLookupResult.id ? `• Ref: #${String(statusLookupResult.id).slice(0, 12)}` : ''}
                       </div>
                     </div>
                     <span className={`text-[10px] font-black px-2.5 py-1 rounded-full shrink-0 ${
-                      statusLookupResult.kyc_status === 'APPROVED' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' :
-                      statusLookupResult.kyc_status === 'REJECTED' ? 'bg-red-950 text-red-400 border border-red-800' :
-                      'bg-amber-950 text-amber-400 border border-amber-800'
+                      statusLookupResult.kyc_status === 'APPROVED' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
+                      statusLookupResult.kyc_status === 'REJECTED' ? 'bg-red-100 text-red-800 border border-red-300' :
+                      'bg-amber-100 text-amber-800 border border-amber-300'
                     }`}>
                       {statusLookupResult.kyc_status === 'APPROVED' ? '✓ APPROVED & ACTIVATED' :
                        statusLookupResult.kyc_status === 'REJECTED' ? '✕ REJECTED' : '⏳ PENDING OPERATIONS REVIEW'}
@@ -2936,36 +3015,36 @@ export const DriverWebsite: React.FC = () => {
                   </div>
 
                   {/* Live KYC Step Updates */}
-                  <div className="grid grid-cols-3 gap-2 text-[10px] text-center bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
-                    <div className="text-emerald-400 font-bold">
+                  <div className="grid grid-cols-3 gap-2 text-[10px] text-center bg-sky-50 p-2.5 rounded-xl border border-sky-200">
+                    <div className="text-emerald-700 font-bold">
                       <div>1. Submitted</div>
-                      <div className="text-[9px] text-slate-400 font-normal mt-0.5">✓ Received</div>
+                      <div className="text-[9px] text-slate-500 font-normal mt-0.5">✓ Received</div>
                     </div>
-                    <div className={statusLookupResult.kyc_status === 'PENDING' ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold'}>
+                    <div className={statusLookupResult.kyc_status === 'PENDING' ? 'text-amber-700 font-bold' : 'text-emerald-700 font-bold'}>
                       <div>2. Admin Audit</div>
-                      <div className="text-[9px] text-slate-400 font-normal mt-0.5">
+                      <div className="text-[9px] text-slate-500 font-normal mt-0.5">
                         {statusLookupResult.kyc_status === 'PENDING' ? '⏳ In Review' : '✓ Reviewed'}
                       </div>
                     </div>
                     <div className={
-                      statusLookupResult.kyc_status === 'APPROVED' ? 'text-emerald-400 font-bold' :
-                      statusLookupResult.kyc_status === 'REJECTED' ? 'text-red-400 font-bold' :
+                      statusLookupResult.kyc_status === 'APPROVED' ? 'text-emerald-700 font-bold' :
+                      statusLookupResult.kyc_status === 'REJECTED' ? 'text-red-700 font-bold' :
                       'text-slate-500 font-bold'
                     }>
                       <div>3. Activation</div>
-                      <div className="text-[9px] text-slate-400 font-normal mt-0.5">
+                      <div className="text-[9px] text-slate-500 font-normal mt-0.5">
                         {statusLookupResult.kyc_status === 'APPROVED' ? '✓ Active' : statusLookupResult.kyc_status === 'REJECTED' ? '✕ Action Needed' : 'Waiting'}
                       </div>
                     </div>
                   </div>
 
                   {statusLookupResult.kyc_status === 'APPROVED' && (
-                    <div className="p-3 bg-emerald-950/60 border border-emerald-500/40 rounded-xl text-emerald-200 space-y-2">
-                      <div className="font-black text-emerald-300">
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 space-y-2">
+                      <div className="font-black text-emerald-800">
                         🎉 Congratulations! Your Driver Account is ACTIVE
                       </div>
-                      <p className="text-[11px] text-slate-300">
-                        Assigned Yellow-Board Vehicle: <strong className="font-mono text-amber-300">{statusLookupResult.assigned_vehicle_reg || statusLookupResult.vehicle_reg || 'Verified by Admin'}</strong>.
+                      <p className="text-[11px] text-slate-700">
+                        Assigned Yellow-Board Vehicle: <strong className="font-mono text-blue-800">{statusLookupResult.assigned_vehicle_reg || statusLookupResult.vehicle_reg || 'Verified by Admin'}</strong>.
                         Please sign in using your registered mobile number and password.
                       </p>
                       <button
@@ -2982,20 +3061,20 @@ export const DriverWebsite: React.FC = () => {
                   )}
 
                   {statusLookupResult.kyc_status === 'PENDING' && (
-                    <div className="p-3 bg-amber-950/60 border border-amber-500/40 rounded-xl text-amber-200 text-[11px] space-y-1">
-                      <div className="font-bold text-amber-300">⏳ Verification In Progress</div>
+                    <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-[11px] space-y-1">
+                      <div className="font-bold text-amber-800">⏳ Verification In Progress</div>
                       <div>Your documents and vehicle induction application are currently under review by SJT Operations Admin. Once approved, you can log in directly using your mobile number and password.</div>
                     </div>
                   )}
 
                   {statusLookupResult.kyc_status === 'REJECTED' && (
-                    <div className="p-3 bg-red-950/60 border border-red-500/40 rounded-xl text-red-200 text-[11px] space-y-1">
+                    <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-900 text-[11px] space-y-1">
                       <div className="font-bold">Rejection Reason:</div>
                       <div>{statusLookupResult.rejection_reason || 'Documents failed RTO verification standards.'}</div>
                       <button
                         type="button"
                         onClick={() => setAuthMode('SIGNUP')}
-                        className="mt-2 text-xs font-bold text-red-300 underline cursor-pointer"
+                        className="mt-2 text-xs font-bold text-red-700 underline cursor-pointer"
                       >
                         Re-submit Application with Clear Documents →
                       </button>
@@ -3007,7 +3086,7 @@ export const DriverWebsite: React.FC = () => {
           )}
 
           {/* Bottom Card Navigation: Driver Sign In / Partner Induction Button */}
-          <div className="pt-4 mt-6 border-t border-slate-800 text-center">
+          <div className="pt-4 mt-6 border-t border-sky-200 text-center">
             {authMode === 'SIGNUP' ? (
               <button
                 type="button"
@@ -3016,9 +3095,9 @@ export const DriverWebsite: React.FC = () => {
                   setLoginError('');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="w-full py-3 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-xs text-blue-300 hover:text-white font-black transition cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-200 text-xs text-blue-700 hover:text-blue-900 font-black transition cursor-pointer inline-flex items-center justify-center gap-2"
               >
-                <KeyRound className="w-4 h-4 text-blue-400" />
+                <KeyRound className="w-4 h-4 text-blue-600" />
                 <span>Already Registered? Go to Driver Login</span>
               </button>
             ) : (
@@ -3029,9 +3108,9 @@ export const DriverWebsite: React.FC = () => {
                   setRegError('');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#ED1735]/20 to-rose-600/20 hover:from-[#ED1735]/30 hover:to-rose-600/30 border border-rose-500/40 text-xs text-rose-200 hover:text-white font-black transition cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rose-50 to-sky-50 hover:from-rose-100 hover:to-sky-100 border border-rose-300 text-xs text-rose-700 hover:text-rose-900 font-black transition cursor-pointer inline-flex items-center justify-center gap-2"
               >
-                <Award className="w-4 h-4 text-rose-400 shrink-0" />
+                <Award className="w-4 h-4 text-[#ED1735] shrink-0" />
                 <span>Driver Sign In • Partner Induction (Upload Documents)</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
@@ -3047,42 +3126,42 @@ export const DriverWebsite: React.FC = () => {
   // VIEW 2: MAIN DRIVER WEBSITE COCKPIT
   // =========================================================================
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans w-full max-w-full overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 text-slate-900 flex flex-col font-sans w-full max-w-full overflow-x-hidden">
       {/* ============================================================ */}
-      {/* 1. TOP HEADER & DESKTOP NAVIGATION BAR (RESPONSIVE & ZERO-OVERFLOW) */}
+      {/* 1. TOP HEADER & DESKTOP NAVIGATION BAR (RESPONSIVE & ATTRACTIVE LIGHT BLUE THEME) */}
       {/* ============================================================ */}
-      <header className="sticky top-0 z-40 bg-[#071B49] border-b border-blue-900/60 shadow-xl w-full max-w-full overflow-hidden">
+      <header className="sticky top-0 z-40 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] border-b border-sky-300/60 shadow-lg w-full max-w-full overflow-hidden">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           {/* Top Row: Responsive Layout (Zero horizontal overflow on mobile) */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2.5 sm:py-0 sm:h-16 gap-2">
             {/* Top Bar for Mobile / Left Section for Desktop */}
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-[#ED1735] to-rose-600 flex items-center justify-center text-white shadow-md shadow-red-900/30 font-black text-xs sm:text-sm shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-[#ED1735] to-rose-500 flex items-center justify-center text-white shadow-md font-black text-xs sm:text-sm shrink-0 ring-2 ring-white/30">
                   {driverName ? driverName.split(' ').filter(Boolean).map((n: string) => n[0]).join('').slice(0, 2).toUpperCase() : (activeChauffeur.avatar || 'SC')}
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     <h1 className="text-xs sm:text-base font-black tracking-wide text-white truncate">SJT DRIVERS</h1>
-                    <span className="bg-emerald-500/20 text-emerald-400 text-[9px] sm:text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border border-emerald-500/30 shrink-0">
+                    <span className="bg-emerald-400/25 text-white text-[9px] sm:text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border border-emerald-200/50 shrink-0">
                       WEB
                     </span>
                     {/* Mode Pill in Title */}
                     <span className={`text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shrink-0 ${
                       driverMode === 'COMPANY_DUTY'
-                        ? 'bg-blue-500/20 text-blue-300 border border-blue-400/30'
-                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                        ? 'bg-white/20 text-white border border-white/35'
+                        : 'bg-emerald-400/25 text-white border border-emerald-200/50'
                     }`}>
                       {driverMode === 'COMPANY_DUTY' ? <Building2 className="w-3 h-3" /> : <Car className="w-3 h-3" />}
                       <span>{driverMode === 'COMPANY_DUTY' ? 'Company Duty' : 'Daily Trips'}</span>
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-blue-200 font-mono truncate">
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-sky-100 font-mono truncate">
                     <span className="font-bold text-white truncate">{driverName}</span>
-                    <span className="text-slate-400">•</span>
-                    <span className="text-amber-300 font-bold shrink-0">{vehicleReg}</span>
-                    <span className="text-slate-400 hidden sm:inline">•</span>
-                    <span className="hidden sm:inline text-slate-300">{vehicleType}</span>
+                    <span className="text-sky-200">•</span>
+                    <span className="text-amber-200 font-bold shrink-0">{vehicleReg}</span>
+                    <span className="text-sky-200 hidden sm:inline">•</span>
+                    <span className="hidden sm:inline text-sky-100">{vehicleType}</span>
                   </div>
                 </div>
               </div>
@@ -3092,7 +3171,7 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => refreshData()}
-                  className="p-1.5 rounded-lg bg-slate-800 text-blue-400 border border-slate-700 active:scale-95"
+                  className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/25 active:scale-95"
                   title="Sync bookings"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -3100,7 +3179,7 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDriverSignOut}
-                  className="p-1.5 rounded-lg bg-slate-800 text-rose-400 border border-slate-700 active:scale-95"
+                  className="p-1.5 rounded-lg bg-white/15 hover:bg-rose-500/80 text-white border border-white/25 active:scale-95"
                   title="Sign Out"
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -3114,14 +3193,14 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleSwitchMode(driverMode === 'COMPANY_DUTY' ? 'REGULAR' : 'COMPANY_DUTY')}
-                className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1.5 shadow-md cursor-pointer active:scale-95 ${
+                className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer active:scale-95 ${
                   driverMode === 'COMPANY_DUTY'
                     ? todayCompletedShiftsCount > 0
-                      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white shadow-emerald-900/40 ring-1 ring-emerald-400/50'
-                      : 'bg-gradient-to-r from-slate-800 to-blue-900/80 hover:from-slate-700 text-blue-200 border border-blue-500/30'
+                      ? 'bg-emerald-500 hover:bg-emerald-400 text-white border border-emerald-200/60'
+                      : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'
                     : driverOnboardedType === 'REGULAR'
-                    ? 'bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700'
-                    : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 text-white shadow-blue-900/40 ring-1 ring-blue-400/50'
+                    ? 'bg-white/10 text-sky-100 border border-white/20'
+                    : 'bg-white text-blue-700 hover:bg-sky-50 border border-white'
                 }`}
                 title={driverMode === 'COMPANY_DUTY' ? 'Switch to Daily Passenger Trips Driver' : 'Switch to Corporate Company Duty Shifts'}
               >
@@ -3132,7 +3211,7 @@ export const DriverWebsite: React.FC = () => {
                       {activeDuty 
                         ? 'Shift Active (Check Out First)' 
                         : todayCompletedShiftsCount > 0 
-                        ? '✨ All Shifts Done • Daily Trips ➔' 
+                        ? '✨ Shifts Done • Daily Trips ➔' 
                         : '🔒 Shift 1 Pending • Daily Trips'}
                     </span>
                   </>
@@ -3155,11 +3234,11 @@ export const DriverWebsite: React.FC = () => {
                 disabled={availabilitySaving}
                 className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 border shadow-sm cursor-pointer shrink-0 active:scale-95 ${
                   isOnline 
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30' 
-                    : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                    ? 'bg-emerald-500 text-white border-emerald-200 hover:bg-emerald-400' 
+                    : 'bg-white/15 text-white border-white/30 hover:bg-white/25'
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`}></span>
+                <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-white animate-pulse' : 'bg-sky-200'}`}></span>
                 <span>{isOnline ? 'Online' : 'Offline'}</span>
               </button>
 
@@ -3167,17 +3246,17 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => refreshData()}
-                className="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                className="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold items-center gap-1.5 shadow-sm transition-all cursor-pointer"
                 title="Sync with server for live customer bookings"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-blue-400" />
+                <RefreshCw className="w-3.5 h-3.5 text-sky-100" />
                 <span className="hidden md:inline">Sync</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleDriverSignOut}
-                className="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold transition-all cursor-pointer items-center gap-1"
+                className="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-rose-500/80 text-white border border-white/25 text-xs font-bold transition-all cursor-pointer items-center gap-1"
                 title="Switch Driver Profile or Sign Out"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -3188,17 +3267,17 @@ export const DriverWebsite: React.FC = () => {
                 href="https://sjttarvels.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:flex px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold transition-all cursor-pointer items-center gap-1"
+                className="hidden md:flex px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold transition-all cursor-pointer items-center gap-1"
                 title="Open Customer Website"
               >
-                <Monitor className="w-3.5 h-3.5 text-blue-400" />
+                <Monitor className="w-3.5 h-3.5 text-sky-100" />
                 <span>Customer Web</span>
               </a>
             </div>
           </div>
 
           {/* Desktop Navigation Tabs: DYNAMIC BASED ON DRIVER MODE */}
-          <nav className="flex items-center gap-1 overflow-x-auto py-2 border-t border-blue-900/40 scrollbar-none w-full max-w-full">
+          <nav className="flex items-center gap-1.5 overflow-x-auto py-2 border-t border-white/20 scrollbar-none w-full max-w-full">
             {currentNavTabs.map(tab => (
               <button
                 key={tab.id}
@@ -3207,9 +3286,9 @@ export const DriverWebsite: React.FC = () => {
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === tab.id
                     ? driverMode === 'COMPANY_DUTY'
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-900/40 ring-1 ring-blue-400'
-                      : 'bg-[#ED1735] text-white shadow-md shadow-red-900/30'
-                    : 'text-blue-200 hover:text-white hover:bg-blue-900/40'
+                      ? 'bg-white text-blue-700 shadow-md'
+                      : 'bg-white text-[#ED1735] shadow-md'
+                    : 'text-sky-50 hover:text-white hover:bg-white/15'
                 }`}
               >
                 {tab.icon}
@@ -3219,8 +3298,8 @@ export const DriverWebsite: React.FC = () => {
                     tab.count.includes('🚨')
                       ? 'bg-amber-400 text-slate-950 animate-pulse'
                       : activeTab === tab.id 
-                      ? 'bg-black/30 text-white' 
-                      : 'bg-blue-900/80 text-blue-300'
+                      ? 'bg-blue-100 text-blue-800' 
+                      : 'bg-white/20 text-white'
                   }`}>
                     {tab.count}
                   </span>
@@ -3238,10 +3317,10 @@ export const DriverWebsite: React.FC = () => {
 
         {/* OFFICIAL ANNOUNCEMENT BANNER: DRIVER APP LAUNCHING SOON */}
         {showLaunchBanner && (
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#030e2e] via-[#071B49] to-slate-900 border border-blue-500/40 p-4 sm:p-5 shadow-2xl animate-fade-in">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-100 via-white to-blue-100 border border-sky-200 p-4 sm:p-5 shadow-md animate-fade-in">
             <div className="flex flex-col lg:flex-row items-center gap-5">
               {/* Official Banner Image */}
-              <div className="w-full lg:w-7/12 relative group overflow-hidden rounded-2xl shadow-xl border border-blue-400/30">
+              <div className="w-full lg:w-7/12 relative group overflow-hidden rounded-2xl shadow-md border border-sky-200">
                 <img 
                   src="/sjt_driver_app_launching_soon.jpg" 
                   alt="SJT Cabs Driver App Launching Soon" 
@@ -3252,43 +3331,43 @@ export const DriverWebsite: React.FC = () => {
               {/* Banner Details & Interactive Action */}
               <div className="w-full lg:w-5/12 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="bg-[#ED1735] text-white text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-md flex items-center gap-1.5">
+                  <span className="bg-[#ED1735] text-white text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>
                     <span>Launching Next Month End!</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowLaunchBanner(false)}
-                    className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-white/10"
+                    className="p-1 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-sky-200/50 cursor-pointer"
                     title="Dismiss Banner"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <h3 className="text-lg font-black text-white leading-tight">
+                <h3 className="text-lg font-black text-[#0F2A5A] leading-tight">
                   SJT Cabs Driver Android App Launching Soon!
                 </h3>
 
-                <p className="text-xs text-blue-200 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   A dedicated Android app for SJT drivers to receive instant passenger ride requests, manage shift duties, upload documents, and track odometer logs.
                 </p>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300 pt-1">
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-700 pt-1">
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>Instant Ride Offers</span>
                   </div>
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>Company Shift Duties</span>
                   </div>
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>Real-time Navigation</span>
                   </div>
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>100% Yellow-Board Fleet</span>
                   </div>
                 </div>
@@ -3301,7 +3380,7 @@ export const DriverWebsite: React.FC = () => {
                       setShowPreRegisterModal(true);
                       setPreRegisterSuccess(false);
                     }}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs rounded-xl shadow-lg shadow-amber-900/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Bell className="w-4 h-4 fill-current" />
                     <span>Pre-Register for Early Android APK Access</span>
@@ -3314,17 +3393,17 @@ export const DriverWebsite: React.FC = () => {
 
         {/* Pre-Register Modal */}
         {showPreRegisterModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-            <div className="w-full max-w-md bg-slate-900 border border-blue-500/40 rounded-3xl p-6 shadow-2xl text-left space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+            <div className="w-full max-w-md bg-white border-2 border-sky-200 rounded-3xl p-6 shadow-2xl text-left space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                 <div className="flex items-center gap-2">
-                  <Bell className="w-5 h-5 text-amber-400" />
-                  <h4 className="text-base font-black text-white">Pre-Register for SJT Driver App</h4>
+                  <Bell className="w-5 h-5 text-amber-500" />
+                  <h4 className="text-base font-black text-[#0F2A5A]">Pre-Register for SJT Driver App</h4>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowPreRegisterModal(false)}
-                  className="p-1 text-slate-400 hover:text-white"
+                  className="p-1 text-slate-400 hover:text-slate-700"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -3332,19 +3411,19 @@ export const DriverWebsite: React.FC = () => {
 
               {!preRegisterSuccess ? (
                 <div className="space-y-4">
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs text-slate-600">
                     We'll send the direct Android APK download link straight to your WhatsApp as soon as the app goes live next month end!
                   </p>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-[#0F2A5A] mb-1">
                       Your WhatsApp Mobile Number
                     </label>
                     <input
                       type="tel"
                       value={preRegisterPhone}
                       onChange={e => setPreRegisterPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-amber-400"
+                      className="w-full px-3.5 py-2.5 bg-sky-50 border border-sky-200 rounded-xl text-xs font-bold text-slate-900 outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -3361,16 +3440,16 @@ export const DriverWebsite: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="p-4 bg-emerald-950/50 border border-emerald-500/40 rounded-2xl text-center space-y-2">
-                  <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-                  <h5 className="text-sm font-black text-white">Pre-Registration Confirmed!</h5>
-                  <p className="text-xs text-slate-300">
-                    Your number <strong className="text-amber-300">{preRegisterPhone}</strong> is enrolled for early APK access.
+                <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-center space-y-2">
+                  <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
+                  <h5 className="text-sm font-black text-[#0F2A5A]">Pre-Registration Confirmed!</h5>
+                  <p className="text-xs text-slate-600">
+                    Your number <strong className="text-emerald-700">{preRegisterPhone}</strong> is enrolled for early APK access.
                   </p>
                   <button
                     type="button"
                     onClick={() => setShowPreRegisterModal(false)}
-                    className="mt-3 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl cursor-pointer"
+                    className="mt-3 px-4 py-2 bg-sky-100 hover:bg-sky-200 text-blue-800 text-xs font-bold rounded-xl cursor-pointer"
                   >
                     Done
                   </button>
@@ -3394,15 +3473,15 @@ export const DriverWebsite: React.FC = () => {
                   <span className="text-xs font-black uppercase text-amber-300 tracking-wider">
                     🚨 {incomingRideRequests.length} New Passenger Ride Request Available!
                   </span>
-                  <span className="bg-amber-400/20 text-amber-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border border-amber-400/30">
+                  <span className="bg-amber-100 text-amber-800 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border border-amber-300">
                     Awaiting Acceptance
                   </span>
                 </div>
-                <div className="text-sm font-black text-white mt-0.5">
+                <div className="text-sm font-black text-[#0F2A5A] mt-0.5">
                   {incomingRideRequests[0].pickup} → {incomingRideRequests[0].destination}
                 </div>
-                <div className="text-xs text-slate-300">
-                  Fare: <strong className="text-emerald-400 font-mono">₹{incomingRideRequests[0].quoted_amount || incomingRideRequests[0].quotedAmount}</strong> • Customer: {incomingRideRequests[0].customer_name || incomingRideRequests[0].customerName}
+                <div className="text-xs text-slate-600">
+                  Fare: <strong className="text-emerald-700 font-mono">₹{incomingRideRequests[0].quoted_amount || incomingRideRequests[0].quotedAmount}</strong> • Customer: {incomingRideRequests[0].customer_name || incomingRideRequests[0].customerName}
                 </div>
               </div>
             </div>
@@ -3412,7 +3491,7 @@ export const DriverWebsite: React.FC = () => {
                 type="button"
                 onClick={() => handleAcceptRide(incomingRideRequests[0])}
                 disabled={Boolean(acceptingRideId)}
-                className="flex-1 sm:flex-initial px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xs rounded-xl shadow-lg shadow-emerald-900/40 transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="flex-1 sm:flex-initial px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <Check className="w-4 h-4" />
                 <span>{acceptingRideId ? 'Accepting…' : 'Accept Ride Now'}</span>
@@ -3420,7 +3499,7 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('TRIPS')}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 cursor-pointer"
+                className="px-4 py-2.5 bg-white hover:bg-sky-50 text-[#0F2A5A] font-bold text-xs rounded-xl border border-sky-200 cursor-pointer"
               >
                 View Trips
               </button>
@@ -3434,28 +3513,28 @@ export const DriverWebsite: React.FC = () => {
         {!isApprovedDriver && activeTab !== 'KYC' && (
           <div className="space-y-6 animate-fade-in max-w-4xl mx-auto">
             {/* Big Alert Hero */}
-            <div className="bg-gradient-to-br from-amber-950/80 via-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="bg-gradient-to-br from-amber-50 via-white to-sky-50 border-2 border-amber-300 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-80 h-80 bg-sky-200/30 rounded-full blur-3xl pointer-events-none"></div>
 
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-amber-500/20">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-amber-200">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-600 shrink-0">
                     <ShieldAlert className="w-8 h-8 animate-pulse" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border border-amber-500/40 flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                      <span className="bg-amber-100 text-amber-800 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border border-amber-300 flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
                         <span>KYC Audit In Progress</span>
                       </span>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-[11px] font-mono text-slate-500">
                         Ref: #{submittedKycResult?.application_id || driverKyc?.id || `KYC-BLR-${driverPhone.replace(/\D/g, '').slice(-4)}`}
                       </span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-white mt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F2A5A] mt-1">
                       Duty Dashboard is Locked Under Admin Audit
                     </h2>
-                    <p className="text-xs text-amber-200/80 mt-0.5">
+                    <p className="text-xs text-amber-800 mt-0.5">
                       12 Mandatory KYC documents submitted • Awaiting SJT Central Admin verification
                     </p>
                   </div>
@@ -3482,7 +3561,7 @@ export const DriverWebsite: React.FC = () => {
                         alert(err instanceof Error ? err.message : 'Could not refresh verification status.');
                       }
                     }}
-                    className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs rounded-xl shadow-lg transition cursor-pointer flex items-center gap-2"
+                    className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-black text-xs rounded-xl shadow-md transition cursor-pointer flex items-center gap-2"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Check & Refresh Status</span>
@@ -3490,7 +3569,7 @@ export const DriverWebsite: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleDriverSignOut}
-                    className="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl border border-slate-700 transition cursor-pointer flex items-center gap-1.5"
+                    className="px-3 py-2.5 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs rounded-xl border border-sky-200 transition cursor-pointer flex items-center gap-1.5"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Sign Out</span>
@@ -3500,32 +3579,32 @@ export const DriverWebsite: React.FC = () => {
 
               {/* Status Details Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 my-6 font-mono text-xs">
-                <div className="p-3.5 bg-slate-950/80 rounded-2xl border border-slate-800">
-                  <span className="text-slate-400 text-[10px] uppercase font-sans block">Driver Partner</span>
-                  <strong className="text-white text-sm font-sans">{driverName}</strong>
-                  <div className="text-blue-400 text-[11px] mt-0.5">📱 {driverPhone}</div>
+                <div className="p-3.5 bg-sky-50/90 rounded-2xl border border-sky-200">
+                  <span className="text-slate-500 text-[10px] uppercase font-sans block">Driver Partner</span>
+                  <strong className="text-[#0F2A5A] text-sm font-sans">{driverName}</strong>
+                  <div className="text-blue-700 text-[11px] mt-0.5">📱 {driverPhone}</div>
                 </div>
 
-                <div className="p-3.5 bg-slate-950/80 rounded-2xl border border-slate-800">
-                  <span className="text-slate-400 text-[10px] uppercase font-sans block">Assigned Commercial Vehicle</span>
-                  <strong className="text-amber-300 text-sm font-mono">{vehicleReg}</strong>
-                  <div className="text-slate-300 text-[11px] font-sans mt-0.5 truncate">{vehicleType}</div>
+                <div className="p-3.5 bg-sky-50/90 rounded-2xl border border-sky-200">
+                  <span className="text-slate-500 text-[10px] uppercase font-sans block">Assigned Commercial Vehicle</span>
+                  <strong className="text-blue-800 text-sm font-mono">{vehicleReg}</strong>
+                  <div className="text-slate-600 text-[11px] font-sans mt-0.5 truncate">{vehicleType}</div>
                 </div>
 
-                <div className="p-3.5 bg-slate-950/80 rounded-2xl border border-slate-800">
-                  <span className="text-slate-400 text-[10px] uppercase font-sans block">Verification State</span>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30 font-bold text-xs mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <div className="p-3.5 bg-sky-50/90 rounded-2xl border border-sky-200">
+                  <span className="text-slate-500 text-[10px] uppercase font-sans block">Verification State</span>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs mt-0.5">
+                    <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                     <span>UNDER REVIEW</span>
                   </div>
-                  <div className="text-[10px] text-slate-400 font-sans mt-1">
+                  <div className="text-[10px] text-slate-600 font-sans mt-1">
                     Company Duties & Daily Trips Locked
                   </div>
                 </div>
               </div>
 
               {/* Submitted Documents Dossier with Live Preview */}
-              <div className="space-y-3 pt-2 border-t border-slate-800">
+              <div className="space-y-3 pt-2 border-t border-sky-200">
                 {(() => {
                   const docLabels: Record<string, string> = {
                     rc: 'RC Card (Registration)',
@@ -3552,11 +3631,11 @@ export const DriverWebsite: React.FC = () => {
                   return (
                     <>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-black uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                          <FileCheck className="w-4 h-4 text-emerald-400" />
+                        <span className="text-xs font-black uppercase tracking-wider text-[#0F2A5A] flex items-center gap-2">
+                          <FileCheck className="w-4 h-4 text-emerald-600" />
                           <span>{entries.length > 0 ? `${entries.length} Submitted Documents Dossier (Under Central Audit)` : 'Submitted Documents Dossier (Under Central Audit)'}</span>
                         </span>
-                        <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-800">
+                        <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
                           ✓ {entries.length > 0 ? `${entries.length} Documents Uploaded` : 'Documents Uploaded'}
                         </span>
                       </div>
@@ -3566,16 +3645,16 @@ export const DriverWebsite: React.FC = () => {
                           const docSrc = item?.data || item?.data_url || item?.url || (item?.storage_key ? `/api/driver/documents/${item.storage_key}` : '');
                           const label = docLabels[key] || key.replace(/_/g, ' ').toUpperCase();
                           return (
-                            <div key={key} className="p-2.5 bg-slate-950/70 rounded-xl border border-slate-800 flex items-center justify-between gap-2 text-slate-300">
+                            <div key={key} className="p-2.5 bg-white rounded-xl border border-sky-200 flex items-center justify-between gap-2 text-slate-700">
                               <div className="flex items-center gap-2 min-w-0 flex-1">
-                                <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${item?.status === 'REJECTED' ? 'text-red-400' : 'text-emerald-400'}`} />
-                                <span className="truncate">{label}</span>
+                                <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${item?.status === 'REJECTED' ? 'text-red-500' : 'text-emerald-600'}`} />
+                                <span className="truncate font-semibold">{label}</span>
                               </div>
                               {docSrc && (
                                 <button
                                   type="button"
                                   onClick={() => setPreviewingImage({ url: docSrc, title: label })}
-                                  className="px-2 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold shrink-0 cursor-pointer"
+                                  className="px-2 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold shrink-0 cursor-pointer"
                                 >
                                   View
                                 </button>
@@ -3611,128 +3690,148 @@ export const DriverWebsite: React.FC = () => {
         {/* ============================================================ */}
         {isApprovedDriver && driverMode === 'COMPANY_DUTY' && activeTab === 'SHIFTS' && (
           <div className="space-y-6 animate-fade-in">
-            {/* HERO COCKPIT CARD: TODAY'S SHIFT DUTIES & DISTANCE (ZERO EARNINGS - ONLY KM & SHIFTS) */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#071B49] via-slate-900 to-[#0A2668] text-white p-6 rounded-3xl shadow-2xl border border-blue-500/30">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            {/* HERO COCKPIT CARD: TODAY + MONTHLY SHIFT DUTIES & DISTANCE */}
+            <div className="relative overflow-hidden bg-white text-slate-900 p-6 rounded-3xl shadow-md border-2 border-sky-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sky-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400">
+                  <div className="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-200 flex items-center justify-center text-blue-700">
                     <Building2 className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-black tracking-wide text-white flex items-center gap-2">
+                    <h2 className="text-xl font-black tracking-wide text-[#0F2A5A] flex flex-wrap items-center gap-2">
                       <span>Corporate Company Duty & Shift Console</span>
-                      <span className="bg-blue-500/20 text-blue-300 text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-blue-400/30 flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
-                        <span>{todayCompletedShiftsCount} Shifts Logged Today</span>
+                      <span className="bg-blue-100 text-blue-800 text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-blue-200 flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+                        <span>{todayDuties.length} Shifts Today</span>
                       </span>
                     </h2>
-                    <p className="text-xs text-blue-200">
-                      Official corporate shift odometer logging system • Driver fills company name & start/end mileage
+                    <p className="text-xs text-slate-600">
+                      Official corporate shift odometer logging • Auto-switches to next shift on check-out & tracks monthly totals
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-300 uppercase block font-bold">Vehicle Reg #</span>
-                    <strong className="text-sm font-mono text-amber-300 font-bold">{vehicleReg}</strong>
+                    <span className="text-[10px] text-slate-500 uppercase block font-bold">Vehicle Reg #</span>
+                    <strong className="text-sm font-mono text-blue-700 font-black">{vehicleReg}</strong>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-300 uppercase block font-bold">Current Date</span>
-                    <strong className="text-sm font-mono text-white">{indiaToday}</strong>
+                    <span className="text-[10px] text-slate-500 uppercase block font-bold">Current Date</span>
+                    <strong className="text-sm font-mono text-[#0F2A5A]">{indiaToday}</strong>
                   </div>
                 </div>
               </div>
 
-              {/* Prominent KM & Shift Metrics (Strictly NO EARNINGS!) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center justify-between">
+              {/* Prominent KM, Today & Monthly Shift Metrics */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                <div className="bg-sky-50/90 p-4 rounded-2xl border border-sky-200 flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">Total Day Distance Run</span>
+                    <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">Today Distance Run</span>
                     <div className="flex items-baseline gap-1.5 mt-1">
-                      <strong className="text-3xl font-black font-mono text-emerald-400 tracking-tight">
+                      <strong className="text-3xl font-black font-mono text-emerald-600 tracking-tight">
                         {totalTodayShiftKm}
                       </strong>
-                      <span className="text-sm font-bold text-emerald-300">KM</span>
+                      <span className="text-sm font-bold text-emerald-700">KM</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700">
                     <Gauge className="w-5 h-5" />
                   </div>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center justify-between">
+                <div className="bg-sky-50/90 p-4 rounded-2xl border border-sky-200 flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">Total Shifts Completed</span>
+                    <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">Today Shifts Logged</span>
                     <div className="flex items-baseline gap-1.5 mt-1">
-                      <strong className="text-3xl font-black font-mono text-white tracking-tight">
+                      <strong className="text-3xl font-black font-mono text-[#0F2A5A] tracking-tight">
                         {todayCompletedShiftsCount}
                       </strong>
-                      <span className="text-sm font-bold text-slate-300">Shifts</span>
+                      <span className="text-sm font-bold text-blue-700">Done ({todayDuties.length} total)</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
+                  <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700">
                     <Clock className="w-5 h-5" />
                   </div>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center justify-between">
+                <div className="bg-indigo-50/80 p-4 rounded-2xl border border-indigo-200 flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">Current Duty State</span>
-                    <strong className="text-base font-black text-amber-300 block mt-1">
-                      {activeDuty ? `${activeDuty.shiftName || dutyShift} Active` : 'Ready for Next Shift'}
+                    <span className="text-[11px] font-bold text-indigo-800 uppercase tracking-wider block">Month Total Shifts</span>
+                    <div className="flex items-baseline gap-1.5 mt-1">
+                      <strong className="text-3xl font-black font-mono text-indigo-700 tracking-tight">
+                        {monthDuties.length}
+                      </strong>
+                      <span className="text-xs font-bold text-indigo-600">in {selectedDutyMonth === 'ALL' ? 'All Time' : selectedDutyMonth}</span>
+                    </div>
+                  </div>
+                  <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-700">
+                    <Calendar className="w-5 h-5" />
+                  </div>
+                </div>
+
+                <div className="bg-sky-50/90 p-4 rounded-2xl border border-sky-200 flex items-center justify-between">
+                  <div>
+                    <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">Current Duty State</span>
+                    <strong className="text-base font-black text-blue-700 block mt-1">
+                      {activeDuty ? `${activeDuty.shiftName || dutyShift} Active` : `Ready: ${dutyShift}`}
                     </strong>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-500">
                       {activeDuty ? `Started at ${activeDuty.startKm || activeDuty.start_km} KM` : 'Check in below to begin'}
                     </span>
                   </div>
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${activeDuty ? 'bg-amber-500/20 text-amber-400 animate-pulse' : 'bg-slate-700 text-slate-400'}`}>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${activeDuty ? 'bg-amber-100 text-amber-600 animate-pulse' : 'bg-blue-100 text-blue-600'}`}>
                     <Car className="w-5 h-5" />
                   </div>
                 </div>
               </div>
 
-              {/* Horizontal Scrollable Carousel of Completed Shifts Today */}
-              <div className="pt-5 border-t border-white/10 space-y-2">
-                <div className="flex items-center justify-between text-xs text-slate-300 font-bold uppercase tracking-wider">
-                  <span>Shift-Wise Distance Breakdown for Today:</span>
-                  <span className="text-emerald-400 font-mono">{todayDuties.length} logged shift(s)</span>
+              {/* Today's Completed & Active Shifts Breakdown */}
+              <div className="pt-5 mt-4 border-t border-sky-100 space-y-2.5">
+                <div className="flex items-center justify-between text-xs text-slate-600 font-bold uppercase tracking-wider">
+                  <span>All Shifts Logged Today ({indiaToday}):</span>
+                  <span className="text-blue-700 font-mono">{todayDuties.length} shift(s) today</span>
                 </div>
 
                 {todayDuties.length > 0 ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
                     {todayDuties.map((d, idx) => {
                       const sName = d.shift_name || d.shiftName || `Shift ${idx + 1}`;
+                      const isCheckedOut = Boolean(d.logoutTime || d.logout_time);
                       const sKm = Number(d.dailyKm ?? d.daily_km ?? (d.endKm && d.startKm ? d.endKm - d.startKm : 0));
                       return (
                         <div
                           key={d.id || idx}
-                          className="bg-white/10 hover:bg-white/15 backdrop-blur-md p-3 rounded-2xl border border-white/15 text-left transition-all"
+                          className={`p-3 rounded-2xl border text-left transition-all ${
+                            isCheckedOut
+                              ? 'bg-emerald-50/80 border-emerald-200'
+                              : 'bg-amber-50/90 border-amber-300'
+                          }`}
                         >
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-black text-emerald-300 uppercase tracking-wide">{sName}</span>
-                            <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-0.5">
+                            <span className={`font-black uppercase tracking-wide ${isCheckedOut ? 'text-emerald-800' : 'text-amber-800'}`}>{sName}</span>
+                            <span className={`text-[10px] font-bold flex items-center gap-0.5 ${isCheckedOut ? 'text-emerald-700' : 'text-amber-700'}`}>
                               <CheckCircle2 className="w-3 h-3" />
-                              <span>Done</span>
+                              <span>{isCheckedOut ? 'Done' : 'Active'}</span>
                             </span>
                           </div>
-                          <div className="font-mono font-black text-xl text-white mt-1">
-                            {sKm} <span className="text-xs font-normal text-slate-300">KM</span>
+                          <div className="font-mono font-black text-xl text-[#0F2A5A] mt-1">
+                            {isCheckedOut ? sKm : 'Live'} <span className="text-xs font-normal text-slate-500">{isCheckedOut ? 'KM' : ''}</span>
                           </div>
-                          <div className="text-[11px] text-slate-200 truncate mt-1 font-medium">
+                          <div className="text-[11px] text-slate-700 truncate mt-1 font-semibold">
                             {d.companyName || d.company_name || 'Client Duty'}
                           </div>
-                          <div className="text-[10px] font-mono text-slate-400 mt-0.5">
-                            {d.startKm || d.start_km} → {d.endKm || d.end_km} KM
+                          <div className="text-[10px] font-mono text-slate-500 mt-0.5">
+                            {d.startKm || d.start_km} → {d.endKm || d.end_km || 'Active'} KM
                           </div>
                         </div>
                       );
                     })}
                   </div>
                 ) : (
-                  <div className="p-4 bg-white/5 rounded-2xl border border-white/10 text-center">
-                    <span className="text-xs text-slate-300 flex items-center justify-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-300" />
+                  <div className="p-4 bg-sky-50/70 rounded-2xl border border-sky-200/80 text-center">
+                    <span className="text-xs text-slate-600 flex items-center justify-center gap-2 font-medium">
+                      <Sparkles className="w-4 h-4 text-blue-600" />
                       <span>No shifts completed today yet. Select a shift below to start logging!</span>
                     </span>
                   </div>
@@ -3740,75 +3839,105 @@ export const DriverWebsite: React.FC = () => {
               </div>
             </div>
 
+            {shiftSwitchNotice && (
+              <div className="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 text-xs font-bold flex items-center justify-between gap-3 shadow-sm animate-fade-in">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <span>{shiftSwitchNotice}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShiftSwitchNotice('')}
+                  className="text-emerald-700 hover:text-emerald-950 p-1 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
             {/* TWO-COLUMN DESKTOP WORKSPACE: (LEFT: MULTI-SHIFT SELECTOR & CHECK-IN FORM / RIGHT: ACTIVE LIVE CONSOLE) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               
               {/* LEFT COLUMN: MULTI-SHIFT SELECTOR & DRIVER FORM (7 Cols) */}
-              <div className="lg:col-span-7 bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-xl space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div className="lg:col-span-7 bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-5">
+                <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                   <div className="flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-blue-400" />
-                    <h3 className="text-base font-black text-white">Select Duty Shift to Login (1 to 10+)</h3>
+                    <Clock className="w-5 h-5 text-blue-600" />
+                    <h3 className="text-base font-black text-[#0F2A5A]">Select Duty Shift to Login (1 to 10+)</h3>
                   </div>
-                  <span className="text-xs font-mono font-bold text-blue-300 bg-blue-900/60 px-3 py-1 rounded-xl border border-blue-700">
+                  <span className="text-xs font-mono font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-xl border border-blue-200">
                     Selected: {dutyShift}
                   </span>
                 </div>
 
-                {/* 10 Standard Shifts Grid */}
+                {/* Dynamic 10+ Shifts Grid */}
                 <div className="space-y-3">
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                    {['Shift 1', 'Shift 2', 'Shift 3', 'Shift 4', 'Shift 5', 'Shift 6', 'Shift 7', 'Shift 8', 'Shift 9', 'Shift 10'].map(s => {
-                      const shiftDuty = getTodayShiftDuty(s);
-                      const isDone = Boolean(shiftDuty && (shiftDuty.logoutTime || shiftDuty.logout_time));
-                      const shiftKm = shiftDuty ? Number(shiftDuty.dailyKm ?? shiftDuty.daily_km ?? 0) : null;
-                      const isSelected = dutyShift === s;
+                  {(() => {
+                    const selectedNumMatch = String(dutyShift).match(/^Shift\s+(\d+)$/i);
+                    const selectedNum = selectedNumMatch ? parseInt(selectedNumMatch[1], 10) : 10;
+                    const maxShiftNum = Math.max(10, selectedNum, todayCompletedShiftsCount + 1);
+                    const shiftSlots: string[] = [];
+                    for (let i = 1; i <= maxShiftNum; i++) {
+                      shiftSlots.push(`Shift ${i}`);
+                    }
+                    if (!shiftSlots.some(s => s.toLowerCase() === dutyShift.trim().toLowerCase())) {
+                      shiftSlots.push(dutyShift);
+                    }
+                    return (
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        {shiftSlots.map(s => {
+                          const shiftDuty = getTodayShiftDuty(s);
+                          const isDone = Boolean(shiftDuty && (shiftDuty.logoutTime || shiftDuty.logout_time));
+                          const shiftKm = shiftDuty ? Number(shiftDuty.dailyKm ?? shiftDuty.daily_km ?? 0) : null;
+                          const isSelected = dutyShift === s;
 
-                      return (
-                        <button
-                          key={s}
-                          type="button"
-                          disabled={isDone}
-                          onClick={() => {
-                            if (!isDone) setDutyShift(s);
-                          }}
-                          title={isDone ? `${s} completed today (${shiftKm || 0} km logged). Each shift can only be done once per day.` : `Select ${s}`}
-                          className={`p-2.5 rounded-2xl text-center font-bold text-xs transition-all border ${
-                            isDone
-                              ? 'bg-emerald-950/40 text-emerald-300 border-emerald-600/40 opacity-80 cursor-not-allowed'
-                              : isSelected
-                              ? 'bg-[#071B49] text-white border-blue-400 shadow-lg ring-2 ring-blue-500/40 cursor-pointer active:scale-95'
-                              : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800 cursor-pointer active:scale-95'
-                          }`}
-                        >
-                          <span className="block text-xs font-black">{s}</span>
-                          <span className={`text-[10px] block font-mono mt-1 ${
-                            isDone
-                              ? 'text-emerald-400 font-bold'
-                              : isSelected
-                              ? 'text-blue-200 font-bold'
-                              : 'text-slate-500'
-                          }`}>
-                            {isDone ? `✓ ${shiftKm || 0} km` : isSelected ? '● Active' : 'Available'}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                          return (
+                            <button
+                              key={s}
+                              type="button"
+                              disabled={isDone}
+                              onClick={() => {
+                                if (!isDone) setDutyShift(s);
+                              }}
+                              title={isDone ? `${s} completed today (${shiftKm || 0} km logged). Automatically advanced to next shift.` : `Select ${s}`}
+                              className={`p-2.5 rounded-2xl text-center font-bold text-xs transition-all border ${
+                                isDone
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300 cursor-not-allowed'
+                                  : isSelected
+                                  ? 'bg-gradient-to-r from-blue-600 to-sky-600 text-white border-blue-600 shadow-md ring-2 ring-blue-300 cursor-pointer active:scale-95'
+                                  : 'bg-sky-50/70 text-slate-700 border-sky-200 hover:bg-sky-100 cursor-pointer active:scale-95'
+                              }`}
+                            >
+                              <span className="block text-xs font-black">{s}</span>
+                              <span className={`text-[10px] block font-mono mt-1 ${
+                                isDone
+                                  ? 'text-emerald-700 font-bold'
+                                  : isSelected
+                                  ? 'text-sky-100 font-bold'
+                                  : 'text-slate-500'
+                              }`}>
+                                {isDone ? `✓ ${shiftKm || 0} km` : isSelected ? '● Active' : 'Available'}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
 
                   {todayCompletedShiftsCount > 0 && (
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 bg-emerald-950/30 border border-emerald-800/50 rounded-2xl text-xs text-emerald-300">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-900">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>
                           <strong>{todayCompletedShiftsCount} Shift{todayCompletedShiftsCount > 1 ? 's' : ''} Completed Today</strong> ({totalTodayShiftKm} KM total).
                           {nextAvailableShift && (
-                            <span className="ml-1 text-slate-300">Next available duty: <strong className="text-blue-300">{nextAvailableShift}</strong></span>
+                            <span className="ml-1 text-slate-700">Auto-selected next shift: <strong className="text-blue-700">{dutyShift}</strong></span>
                           )}
                         </span>
                       </div>
                       {lastCompletedEndKm !== null && (
-                        <span className="text-[11px] font-mono text-emerald-300 bg-emerald-900/60 px-2 py-0.5 rounded-lg border border-emerald-700/60 shrink-0 self-start sm:self-auto">
+                        <span className="text-[11px] font-mono text-emerald-800 bg-white px-2 py-0.5 rounded-lg border border-emerald-300 shrink-0 self-start sm:self-auto font-bold">
                           Last End: {lastCompletedEndKm} KM
                         </span>
                       )}
@@ -3821,10 +3950,10 @@ export const DriverWebsite: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowCustomShiftInput(true)}
-                        className="text-xs text-blue-400 hover:text-blue-300 font-bold flex items-center gap-1.5 cursor-pointer"
+                        className="text-xs text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1.5 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
-                        <span>Need Shift 11 or custom route name? Click here</span>
+                        <span>Need custom shift or route name? Click here</span>
                       </button>
                     ) : (
                       <div className="flex items-center gap-2 w-full">
@@ -3832,8 +3961,8 @@ export const DriverWebsite: React.FC = () => {
                           type="text"
                           value={customShiftName}
                           onChange={e => setCustomShiftName(e.target.value)}
-                          placeholder="e.g. Shift 11 or Plant Route"
-                          className="flex-1 px-3 py-1.5 bg-slate-800 border border-blue-400 rounded-xl text-xs font-bold text-white outline-none focus:ring-2 focus:ring-blue-500"
+                          placeholder="e.g. Shift 12 or Night Plant Route"
+                          className="flex-1 px-3 py-1.5 bg-sky-50 border border-blue-400 rounded-xl text-xs font-bold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500"
                         />
                         <button
                           type="button"
@@ -3851,7 +3980,7 @@ export const DriverWebsite: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setShowCustomShiftInput(false)}
-                          className="p-1.5 text-slate-400 hover:text-white cursor-pointer"
+                          className="p-1.5 text-slate-500 hover:text-slate-800 cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -3862,35 +3991,35 @@ export const DriverWebsite: React.FC = () => {
 
                 {/* DUTY CHECK-IN FORM OR ACTIVE SHIFT STATUS */}
                 {activeDuty ? (
-                  <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-blue-950 p-5 rounded-2xl border border-emerald-500/50 space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-emerald-500/20">
+                  <div className="bg-gradient-to-r from-emerald-50 via-sky-50 to-blue-50 p-5 rounded-2xl border-2 border-emerald-300 space-y-4">
+                    <div className="flex items-center justify-between pb-2 border-b border-emerald-200">
                       <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span className="text-xs font-black text-emerald-300 uppercase tracking-wider">
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span className="text-xs font-black text-emerald-800 uppercase tracking-wider">
                           {activeDuty.shiftName || dutyShift} Active & Running
                         </span>
                       </div>
-                      <span className="font-mono text-xs font-black text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-500/40">
+                      <span className="font-mono text-xs font-black text-emerald-800 bg-white px-2.5 py-0.5 rounded-full border border-emerald-300">
                         ⏱ {((dutyTimerSeconds || 0) / 3600).toFixed(1)} Hours ({formatTimer(dutyTimerSeconds)})
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                      <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Assigned Company</span>
-                        <strong className="text-white text-sm mt-0.5 block truncate">
+                      <div className="bg-white p-3 rounded-xl border border-sky-200">
+                        <span className="text-[10px] uppercase font-bold text-slate-500 block">Assigned Company</span>
+                        <strong className="text-[#0F2A5A] text-sm mt-0.5 block truncate">
                           {activeDuty.companyName || activeDuty.company_name || dutyCompany}
                         </strong>
                       </div>
-                      <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Starting Odometer</span>
-                        <strong className="text-emerald-400 font-mono text-base font-black mt-0.5 block">
+                      <div className="bg-white p-3 rounded-xl border border-sky-200">
+                        <span className="text-[10px] uppercase font-bold text-slate-500 block">Starting Odometer</span>
+                        <strong className="text-emerald-700 font-mono text-base font-black mt-0.5 block">
                           {activeDuty.startKm || activeDuty.start_km} KM
                         </strong>
                       </div>
-                      <div className="sm:col-span-2 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Route In Progress</span>
-                        <span className="text-slate-200 text-xs mt-0.5 block truncate">
+                      <div className="sm:col-span-2 bg-white p-3 rounded-xl border border-sky-200">
+                        <span className="text-[10px] uppercase font-bold text-slate-500 block">Route In Progress</span>
+                        <span className="text-slate-700 font-semibold text-xs mt-0.5 block truncate">
                           {activeDuty.pickupLocation || activeDuty.pickup_location || dutyPickup} → {activeDuty.destinationLocation || activeDuty.destination_location || dutyDestination}
                         </span>
                       </div>
@@ -3903,7 +4032,7 @@ export const DriverWebsite: React.FC = () => {
                           const el = document.getElementById('shift-end-km-input');
                           if (el) el.focus();
                         }}
-                        className="w-full sm:flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-lg shadow-emerald-900/40 transition cursor-pointer flex items-center justify-center gap-2"
+                        className="w-full sm:flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2"
                       >
                         <Check className="w-4 h-4" />
                         <span>Enter Ending KM in Right Console ➔</span>
@@ -3911,7 +4040,7 @@ export const DriverWebsite: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleDutyCancelOrReset}
-                        className="w-full sm:w-auto py-3 px-3 bg-slate-800 hover:bg-red-900/40 text-slate-300 hover:text-red-300 text-xs font-bold rounded-xl border border-slate-700 transition cursor-pointer"
+                        className="w-full sm:w-auto py-3 px-3 bg-white hover:bg-red-50 text-slate-700 hover:text-red-700 text-xs font-bold rounded-xl border border-slate-300 transition cursor-pointer"
                         title="Cancel or reset this active shift if started by mistake"
                       >
                         Reset Shift
@@ -3923,11 +4052,11 @@ export const DriverWebsite: React.FC = () => {
                     {/* Assigned Company Dropdown (from Admin) + Trip ID */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">
-                          Assigned Company / Client Name <span className="text-red-400">*</span>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Assigned Company / Client Name <span className="text-red-500">*</span>
                         </label>
                         <div className="relative">
-                          <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <Building2 className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <select
                             value={dutyCompanySelect}
                             onChange={e => {
@@ -3935,13 +4064,11 @@ export const DriverWebsite: React.FC = () => {
                               setDutyCompanySelect(val);
                               if (val && val !== '__OTHER__') {
                                 setDutyCompany(val);
-                              } else if (val === '__OTHER__') {
-                                setDutyCompany('');
                               } else {
                                 setDutyCompany('');
                               }
                             }}
-                            className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                            className="w-full pl-9 pr-3 py-2.5 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-bold text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           >
                             <option value="">-- Select Company ({companyOptions.length} Active) --</option>
                             {companyOptions.map(c => (
@@ -3959,17 +4086,17 @@ export const DriverWebsite: React.FC = () => {
                             value={dutyCompany}
                             onChange={e => setDutyCompany(e.target.value)}
                             placeholder="Type company or client name (e.g. Infosys, Janani, Amazon)"
-                            className="mt-2 w-full px-3 py-2 bg-slate-800 border border-blue-500/60 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                            className="mt-2 w-full px-3 py-2 bg-sky-50/70 border border-blue-400 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500"
                           />
                         )}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">
-                          Shift Trip ID / Reference # <span className="text-red-400">*</span>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Shift Trip ID / Reference # <span className="text-red-500">*</span>
                         </label>
                         <div className="relative">
-                          <FileText className="w-4 h-4 text-amber-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <FileText className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="text"
                             required
@@ -3977,7 +4104,7 @@ export const DriverWebsite: React.FC = () => {
                             value={dutyTripId}
                             onChange={e => setDutyTripId(e.target.value)}
                             placeholder="Enter Trip ID (e.g. INF-101 / TRP-245)"
-                            className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-mono font-bold text-amber-300 placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                            className="w-full pl-9 pr-3 py-2.5 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-mono font-bold text-blue-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           />
                         </div>
                       </div>
@@ -3986,11 +4113,11 @@ export const DriverWebsite: React.FC = () => {
                     {/* Route: Pickup & Drop */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">
-                          Pickup Location <span className="text-red-400">*</span>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Pickup Location <span className="text-red-500">*</span>
                         </label>
                         <div className="relative">
-                          <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                          <MapPin className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
                             required
@@ -3998,17 +4125,17 @@ export const DriverWebsite: React.FC = () => {
                             value={dutyPickup}
                             onChange={e => setDutyPickup(e.target.value)}
                             placeholder="Enter pickup location / plant"
-                            className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-medium text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                            className="w-full pl-9 pr-3 py-2.5 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-medium text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">
-                          Drop Destination <span className="text-red-400">*</span>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Drop Destination <span className="text-red-500">*</span>
                         </label>
                         <div className="relative">
-                          <Navigation className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                          <Navigation className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
                             required
@@ -4016,7 +4143,7 @@ export const DriverWebsite: React.FC = () => {
                             value={dutyDestination}
                             onChange={e => setDutyDestination(e.target.value)}
                             placeholder="Enter drop destination / hub"
-                            className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs font-medium text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                            className="w-full pl-9 pr-3 py-2.5 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-medium text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           />
                         </div>
                       </div>
@@ -4025,22 +4152,22 @@ export const DriverWebsite: React.FC = () => {
                     {/* Starting Odometer */}
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="block text-xs font-bold text-slate-300">
-                          Starting Odometer Reading (KM) <span className="text-red-400">*</span>
+                        <label className="block text-xs font-bold text-slate-700">
+                          Starting Odometer Reading (KM) <span className="text-red-500">*</span>
                         </label>
                         {lastCompletedEndKm !== null && (
                           <button
                             type="button"
                             onClick={() => setDutyOdometer(String(lastCompletedEndKm))}
-                            className="text-xs text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-xs text-emerald-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
                           >
-                            <Zap className="w-3.5 h-3.5 text-emerald-400" />
+                            <Zap className="w-3.5 h-3.5 text-emerald-600" />
                             <span>Use last shift end reading: {lastCompletedEndKm} KM</span>
                           </button>
                         )}
                       </div>
                       <div className="relative">
-                        <Gauge className="w-4 h-4 text-blue-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Gauge className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                           type="number"
                           min="0"
@@ -4049,14 +4176,14 @@ export const DriverWebsite: React.FC = () => {
                           value={dutyOdometer}
                           onChange={e => setDutyOdometer(e.target.value)}
                           placeholder="Enter starting odometer reading (e.g. 125400)"
-                          className="w-full pl-9 pr-3.5 py-2.5 bg-blue-950/40 border border-blue-500/40 rounded-xl text-sm font-black font-mono text-emerald-400 outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full pl-9 pr-3.5 py-2.5 bg-sky-50 border border-blue-300 rounded-xl text-sm font-black font-mono text-[#0F2A5A] placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
                     </div>
 
                     {dutyCheckInError && (
-                      <div className="p-3 rounded-xl bg-red-950/50 border border-red-500/50 text-red-300 text-xs flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                      <div className="p-3 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-center gap-2 font-medium">
+                        <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
                         <span>{dutyCheckInError}</span>
                       </div>
                     )}
@@ -4065,7 +4192,7 @@ export const DriverWebsite: React.FC = () => {
                     <button
                       type="submit"
                       disabled={dutyCheckInSaving}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 disabled:opacity-50 text-white font-black text-sm shadow-xl shadow-emerald-900/40 transition-all cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-98 disabled:opacity-50 text-white font-black text-sm shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <Play className="w-4 h-4 fill-white" />
                       <span>{dutyCheckInSaving ? 'Starting Duty Shift…' : `Start ${dutyShift} Duty & Log Starting KM`}</span>
@@ -4075,74 +4202,74 @@ export const DriverWebsite: React.FC = () => {
               </div>
 
               {/* RIGHT COLUMN: ACTIVE SHIFT LIVE CONSOLE (5 Cols) */}
-              <div className="lg:col-span-5 bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-xl space-y-5 flex flex-col justify-between">
+              <div className="lg:col-span-5 bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-5 flex flex-col justify-between">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                  <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      <h3 className="text-base font-black text-white">Live Shift Console</h3>
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                      <h3 className="text-base font-black text-[#0F2A5A]">Live Shift Console</h3>
                     </div>
                     <span className={`px-2.5 py-0.5 rounded-full text-xs font-black ${
-                      activeDuty ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'
+                      activeDuty ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-sky-100 text-blue-800 border border-sky-200'
                     }`}>
                       {activeDuty ? `${(activeDuty.shiftName || dutyShift).toUpperCase()} RUNNING` : 'IDLE / NO DUTY'}
                     </span>
                   </div>
 
                   {/* Digital Stopwatch Timer */}
-                  <div className="bg-slate-950 p-5 rounded-3xl border border-slate-800 text-center space-y-1 shadow-inner">
+                  <div className="bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 p-5 rounded-3xl border border-sky-200 text-center space-y-1 shadow-inner">
                     <div className="flex items-center justify-between px-1">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                      <span className="text-[10px] font-bold text-slate-600 uppercase tracking-widest block">
                         {activeDuty ? `${activeDuty.shiftName || dutyShift} Active Timer` : 'Duty Timer'}
                       </span>
                       {activeDuty && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-[10px] border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px] border border-emerald-300">
                           ⏱ {((dutyTimerSeconds || 0) / 3600).toFixed(1)} Hours
                         </span>
                       )}
                     </div>
-                    <div className="text-4xl font-black font-mono tracking-wider text-emerald-400">
+                    <div className="text-4xl font-black font-mono tracking-wider text-emerald-600">
                       {formatTimer(dutyTimerSeconds)}
                     </div>
-                    <span className="text-[11px] text-slate-400 block pt-1">
+                    <span className="text-[11px] text-slate-600 block pt-1 font-medium">
                       {activeDuty ? `Company: ${activeDuty.companyName || activeDuty.company_name || dutyCompany}` : 'Clock starts on shift check-in'}
                     </span>
                   </div>
 
                   {/* Active Shift Details Card */}
                   {activeDuty ? (
-                    <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 space-y-2 text-xs">
-                      <div className="flex items-center justify-between pb-1.5 border-b border-slate-700">
-                        <span className="text-slate-400">Active Shift</span>
-                        <strong className="text-blue-300 font-black">{activeDuty.shiftName || dutyShift}</strong>
+                    <div className="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-2 text-xs">
+                      <div className="flex items-center justify-between pb-1.5 border-b border-sky-200">
+                        <span className="text-slate-600">Active Shift</span>
+                        <strong className="text-blue-700 font-black">{activeDuty.shiftName || dutyShift}</strong>
                       </div>
-                      <div className="flex items-center justify-between pb-1.5 border-b border-slate-700">
-                        <span className="text-slate-400">Starting Odometer</span>
-                        <strong className="font-mono font-black text-emerald-400">{activeDuty.startKm || activeDuty.start_km} KM</strong>
+                      <div className="flex items-center justify-between pb-1.5 border-b border-sky-200">
+                        <span className="text-slate-600">Starting Odometer</span>
+                        <strong className="font-mono font-black text-emerald-700">{activeDuty.startKm || activeDuty.start_km} KM</strong>
                       </div>
-                      <div className="flex items-center justify-between pb-1.5 border-b border-slate-700">
-                        <span className="text-slate-400">Vehicle Assigned</span>
-                        <strong className="font-mono text-amber-300 font-bold">{activeDuty.vehicleReg || activeDuty.vehicle_reg || vehicleReg}</strong>
+                      <div className="flex items-center justify-between pb-1.5 border-b border-sky-200">
+                        <span className="text-slate-600">Vehicle Assigned</span>
+                        <strong className="font-mono text-[#0F2A5A] font-bold">{activeDuty.vehicleReg || activeDuty.vehicle_reg || vehicleReg}</strong>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-400">Route</span>
-                        <span className="font-medium text-slate-200 truncate max-w-[200px]">
+                        <span className="text-slate-600">Route</span>
+                        <span className="font-semibold text-slate-800 truncate max-w-[200px]">
                           {activeDuty.pickupLocation || activeDuty.pickup_location} → {activeDuty.destinationLocation || activeDuty.destination_location}
                         </span>
                       </div>
                     </div>
                   ) : (
-                    <div className="p-6 bg-slate-950/60 rounded-2xl border border-dashed border-slate-800 text-center text-slate-500 text-xs">
-                      No duty shift currently active. Select a shift on the left and click "Start Duty" to activate live odometer tracking.
+                    <div className="p-6 bg-sky-50/50 rounded-2xl border border-dashed border-sky-200 text-center text-slate-600 text-xs">
+                      No duty shift currently active. Select <strong>{dutyShift}</strong> on the left and click "Start Duty" to activate live odometer tracking.
                     </div>
                   )}
 
                   {/* Ending Odometer Entry & Live Shift Run Calculation */}
                   {activeDuty && (
-                    <div className="bg-emerald-950/30 p-4 rounded-2xl border border-emerald-500/40 space-y-3">
+                    <div className="bg-emerald-50/80 p-4 rounded-2xl border-2 border-emerald-300 space-y-3">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-emerald-200">
-                          Ending Odometer Reading (KM) <span className="text-red-400">*</span>
+                        <label className="text-xs font-bold text-emerald-900">
+                          Ending Odometer Reading (KM) <span className="text-red-500">*</span>
                         </label>
                         {dutyEndOdometer && Number(dutyEndOdometer) >= Number(activeDuty.startKm || activeDuty.start_km || 0) && (
                           <span className="bg-emerald-600 text-white font-mono font-black text-xs px-2.5 py-0.5 rounded-full shadow-xs">
@@ -4157,25 +4284,25 @@ export const DriverWebsite: React.FC = () => {
                         value={dutyEndOdometer}
                         onChange={e => setDutyEndOdometer(e.target.value)}
                         placeholder={`Enter ending odometer km (>= ${activeDuty.startKm || activeDuty.start_km})`}
-                        className="w-full px-3.5 py-2.5 bg-slate-900 border border-emerald-500/60 rounded-xl text-base font-black font-mono text-white outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-3.5 py-2.5 bg-white border-2 border-emerald-400 rounded-xl text-base font-black font-mono text-[#0F2A5A] outline-none focus:ring-2 focus:ring-emerald-500"
                       />
-                      <p className="text-[11px] text-slate-400">
-                        Enter final odometer reading to calculate shift run distance (e.g. 20 km or 35 km).
+                      <p className="text-[11px] text-slate-600">
+                        Checking out automatically logs this shift and switches you to the next shift.
                       </p>
 
                       <button
                         type="button"
                         onClick={handleDutyEnd}
-                        className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-black text-sm shadow-xl shadow-red-900/40 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
+                        className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-black text-sm shadow-lg active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
                       >
                         <Check className="w-4 h-4" />
-                        <span>🏁 End Shift & Conclude {activeDuty.shiftName || dutyShift} ➔</span>
+                        <span>🏁 Check Out & Switch to Next Shift ➔</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={handleDutyCancelOrReset}
-                        className="w-full text-center text-xs text-slate-400 hover:text-red-300 py-1 transition cursor-pointer"
+                        className="w-full text-center text-xs text-slate-500 hover:text-red-600 py-1 transition cursor-pointer font-semibold"
                       >
                         Cancel or reset this shift without logging end KM
                       </button>
@@ -4183,20 +4310,117 @@ export const DriverWebsite: React.FC = () => {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 text-center text-xs text-slate-500">
+                <div className="pt-3 border-t border-sky-100 text-center text-xs text-slate-500">
                   <span>Shift logs are synced in real-time to the SJT Central ERP & Billing Ledger.</span>
                 </div>
               </div>
             </div>
 
+            {/* MONTHLY & DAILY ALL-SHIFTS SUMMARY (AT BOTTOM OF DRIVER DUTY VIEW) */}
+            <div className="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-sky-100">
+                <div>
+                  <h3 className="text-base font-black text-[#0F2A5A] flex items-center gap-2">
+                    <Calendar className="w-5 h-5 text-blue-600" />
+                    <span>Monthly & Daily Shift Breakdown (All Shifts)</span>
+                  </h3>
+                  <p className="text-xs text-slate-600">
+                    Daily shift count, every logged shift for each date, and total shifts completed in the month
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="month"
+                    value={selectedDutyMonth === 'ALL' ? indiaToday.slice(0, 7) : selectedDutyMonth}
+                    onChange={e => setSelectedDutyMonth(e.target.value)}
+                    className="px-3 py-1.5 bg-sky-50 border border-sky-200 rounded-xl text-xs font-bold text-[#0F2A5A]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDutyMonth(prev => prev === 'ALL' ? indiaToday.slice(0, 7) : 'ALL')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
+                      selectedDutyMonth === 'ALL'
+                        ? 'bg-blue-600 text-white border-blue-600'
+                        : 'bg-sky-50 text-blue-800 border-sky-200 hover:bg-sky-100'
+                    }`}
+                  >
+                    {selectedDutyMonth === 'ALL' ? 'Showing All Months' : 'All Months'}
+                  </button>
+                </div>
+              </div>
+
+              {dailyGroupedMonthDuties.length > 0 ? (
+                <div className="space-y-3">
+                  {dailyGroupedMonthDuties.map(day => (
+                    <div key={day.date} className="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono font-black text-sm text-[#0F2A5A]">{day.date}</span>
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-blue-600 text-white">
+                            {day.shiftsCount} {day.shiftsCount === 1 ? 'Shift' : 'Shifts'} Done
+                          </span>
+                        </div>
+                        <span className="font-mono font-black text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                          Daily Total: {day.totalKm} KM ({day.completedCount}/{day.shiftsCount} Completed)
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                        {day.duties.map((d, idx) => {
+                          const sName = d.shift_name || d.shiftName || `Shift ${idx + 1}`;
+                          const sKm = Number(d.dailyKm ?? d.daily_km ?? 0);
+                          const isOut = Boolean(d.logoutTime || d.logout_time);
+                          return (
+                            <div key={d.id || idx} className="bg-white p-3 rounded-xl border border-sky-200 text-xs space-y-1">
+                              <div className="flex items-center justify-between">
+                                <span className="font-black text-blue-700">{sName}</span>
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isOut ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                                  {isOut ? `${sKm} KM` : 'Active'}
+                                </span>
+                              </div>
+                              <div className="font-bold text-slate-800 truncate">{d.companyName || d.company_name || 'Company Duty'}</div>
+                              <div className="text-[11px] text-slate-600 truncate">
+                                Trip: <strong className="font-mono text-indigo-700">{d.externalTripId || d.external_trip_id || (d as any).duty_code || '—'}</strong> • {d.pickupLocation || d.pickup_location || '—'} → {d.destinationLocation || d.destination_location || '—'}
+                              </div>
+                              <div className="text-[10px] font-mono text-slate-500">
+                                In: {formatIstTimeShort(d.loginTime || d.login_time)} | Out: {isOut ? formatIstTimeShort(d.logoutTime || d.logout_time) : 'Pending'} • {d.startKm || d.start_km} → {d.endKm || d.end_km || '…'} KM
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="p-6 text-center text-slate-500 bg-sky-50/50 rounded-2xl border border-dashed border-sky-200 text-xs">
+                  No shifts recorded for {selectedDutyMonth === 'ALL' ? 'any month' : selectedDutyMonth} yet. Complete Shift 1 above to see your daily & monthly totals!
+                </div>
+              )}
+
+              {/* Bottom Monthly Total Summary Strip */}
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+                <div className="text-xs sm:text-sm font-black">
+                  Monthly Total ({selectedDutyMonth === 'ALL' ? 'All Months' : selectedDutyMonth}): <span className="text-amber-200 font-mono text-base ml-1">{monthDuties.length} Shifts Done</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-sky-100">
+                  <span>Completed: <strong className="text-white">{monthCompletedShiftsCount}</strong></span>
+                  <span>•</span>
+                  <span>Days Worked: <strong className="text-white">{monthDaysWorked}</strong></span>
+                  <span>•</span>
+                  <span>Total Monthly Distance: <strong className="text-amber-200 font-mono">{monthTotalKm} KM</strong></span>
+                </div>
+              </div>
+            </div>
+
             {/* SWITCH TO DAILY TRIPS PROMINENT ACTION BANNER */}
-            <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-[#071B49] p-6 rounded-3xl border border-emerald-500/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-sky-100 via-blue-50 to-emerald-50 p-6 rounded-3xl border-2 border-sky-200 shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Car className="w-5 h-5 text-emerald-400" />
-                  <h4 className="text-base font-black text-white">Finished Your Corporate Shift Duties for Today?</h4>
+                  <Car className="w-5 h-5 text-emerald-600" />
+                  <h4 className="text-base font-black text-[#0F2A5A]">Finished Your Corporate Shift Duties for Today?</h4>
                 </div>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-slate-600">
                   Once your corporate assignments are complete, switch to <strong>Daily Passenger Trips</strong> to accept nearby rides, airport transfers, and outstation trips.
                 </p>
               </div>
@@ -4204,7 +4428,7 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleSwitchMode('REGULAR')}
-                className="px-6 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-2xl shadow-xl shadow-emerald-900/50 transition-all cursor-pointer flex items-center gap-2 shrink-0"
+                className="px-6 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-2xl shadow-lg transition-all cursor-pointer flex items-center gap-2 shrink-0"
               >
                 <Car className="w-4 h-4" />
                 <span>Switch to Daily Trips Driver & Take Rides ➔</span>
@@ -4219,12 +4443,12 @@ export const DriverWebsite: React.FC = () => {
         {isApprovedDriver && driverMode === 'REGULAR' && activeTab === 'TRIPS' && (
           <div className="space-y-6 animate-fade-in">
             {/* SWITCH BACK TO COMPANY DUTIES BANNER */}
-            <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-[#071B49] p-4 rounded-3xl border border-blue-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-50 p-4 rounded-3xl border-2 border-sky-200 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <Building2 className="w-5 h-5 text-blue-400 shrink-0" />
+                <Building2 className="w-5 h-5 text-blue-600 shrink-0" />
                 <div>
-                  <h5 className="text-sm font-black text-white">Assigned to Corporate Company Shifts Today?</h5>
-                  <p className="text-xs text-slate-300">
+                  <h5 className="text-sm font-black text-[#0F2A5A]">Assigned to Corporate Company Shifts Today?</h5>
+                  <p className="text-xs text-slate-600">
                     Switch to <strong>Company Duty mode</strong> anytime to log your starting & ending odometer KM for Shift 1 to 10+.
                   </p>
                 </div>
@@ -4233,7 +4457,7 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleSwitchMode('COMPANY_DUTY')}
-                className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center gap-1.5 shrink-0"
+                className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center gap-1.5 shrink-0 shadow-sm"
               >
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Switch to Company Duty Shifts ➔</span>
@@ -4241,13 +4465,13 @@ export const DriverWebsite: React.FC = () => {
             </div>
 
             {/* TOP ACTIONS BAR */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 p-4 rounded-3xl border border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-3xl border-2 border-sky-200 shadow-sm">
               <div>
-                <h3 className="text-base font-black text-white flex items-center gap-2">
-                  <Compass className="w-5 h-5 text-emerald-400" />
+                <h3 className="text-base font-black text-[#0F2A5A] flex items-center gap-2">
+                  <Compass className="w-5 h-5 text-emerald-600" />
                   <span>Real-time Ride Dispatch & Customer Bookings</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600">
                   Live Ola/Uber style ride acceptance, passenger verification OTP, and trip navigation
                 </p>
               </div>
@@ -4256,28 +4480,28 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => refreshData()}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow transition-all cursor-pointer"
+                  className="px-4 py-2 bg-sky-50 hover:bg-sky-100 text-blue-900 rounded-xl text-xs font-bold border border-sky-200 flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
                   title="Check for new customer rides"
                 >
-                  <RefreshCw className="w-3.5 h-3.5 text-blue-400" />
+                  <RefreshCw className="w-3.5 h-3.5 text-blue-600" />
                   <span>Refresh Queue</span>
                 </button>
               </div>
             </div>
 
             {/* SECTION 1: INCOMING CUSTOMER RIDE REQUESTS (NEED ACCEPTANCE) */}
-            <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                 <div className="flex items-center gap-2">
-                  <div className={`w-3 h-3 rounded-full ${!isOnline ? 'bg-slate-600' : incomingRideRequests.length > 0 ? 'bg-amber-400 animate-ping' : 'bg-emerald-400'}`}></div>
-                  <h4 className="text-base font-black text-white">Incoming Customer Ride Requests</h4>
+                  <div className={`w-3 h-3 rounded-full ${!isOnline ? 'bg-slate-400' : incomingRideRequests.length > 0 ? 'bg-amber-500 animate-ping' : 'bg-emerald-500'}`}></div>
+                  <h4 className="text-base font-black text-[#0F2A5A]">Incoming Customer Ride Requests</h4>
                 </div>
                 <span className={`text-xs font-mono font-bold px-3 py-1 rounded-xl border ${
                   !isOnline 
-                    ? 'text-slate-400 bg-slate-800 border-slate-700' 
+                    ? 'text-slate-600 bg-slate-100 border-slate-200' 
                     : incomingRideRequests.length > 0 
-                      ? 'text-amber-300 bg-amber-950/80 border-amber-800' 
-                      : 'text-emerald-300 bg-emerald-950/80 border-emerald-800'
+                      ? 'text-amber-800 bg-amber-50 border-amber-200' 
+                      : 'text-emerald-800 bg-emerald-50 border-emerald-200'
                 }`}>
                   {!isOnline ? 'Offline' : `${incomingRideRequests.length} Ride(s) Waiting For Driver`}
                 </span>
@@ -4294,10 +4518,10 @@ export const DriverWebsite: React.FC = () => {
                     return (
                       <div
                         key={ride.id}
-                        className="bg-slate-950 border-2 border-amber-500/80 hover:border-amber-400 rounded-3xl p-5 shadow-2xl space-y-3.5 transition-all relative overflow-hidden"
+                        className="bg-white border-2 border-amber-400 hover:border-amber-500 rounded-3xl p-5 shadow-lg space-y-3.5 transition-all relative overflow-hidden"
                       >
                         {/* Header: Incoming Offer Badge, Trip Type, Booking Code */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-sky-100">
                           <div className="flex items-center gap-2">
                             <span className="bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
                               <Radio className="w-3 h-3" />
@@ -4307,70 +4531,70 @@ export const DriverWebsite: React.FC = () => {
                               {tripBadge.label}
                             </span>
                           </div>
-                          <span className="text-xs font-mono font-bold text-slate-400">
+                          <span className="text-xs font-mono font-bold text-slate-500">
                             #{bookingCode}
                           </span>
                         </div>
 
                         {/* DATE, DAY & TIME HERO STRIP (CRITICAL FOR DRIVER SCHEDULE) */}
-                        <div className="bg-gradient-to-r from-blue-950/60 via-slate-900 to-indigo-950/60 border border-blue-500/40 rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                        <div className="bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-200 rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                              <Calendar className="w-3 h-3 text-blue-400" />
+                            <span className="text-[10px] uppercase font-bold text-slate-500 flex items-center gap-1">
+                              <Calendar className="w-3 h-3 text-blue-600" />
                               <span>Journey Date & Day</span>
                             </span>
                             <div className="flex items-center gap-1.5 mt-0.5">
                               <span className={`text-[10px] font-black px-1.5 py-0.2 rounded font-mono ${
                                 sched.isToday 
-                                  ? 'bg-emerald-500/30 text-emerald-300 border border-emerald-500/50' 
+                                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' 
                                   : sched.isTomorrow 
-                                  ? 'bg-amber-500/30 text-amber-300 border border-amber-500/50' 
-                                  : 'bg-slate-800 text-slate-300'
+                                  ? 'bg-amber-100 text-amber-800 border border-amber-300' 
+                                  : 'bg-sky-100 text-[#0F2A5A]'
                               }`}>
                                 {sched.badge}
                               </span>
-                              <strong className="text-white text-xs">{sched.formattedDate} ({sched.dayName})</strong>
+                              <strong className="text-[#0F2A5A] text-xs">{sched.formattedDate} ({sched.dayName})</strong>
                             </div>
                           </div>
 
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                              <Clock className="w-3 h-3 text-amber-400" />
+                            <span className="text-[10px] uppercase font-bold text-slate-500 flex items-center gap-1">
+                              <Clock className="w-3 h-3 text-amber-600" />
                               <span>Pickup Time</span>
                             </span>
-                            <strong className="text-amber-300 font-mono text-sm block mt-0.5">
+                            <strong className="text-amber-700 font-mono text-sm block mt-0.5">
                               {sched.timeText}
                             </strong>
                           </div>
 
                           <div className="col-span-2 sm:col-span-1">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                              <Car className="w-3 h-3 text-emerald-400" />
+                            <span className="text-[10px] uppercase font-bold text-slate-500 flex items-center gap-1">
+                              <Car className="w-3 h-3 text-emerald-600" />
                               <span>Vehicle & Seater</span>
                             </span>
-                            <strong className="text-slate-200 text-xs block mt-0.5 truncate" title={ride.vehicle_name || 'Commercial Fleet'}>
+                            <strong className="text-[#0F2A5A] text-xs block mt-0.5 truncate" title={ride.vehicle_name || 'Commercial Fleet'}>
                               {ride.vehicle_name || 'Commercial Fleet'} ({ride.passengers || 1} Pass)
                             </strong>
                           </div>
 
                           {sched.returnDateText && (
-                            <div className="col-span-2 sm:col-span-3 pt-1 border-t border-slate-800/80 text-[11px] text-amber-300 flex items-center gap-1">
-                              <Repeat className="w-3 h-3 text-amber-400" />
+                            <div className="col-span-2 sm:col-span-3 pt-1 border-t border-sky-200 text-[11px] text-amber-800 flex items-center gap-1">
+                              <Repeat className="w-3 h-3 text-amber-600" />
                               <span>Round Trip Return: <strong>{sched.returnDateText}</strong></span>
                             </div>
                           )}
                         </div>
 
                         {/* Route Coordinates with 1-Click Maps Navigation & Exact Doorstep Address */}
-                        <div className="space-y-2.5 text-xs bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <div className="space-y-2.5 text-xs bg-sky-50/70 p-3.5 rounded-2xl border border-sky-200">
                           {/* Pickup Locality & GPS Navigation */}
                           <div className="space-y-2">
                             <div className="flex items-start justify-between gap-2">
                               <div className="flex items-start gap-2.5 min-w-0">
-                                <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                                <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                                 <div className="min-w-0">
-                                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Pickup Locality</span>
-                                  <strong className="text-white text-xs sm:text-sm block break-words">{loc.cleanPickup || ride.pickup}</strong>
+                                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Pickup Locality</span>
+                                  <strong className="text-[#0F2A5A] text-xs sm:text-sm block break-words">{loc.cleanPickup || ride.pickup}</strong>
                                 </div>
                               </div>
                               <div className="flex items-center gap-1.5 shrink-0">
@@ -4378,7 +4602,7 @@ export const DriverWebsite: React.FC = () => {
                                   href={loc.mapsDirUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10px] flex items-center gap-1 shadow-md shadow-emerald-900/50"
+                                  className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10px] flex items-center gap-1 shadow-sm"
                                   title="Start Turn-by-Turn GPS Navigation to Doorstep"
                                 >
                                   <Compass className="w-3 h-3" />
@@ -4388,7 +4612,7 @@ export const DriverWebsite: React.FC = () => {
                                   href={loc.mapsPinUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="px-2 py-1 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-blue-300 font-bold text-[10px] flex items-center gap-1 border border-blue-700/60"
+                                  className="px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-blue-700 font-bold text-[10px] flex items-center gap-1 border border-sky-300"
                                   title="View Pin on Google Maps"
                                 >
                                   <Navigation className="w-2.5 h-2.5" />
@@ -4399,13 +4623,13 @@ export const DriverWebsite: React.FC = () => {
 
                             {/* Exact Doorstep / Home Address Box (Ola Cabs Style) */}
                             {loc.exactAddress ? (
-                              <div className="bg-emerald-950/60 border border-emerald-500/50 rounded-xl p-2.5 flex items-start gap-2">
-                                <Home className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-start gap-2">
+                                <Home className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                                 <div className="min-w-0">
-                                  <span className="text-[10px] uppercase font-black text-emerald-300 block tracking-wide">
+                                  <span className="text-[10px] uppercase font-black text-emerald-700 block tracking-wide">
                                     🏠 Exact Doorstep / Home Address:
                                   </span>
-                                  <strong className="text-white text-xs block font-semibold leading-relaxed break-words">
+                                  <strong className="text-[#0F2A5A] text-xs block font-semibold leading-relaxed break-words">
                                     {loc.exactAddress}
                                   </strong>
                                 </div>
@@ -4414,8 +4638,8 @@ export const DriverWebsite: React.FC = () => {
 
                             {/* High-Accuracy GPS Badge */}
                             {loc.pickupLat && loc.pickupLng && (
-                              <div className="flex items-center gap-1.5 text-[10px] text-blue-300 font-mono bg-blue-950/40 border border-blue-800/40 px-2 py-0.5 rounded-lg">
-                                <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+                              <div className="flex items-center gap-1.5 text-[10px] text-blue-700 font-mono bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">
+                                <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
                                 <span>GPS Pin: {loc.pickupLat.toFixed(5)}°N, {loc.pickupLng.toFixed(5)}°E (Doorstep Accurate)</span>
                               </div>
                             )}
@@ -4425,31 +4649,31 @@ export const DriverWebsite: React.FC = () => {
                           {(() => {
                             const metrics = getBookingTripMetrics(ride);
                             return (
-                              <div className="flex items-center justify-between py-1 px-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px]">
-                                <span className="flex items-center gap-1.5 text-amber-300 font-bold font-mono">
-                                  <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                              <div className="flex items-center justify-between py-1 px-2.5 rounded-xl bg-white border border-sky-200 text-[11px]">
+                                <span className="flex items-center gap-1.5 text-amber-700 font-bold font-mono">
+                                  <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                                   <span>{metrics.distanceDisplay}</span>
                                 </span>
-                                <span className="text-slate-300 font-medium">{metrics.durationText}</span>
-                                <span className="text-[10px] text-slate-400 truncate max-w-[150px]">via {metrics.routeVia}</span>
+                                <span className="text-slate-700 font-medium">{metrics.durationText}</span>
+                                <span className="text-[10px] text-slate-500 truncate max-w-[150px]">via {metrics.routeVia}</span>
                               </div>
                             );
                           })()}
 
                           {/* Drop Destination */}
-                          <div className="flex items-start justify-between gap-2 pt-2 border-t border-slate-800/80">
+                          <div className="flex items-start justify-between gap-2 pt-2 border-t border-sky-200">
                             <div className="flex items-start gap-2.5 min-w-0">
-                              <Navigation className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                              <Navigation className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                               <div className="min-w-0">
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Drop Destination</span>
-                                <strong className="text-white text-xs sm:text-sm block break-words">{ride.destination}</strong>
+                                <span className="text-[10px] uppercase font-bold text-slate-500 block">Drop Destination</span>
+                                <strong className="text-[#0F2A5A] text-xs sm:text-sm block break-words">{ride.destination}</strong>
                               </div>
                             </div>
                             <a
                               href={loc.mapsDropUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="px-2.5 py-1 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-blue-300 font-bold text-[10px] shrink-0 flex items-center gap-1 border border-blue-700/60"
+                              className="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-blue-700 font-bold text-[10px] shrink-0 flex items-center gap-1 border border-sky-300"
                               title="Open Destination in Google Maps"
                             >
                               <Navigation className="w-2.5 h-2.5" />
@@ -4462,37 +4686,37 @@ export const DriverWebsite: React.FC = () => {
                         {(() => {
                           const metrics = getBookingTripMetrics(ride);
                           return (
-                            <div className="bg-gradient-to-r from-amber-950/40 via-slate-900 to-emerald-950/40 p-2.5 rounded-2xl border border-amber-500/30 flex items-center justify-between gap-2 text-xs">
+                            <div className="bg-gradient-to-r from-amber-50 via-sky-50 to-emerald-50 p-2.5 rounded-2xl border border-amber-200 flex items-center justify-between gap-2 text-xs">
                               <div className="flex items-center gap-2">
-                                <span className="px-2 py-1 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 font-black font-mono text-xs">
+                                <span className="px-2 py-1 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 font-black font-mono text-xs">
                                   🛣️ {metrics.distanceDisplay}
                                 </span>
                                 <div className="min-w-0">
-                                  <span className="text-[10px] text-slate-400 block font-bold uppercase">Estimated Drive</span>
-                                  <span className="text-xs font-bold text-slate-200 block truncate">{metrics.durationText} • {metrics.routeVia}</span>
+                                  <span className="text-[10px] text-slate-500 block font-bold uppercase">Estimated Drive</span>
+                                  <span className="text-xs font-bold text-[#0F2A5A] block truncate">{metrics.durationText} • {metrics.routeVia}</span>
                                 </div>
                               </div>
                               <div className="text-right shrink-0">
-                                <span className="text-[10px] text-slate-400 block font-bold uppercase">Rate Yield</span>
-                                <span className="text-xs font-black text-emerald-400 font-mono">{metrics.perKmRateText}</span>
+                                <span className="text-[10px] text-slate-500 block font-bold uppercase">Rate Yield</span>
+                                <span className="text-xs font-black text-emerald-700 font-mono">{metrics.perKmRateText}</span>
                               </div>
                             </div>
                           );
                         })()}
 
                         {/* Customer & Quoted Fare Details */}
-                        <div className="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 grid grid-cols-2 gap-2 text-xs">
+                        <div className="bg-sky-50/70 p-3 rounded-2xl border border-sky-200 grid grid-cols-2 gap-2 text-xs">
                           <div>
-                            <span className="text-[10px] text-slate-400 uppercase font-bold block">Passenger Info</span>
-                            <strong className="text-white text-xs sm:text-sm block truncate">{ride.customer_name || ride.customerName}</strong>
-                            <span className="text-[11px] text-blue-300 font-mono block mt-0.5">{ride.customer_phone || ride.customerPhone}</span>
+                            <span className="text-[10px] text-slate-500 uppercase font-bold block">Passenger Info</span>
+                            <strong className="text-[#0F2A5A] text-xs sm:text-sm block truncate">{ride.customer_name || ride.customerName}</strong>
+                            <span className="text-[11px] text-blue-700 font-mono block mt-0.5">{ride.customer_phone || ride.customerPhone}</span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-slate-400 uppercase font-bold block">Quoted Fare</span>
-                            <strong className="text-xl font-black font-mono text-emerald-400 block">
+                            <span className="text-[10px] text-slate-500 uppercase font-bold block">Quoted Fare</span>
+                            <strong className="text-xl font-black font-mono text-emerald-700 block">
                               ₹{Number(ride.quoted_amount || ride.quotedAmount || 0).toLocaleString('en-IN')}
                             </strong>
-                            <span className="text-[10px] text-emerald-300/80 block font-medium">Pay Directly to Driver (Cash/UPI)</span>
+                            <span className="text-[10px] text-emerald-700 block font-medium">Pay Directly to Driver (Cash/UPI)</span>
                           </div>
                         </div>
 
@@ -4502,7 +4726,7 @@ export const DriverWebsite: React.FC = () => {
                             type="button"
                             onClick={() => handleAcceptRide(ride)}
                             disabled={acceptingRideId === String(ride.id)}
-                            className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black text-xs rounded-xl shadow-lg shadow-emerald-900/40 transition-all cursor-pointer flex items-center justify-center gap-2"
+                            className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
                           >
                             <Check className="w-4 h-4 stroke-[3]" />
                             <span>{acceptingRideId === String(ride.id) ? 'Accepting…' : 'Accept Ride & Dispatch'}</span>
@@ -4514,13 +4738,13 @@ export const DriverWebsite: React.FC = () => {
                 </div>
               ) : !isOnline ? (
                 /* OFFLINE BANNER: Driver must click Online to see and accept bookings */
-                <div className="p-8 text-center bg-slate-950/70 border border-slate-800 rounded-3xl space-y-3 animate-fade-in">
-                  <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 mx-auto flex items-center justify-center">
-                    <Radio className="w-7 h-7 opacity-60" />
+                <div className="p-8 text-center bg-sky-50/70 border border-sky-200 rounded-3xl space-y-3 animate-fade-in">
+                  <div className="w-14 h-14 rounded-2xl bg-amber-100 border border-amber-300 text-amber-600 mx-auto flex items-center justify-center">
+                    <Radio className="w-7 h-7 opacity-80" />
                   </div>
                   <div>
-                    <h5 className="text-base font-black text-white">You are Currently OFFLINE</h5>
-                    <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+                    <h5 className="text-base font-black text-[#0F2A5A]">You are Currently OFFLINE</h5>
+                    <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
                       Passenger bookings and airport/city ride requests are hidden while offline. Tap below to go online and receive real-time ride offers.
                     </p>
                   </div>
@@ -4528,27 +4752,27 @@ export const DriverWebsite: React.FC = () => {
                     type="button"
                     onClick={() => void saveDriverAvailability(true)}
                     disabled={availabilitySaving}
-                    className="mt-3 px-8 py-3.5 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-black text-xs uppercase tracking-wider rounded-2xl shadow-xl shadow-emerald-950/60 transition-all cursor-pointer inline-flex items-center gap-2 transform hover:scale-105 active:scale-95"
+                    className="mt-3 px-8 py-3.5 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-xs uppercase tracking-wider rounded-2xl shadow-lg transition-all cursor-pointer inline-flex items-center gap-2 transform hover:scale-105 active:scale-95"
                   >
-                    <span className="w-2.5 h-2.5 rounded-full bg-slate-950 animate-ping"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
                     <span>GO ONLINE & RECEIVE RIDES</span>
                   </button>
                 </div>
               ) : (
-                <div className="p-8 text-center text-slate-500 border border-dashed border-slate-800 rounded-2xl space-y-2">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mx-auto flex items-center justify-center animate-pulse">
+                <div className="p-8 text-center text-slate-600 border border-dashed border-sky-200 rounded-2xl space-y-2 bg-sky-50/50">
+                  <div className="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700 mx-auto flex items-center justify-center animate-pulse">
                     <Radio className="w-5 h-5" />
                   </div>
-                  <h5 className="text-xs font-bold text-emerald-400">ONLINE & READY FOR RIDES</h5>
-                  <p className="text-xs text-slate-400">
+                  <h5 className="text-xs font-bold text-emerald-700">ONLINE & READY FOR RIDES</h5>
+                  <p className="text-xs text-slate-600">
                     Radar active. Waiting for passengers to book trips in your area. As soon as a ride is placed, you will receive an instant dispatch alert!
                   </p>
                   <button
                     type="button"
                     onClick={() => refreshData()}
-                    className="mt-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 cursor-pointer flex items-center gap-2 mx-auto"
+                    className="mt-2 px-4 py-2 bg-white hover:bg-sky-100 text-blue-900 text-xs font-bold rounded-xl border border-sky-200 cursor-pointer flex items-center gap-2 mx-auto"
                   >
-                    <RefreshCw className="w-3.5 h-3.5 text-blue-400" />
+                    <RefreshCw className="w-3.5 h-3.5 text-blue-600" />
                     <span>Check for Customer Requests</span>
                   </button>
                 </div>
@@ -4556,13 +4780,13 @@ export const DriverWebsite: React.FC = () => {
             </div>
 
             {/* SECTION 2: MY ACTIVE ASSIGNED TRIPS & PASSENGER OTP VERIFICATION */}
-            <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse"></span>
-                  <h4 className="text-base font-black text-white">My Active Trips & Passenger OTP Verification</h4>
+                  <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></span>
+                  <h4 className="text-base font-black text-[#0F2A5A]">My Active Trips & Passenger OTP Verification</h4>
                 </div>
-                <span className="text-xs font-mono font-bold text-blue-300 bg-blue-900/60 px-3 py-1 rounded-xl border border-blue-700">
+                <span className="text-xs font-mono font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-xl border border-blue-200">
                   {myAcceptedTrips.length} Active Trip(s)
                 </span>
               </div>
@@ -4581,22 +4805,22 @@ export const DriverWebsite: React.FC = () => {
                     return (
                       <div
                         key={tripKey}
-                        className="bg-slate-950 rounded-3xl p-6 border border-blue-500/40 shadow-2xl space-y-5"
+                        className="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-lg space-y-5"
                       >
                         {/* Status Header */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-sky-100">
                           <div className="flex flex-wrap items-center gap-3">
                             <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${
                               isEnRoute
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                                : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 animate-pulse'
+                                ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                                : 'bg-emerald-100 text-emerald-800 border border-emerald-300 animate-pulse'
                             }`}>
                               {isEnRoute ? '● Ride Accepted - En Route to Pickup' : '● Live Trip In Progress'}
                             </span>
                             <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full border ${tripBadge.color}`}>
                               {tripBadge.label}
                             </span>
-                            <span className="text-xs font-mono text-slate-400">
+                            <span className="text-xs font-mono text-slate-500">
                               Booking #{trip.booking_code || tripKey}
                             </span>
                           </div>
@@ -4622,37 +4846,37 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* SCHEDULE & VEHICLE BANNER */}
-                        <div className="bg-gradient-to-r from-blue-950/70 via-slate-900 to-indigo-950/70 border border-blue-500/30 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                        <div className="bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-200 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Date & Day</span>
-                            <span className="font-bold text-white flex items-center gap-1.5 mt-0.5">
-                              <Calendar className="w-3.5 h-3.5 text-blue-400" />
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Date & Day</span>
+                            <span className="font-bold text-[#0F2A5A] flex items-center gap-1.5 mt-0.5">
+                              <Calendar className="w-3.5 h-3.5 text-blue-600" />
                               <span>{sched.badge ? `${sched.badge} (${sched.dayName})` : sched.dayName}, {sched.formattedDate}</span>
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Pickup Time</span>
-                            <span className="font-bold text-amber-300 font-mono text-sm flex items-center gap-1.5 mt-0.5">
-                              <Clock className="w-3.5 h-3.5 text-amber-400" />
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Pickup Time</span>
+                            <span className="font-bold text-amber-700 font-mono text-sm flex items-center gap-1.5 mt-0.5">
+                              <Clock className="w-3.5 h-3.5 text-amber-600" />
                               <span>{sched.timeText}</span>
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Vehicle & Capacity</span>
-                            <span className="font-bold text-slate-200 truncate flex items-center gap-1.5 mt-0.5" title={trip.vehicle_name || 'Commercial Cab'}>
-                              <Car className="w-3.5 h-3.5 text-emerald-400" />
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Vehicle & Capacity</span>
+                            <span className="font-bold text-[#0F2A5A] truncate flex items-center gap-1.5 mt-0.5" title={trip.vehicle_name || 'Commercial Cab'}>
+                              <Car className="w-3.5 h-3.5 text-emerald-600" />
                               <span>{trip.vehicle_name || 'Commercial Cab'} ({trip.passengers || 1} Pass)</span>
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Trip Fare</span>
-                            <span className="font-black text-emerald-400 font-mono text-base block mt-0.5">
+                            <span className="text-[10px] uppercase font-bold text-slate-500 block">Trip Fare</span>
+                            <span className="font-black text-emerald-700 font-mono text-base block mt-0.5">
                               ₹{Number(trip.quoted_amount || trip.quotedAmount || 0).toLocaleString('en-IN')}
                             </span>
                           </div>
                           {sched.returnDateText && (
-                            <div className="col-span-2 sm:col-span-4 pt-1 border-t border-slate-800 text-[11px] text-amber-300 flex items-center gap-1">
-                              <Repeat className="w-3.5 h-3.5 text-amber-400" />
+                            <div className="col-span-2 sm:col-span-4 pt-1 border-t border-sky-200 text-[11px] text-amber-800 flex items-center gap-1">
+                              <Repeat className="w-3.5 h-3.5 text-amber-600" />
                               <span>Round Trip Return: <strong>{sched.returnDateText}</strong></span>
                             </div>
                           )}
@@ -4662,18 +4886,18 @@ export const DriverWebsite: React.FC = () => {
                         {(() => {
                           const metrics = getBookingTripMetrics(trip);
                           return (
-                            <div className="bg-slate-900/80 p-2.5 rounded-2xl border border-slate-800 flex items-center justify-between gap-2 text-xs">
+                            <div className="bg-sky-50/70 p-2.5 rounded-2xl border border-sky-200 flex items-center justify-between gap-2 text-xs">
                               <div className="flex items-center gap-2">
-                                <span className="px-2 py-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono font-black text-xs">
+                                <span className="px-2 py-1 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 font-mono font-black text-xs">
                                   🛣️ {metrics.distanceDisplay}
                                 </span>
-                                <span className="text-slate-300 font-bold">{metrics.durationText}</span>
-                                <span className="text-slate-500">•</span>
-                                <span className="text-slate-400 truncate">via {metrics.routeVia}</span>
+                                <span className="text-[#0F2A5A] font-bold">{metrics.durationText}</span>
+                                <span className="text-slate-400">•</span>
+                                <span className="text-slate-600 truncate">via {metrics.routeVia}</span>
                               </div>
                               <div className="text-right shrink-0">
-                                <span className="text-[10px] text-slate-400 uppercase font-bold mr-1">Rate Yield:</span>
-                                <span className="text-emerald-400 font-mono font-bold">{metrics.perKmRateText}</span>
+                                <span className="text-[10px] text-slate-500 uppercase font-bold mr-1">Rate Yield:</span>
+                                <span className="text-emerald-700 font-mono font-bold">{metrics.perKmRateText}</span>
                               </div>
                             </div>
                           );
@@ -4681,28 +4905,28 @@ export const DriverWebsite: React.FC = () => {
 
                         {/* Customer & Route Details */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                          <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2">
-                            <span className="text-[10px] text-slate-400 uppercase font-bold block">Passenger Info</span>
-                            <div className="text-sm font-black text-white">{trip.customer_name || trip.customerName}</div>
-                            <div className="text-slate-300 font-mono">{trip.customer_phone || trip.customerPhone}</div>
-                            <div className="text-slate-400 text-[11px] pt-1">
-                              Payment Mode: <strong className="text-amber-300">Pay Directly to Driver (Cash/UPI)</strong>
+                          <div className="bg-sky-50/70 p-4 rounded-2xl border border-sky-200 space-y-2">
+                            <span className="text-[10px] text-slate-500 uppercase font-bold block">Passenger Info</span>
+                            <div className="text-sm font-black text-[#0F2A5A]">{trip.customer_name || trip.customerName}</div>
+                            <div className="text-slate-700 font-mono">{trip.customer_phone || trip.customerPhone}</div>
+                            <div className="text-slate-600 text-[11px] pt-1">
+                              Payment Mode: <strong className="text-amber-700">Pay Directly to Driver (Cash/UPI)</strong>
                             </div>
                           </div>
 
-                          <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2.5">
-                            <span className="text-[10px] text-slate-400 uppercase font-bold block">Route & Doorstep Location</span>
+                          <div className="bg-sky-50/70 p-4 rounded-2xl border border-sky-200 space-y-2.5">
+                            <span className="text-[10px] text-slate-500 uppercase font-bold block">Route & Doorstep Location</span>
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <span className="text-slate-400 text-[10px] block">Pickup Locality</span>
-                                <strong className="text-white text-xs block">{loc.cleanPickup || trip.pickup}</strong>
+                                <span className="text-slate-500 text-[10px] block">Pickup Locality</span>
+                                <strong className="text-[#0F2A5A] text-xs block">{loc.cleanPickup || trip.pickup}</strong>
                               </div>
                               <div className="flex items-center gap-1.5 shrink-0">
                                 <a
                                   href={loc.mapsDirUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10px] flex items-center gap-1 shadow"
+                                  className="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10px] flex items-center gap-1 shadow-sm"
                                   title="Turn-by-Turn GPS Navigation"
                                 >
                                   <Compass className="w-2.5 h-2.5" />
@@ -4712,7 +4936,7 @@ export const DriverWebsite: React.FC = () => {
                                   href={loc.mapsPinUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="px-2 py-0.5 rounded bg-blue-900/60 hover:bg-blue-800 text-blue-300 font-bold text-[10px] shrink-0 flex items-center gap-1 border border-blue-700/60"
+                                  className="px-2 py-0.5 rounded bg-sky-100 hover:bg-sky-200 text-blue-700 font-bold text-[10px] shrink-0 flex items-center gap-1 border border-sky-300"
                                   title="View Pin on Google Maps"
                                 >
                                   <Navigation className="w-2.5 h-2.5" />
@@ -4723,13 +4947,13 @@ export const DriverWebsite: React.FC = () => {
 
                             {/* Exact Doorstep / Home Address Box */}
                             {loc.exactAddress ? (
-                              <div className="bg-emerald-950/60 border border-emerald-500/50 rounded-xl p-2.5 flex items-start gap-2">
-                                <Home className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-start gap-2">
+                                <Home className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                                 <div className="min-w-0">
-                                  <span className="text-[10px] uppercase font-black text-emerald-300 block">
+                                  <span className="text-[10px] uppercase font-black text-emerald-700 block">
                                     🏠 Exact Doorstep / Home Address:
                                   </span>
-                                  <strong className="text-white text-xs block font-semibold leading-relaxed break-words">
+                                  <strong className="text-[#0F2A5A] text-xs block font-semibold leading-relaxed break-words">
                                     {loc.exactAddress}
                                   </strong>
                                 </div>
@@ -4738,22 +4962,22 @@ export const DriverWebsite: React.FC = () => {
 
                             {/* GPS Pin Badge */}
                             {loc.pickupLat && loc.pickupLng && (
-                              <div className="flex items-center gap-1.5 text-[10px] text-blue-300 font-mono bg-blue-950/40 border border-blue-800/40 px-2 py-0.5 rounded-lg">
-                                <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+                              <div className="flex items-center gap-1.5 text-[10px] text-blue-700 font-mono bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">
+                                <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
                                 <span>GPS Pin: {loc.pickupLat.toFixed(5)}°N, {loc.pickupLng.toFixed(5)}°E</span>
                               </div>
                             )}
 
-                            <div className="flex items-start justify-between gap-2 pt-2 border-t border-slate-800">
+                            <div className="flex items-start justify-between gap-2 pt-2 border-t border-sky-200">
                               <div>
-                                <span className="text-slate-400 text-[10px] block">Drop Destination</span>
-                                <strong className="text-white text-xs block">{trip.destination}</strong>
+                                <span className="text-slate-500 text-[10px] block">Drop Destination</span>
+                                <strong className="text-[#0F2A5A] text-xs block">{trip.destination}</strong>
                               </div>
                               <a
                                 href={loc.mapsDropUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-2 py-0.5 rounded bg-blue-900/60 hover:bg-blue-800 text-blue-300 font-bold text-[10px] shrink-0 flex items-center gap-1 border border-blue-700/60"
+                                className="px-2 py-0.5 rounded bg-sky-100 hover:bg-sky-200 text-blue-700 font-bold text-[10px] shrink-0 flex items-center gap-1 border border-sky-300"
                               >
                                 <Navigation className="w-2.5 h-2.5" />
                                 <span>Maps</span>
@@ -4764,17 +4988,17 @@ export const DriverWebsite: React.FC = () => {
 
                         {/* HERO 1-CLICK TURN-BY-TURN DOORSTEP NAVIGATION (WHEN EN ROUTE) */}
                         {isEnRoute && (
-                          <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 p-4 rounded-2xl border-2 border-emerald-500/70 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="bg-gradient-to-r from-emerald-50 via-sky-50 to-teal-50 p-4 rounded-2xl border-2 border-emerald-300 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="space-y-1">
-                              <span className="text-[10px] uppercase font-black text-emerald-400 tracking-wider flex items-center gap-1.5">
+                              <span className="text-[10px] uppercase font-black text-emerald-700 tracking-wider flex items-center gap-1.5">
                                 <Compass className="w-3.5 h-3.5 animate-spin" />
                                 <span>Ola/Uber Style Doorstep GPS Navigation</span>
                               </span>
-                              <strong className="text-white text-sm block">
+                              <strong className="text-[#0F2A5A] text-sm block">
                                 {loc.exactAddress ? `Doorstep Address: ${loc.exactAddress}` : `Locality: ${loc.cleanPickup || trip.pickup}`}
                               </strong>
                               {loc.pickupLat && loc.pickupLng && (
-                                <span className="text-[11px] text-emerald-300 font-mono block">
+                                <span className="text-[11px] text-emerald-700 font-mono block">
                                   GPS Pin: {loc.pickupLat.toFixed(5)}°N, {loc.pickupLng.toFixed(5)}°E (High Precision Doorstep Coordinates)
                                 </span>
                               )}
@@ -4783,7 +5007,7 @@ export const DriverWebsite: React.FC = () => {
                               href={loc.mapsDirUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 transition-all shrink-0 cursor-pointer"
+                              className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black text-xs flex items-center justify-center gap-2 shadow-md transition-all shrink-0 cursor-pointer"
                             >
                               <Navigation className="w-4 h-4" />
                               <span>Start Turn-by-Turn GPS Navigation</span>
@@ -4794,27 +5018,27 @@ export const DriverWebsite: React.FC = () => {
 
                         {/* STEP A: PASSENGER START RIDE OTP VERIFICATION (WHEN STATUS = 'ASSIGNED') */}
                         {isEnRoute && (
-                          <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-5 rounded-2xl border-2 border-amber-500/60 shadow-xl space-y-3">
+                          <div className="bg-gradient-to-r from-sky-50 via-amber-50 to-sky-50 p-5 rounded-2xl border-2 border-amber-300 shadow-sm space-y-3">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <div>
-                                <label className="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
-                                  <KeyRound className="w-4 h-4 text-amber-400" />
+                                <label className="text-xs font-black text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
+                                  <KeyRound className="w-4 h-4 text-amber-600" />
                                   <span>Enter Passenger 4-Digit Start Ride OTP (Rapido Style):</span>
                                 </label>
-                                <p className="text-[11px] text-slate-300">
+                                <p className="text-[11px] text-slate-600">
                                   Upon reaching pickup, ask passenger: "Please share the 4-digit Start PIN shown on your screen."
                                 </p>
                               </div>
 
                               <div className="flex items-center gap-2">
-                                <span className="text-[10px] text-amber-300 font-bold bg-amber-950/80 px-2 py-0.5 rounded border border-amber-700/60">
+                                <span className="text-[10px] text-amber-800 font-bold bg-amber-100 px-2 py-0.5 rounded border border-amber-300">
                                   🔒 Secure OTP
                                 </span>
                                 {(trip as any).start_otp && (
                                   <button
                                     type="button"
                                     onClick={() => setEnteredOtpMap(prev => ({ ...prev, [tripKey]: String((trip as any).start_otp) }))}
-                                    className="text-[10px] text-blue-400 hover:text-blue-300 underline font-mono cursor-pointer"
+                                    className="text-[10px] text-blue-700 hover:text-blue-800 underline font-mono cursor-pointer"
                                     title="Quick fill for test mode"
                                   >
                                     Test Fill PIN: {(trip as any).start_otp}
@@ -4833,13 +5057,13 @@ export const DriverWebsite: React.FC = () => {
                                   setEnteredOtpMap(prev => ({ ...prev, [tripKey]: val }));
                                 }}
                                 placeholder="• • • •"
-                                className="w-36 px-4 py-3 bg-slate-950 border-2 border-amber-400 rounded-xl text-center text-2xl font-black font-mono tracking-widest text-amber-300 outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-slate-600 shadow-inner"
+                                className="w-36 px-4 py-3 bg-white border-2 border-amber-400 rounded-xl text-center text-2xl font-black font-mono tracking-widest text-amber-700 outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-slate-400 shadow-inner"
                               />
 
                               <button
                                 type="button"
                                 onClick={() => handleVerifyOtp(trip)}
-                                className="flex-1 py-3 px-5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-lg shadow-emerald-900/40 transition cursor-pointer flex items-center justify-center gap-2"
+                                className="flex-1 py-3 px-5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2"
                               >
                                 <CheckCircle2 className="w-4 h-4" />
                                 <span>Verify OTP & Start Ride</span>
@@ -4847,8 +5071,8 @@ export const DriverWebsite: React.FC = () => {
                             </div>
 
                             {otpError && (
-                              <div className="text-xs text-red-300 bg-red-950/50 p-2.5 rounded-xl border border-red-500/40 flex items-center gap-1.5">
-                                <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                              <div className="text-xs text-red-700 bg-red-50 p-2.5 rounded-xl border border-red-200 flex items-center gap-1.5">
+                                <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                                 <span>{otpError}</span>
                               </div>
                             )}
@@ -4857,15 +5081,15 @@ export const DriverWebsite: React.FC = () => {
 
                         {/* STEP B: TRIP IN-PROGRESS HUD & COMPLETE RIDE (WHEN STATUS = 'ON_TRIP') */}
                         {isOnTrip && (
-                          <div className="bg-emerald-950/40 p-5 rounded-2xl border border-emerald-500/50 space-y-4">
+                          <div className="bg-emerald-50 p-5 rounded-2xl border border-emerald-300 space-y-4">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center font-black">
+                                <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black">
                                   <Navigation className="w-5 h-5 animate-spin" />
                                 </div>
                                 <div>
-                                  <h5 className="text-sm font-black text-white">Passenger Onboard • Driving to Destination</h5>
-                                  <p className="text-xs text-emerald-300">
+                                  <h5 className="text-sm font-black text-[#0F2A5A]">Passenger Onboard • Driving to Destination</h5>
+                                  <p className="text-xs text-emerald-700">
                                     En route to {trip.destination} • Drive safely & follow Karnataka speed regulations
                                   </p>
                                 </div>
@@ -4909,12 +5133,12 @@ export const DriverWebsite: React.FC = () => {
         {isApprovedDriver && activeTab === 'OVERVIEW' && (
           <div className="space-y-6 animate-fade-in">
             {/* Welcome banner */}
-            <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-[#071B49] rounded-3xl p-6 border border-blue-700/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] rounded-3xl p-6 border border-sky-300 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-xs uppercase font-bold text-blue-300 tracking-wider">Commercial Driver Cockpit</span>
+                <span className="text-xs uppercase font-bold text-sky-100 tracking-wider">Commercial Driver Cockpit</span>
                 <h2 className="text-2xl font-black text-white">Welcome back, {driverName}</h2>
-                <p className="text-xs text-blue-100">
-                  Vehicle: <strong className="text-amber-300 font-mono">{vehicleReg}</strong> ({vehicleType}) • Assigned Driver Partner
+                <p className="text-xs text-sky-100">
+                  Vehicle: <strong className="text-amber-200 font-mono">{vehicleReg}</strong> ({vehicleType}) • Assigned Driver Partner
                 </p>
               </div>
 
@@ -4922,7 +5146,7 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleSwitchMode('COMPANY_DUTY')}
-                  className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-all cursor-pointer"
+                  className="px-4 py-2.5 bg-white text-blue-700 hover:bg-sky-50 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-all cursor-pointer"
                 >
                   <Building2 className="w-4 h-4" />
                   <span>Switch to Company Duty</span>
@@ -4930,7 +5154,7 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('TRIPS')}
-                  className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-all cursor-pointer"
+                  className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-all cursor-pointer"
                 >
                   <Compass className="w-4 h-4" />
                   <span>View Trip Dispatch</span>
@@ -4940,30 +5164,30 @@ export const DriverWebsite: React.FC = () => {
 
             {/* Performance KPIs */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-md">
-                <span className="text-[11px] font-bold text-slate-400 uppercase block">Active Trip Offers</span>
-                <div className="text-2xl font-black font-mono text-amber-400 mt-1">{incomingRideRequests.length} Rides</div>
+              <div className="bg-white p-5 rounded-3xl border-2 border-sky-200 shadow-sm">
+                <span className="text-[11px] font-bold text-slate-500 uppercase block">Active Trip Offers</span>
+                <div className="text-2xl font-black font-mono text-amber-600 mt-1">{incomingRideRequests.length} Rides</div>
                 <span className="text-xs text-slate-500 mt-1 block">Awaiting driver acceptance</span>
               </div>
 
-              <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-md">
-                <span className="text-[11px] font-bold text-slate-400 uppercase block">Completed Trips</span>
-                <div className="text-2xl font-black font-mono text-white mt-1">{myCompletedTrips.length} Rides</div>
+              <div className="bg-white p-5 rounded-3xl border-2 border-sky-200 shadow-sm">
+                <span className="text-[11px] font-bold text-slate-500 uppercase block">Completed Trips</span>
+                <div className="text-2xl font-black font-mono text-[#0F2A5A] mt-1">{myCompletedTrips.length} Rides</div>
                 <span className="text-xs text-slate-500 mt-1 block">Successfully completed</span>
               </div>
 
-              <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-md">
-                <span className="text-[11px] font-bold text-slate-400 uppercase block">Driver Partner Status</span>
-                <div className="text-lg font-black text-blue-300 mt-1 flex items-center gap-1.5">
-                  <span className={`w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`}></span>
+              <div className="bg-white p-5 rounded-3xl border-2 border-sky-200 shadow-sm">
+                <span className="text-[11px] font-bold text-slate-500 uppercase block">Driver Partner Status</span>
+                <div className="text-lg font-black text-blue-700 mt-1 flex items-center gap-1.5">
+                  <span className={`w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`}></span>
                   <span>{isOnline ? 'Online (Ready)' : 'Offline'}</span>
                 </div>
                 <span className="text-xs text-slate-500 mt-1 block">Service: Bengaluru Zone</span>
               </div>
 
-              <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-md">
-                <span className="text-[11px] font-bold text-slate-400 uppercase block">KYC & Compliance</span>
-                <div className="text-lg font-black text-emerald-400 mt-1 flex items-center gap-1">
+              <div className="bg-white p-5 rounded-3xl border-2 border-sky-200 shadow-sm">
+                <span className="text-[11px] font-bold text-slate-500 uppercase block">KYC & Compliance</span>
+                <div className="text-lg font-black text-emerald-700 mt-1 flex items-center gap-1">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>100% Commercial RTO</span>
                 </div>
@@ -4978,11 +5202,11 @@ export const DriverWebsite: React.FC = () => {
         {/* ============================================================ */}
         {isApprovedDriver && activeTab === 'COMPLETED_TRIPS' && (
           <div className="space-y-6 animate-fade-in">
-            <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-xl space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div className="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-sky-100">
                 <div>
-                  <h3 className="text-base font-black text-white">Completed Passenger Rides Ledger</h3>
-                  <p className="text-xs text-slate-400">All customer trips completed and fare collected by {driverName}</p>
+                  <h3 className="text-base font-black text-[#0F2A5A]">Completed Passenger Rides Ledger</h3>
+                  <p className="text-xs text-slate-600">All customer trips completed and fare collected by {driverName}</p>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -5021,7 +5245,7 @@ export const DriverWebsite: React.FC = () => {
                       ]);
                       printSectionTable('Driver Completed Rides Ledger', `Driver: ${driverName} • Vehicle: ${vehicleReg}`, headers, rows);
                     }}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-slate-700 shadow-xs transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-sky-100 hover:bg-sky-200 text-blue-900 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-sky-300 shadow-xs transition-all cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print PDF</span>
@@ -5030,10 +5254,10 @@ export const DriverWebsite: React.FC = () => {
               </div>
 
               {myCompletedTrips.length > 0 ? (
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto border border-sky-200 rounded-2xl">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="bg-slate-800/60 text-slate-400 border-b border-slate-700">
+                      <tr className="bg-sky-50 text-slate-700 border-b border-sky-200">
                         <th className="py-2.5 px-3 font-bold">Booking #</th>
                         <th className="py-2.5 px-3 font-bold">Passenger</th>
                         <th className="py-2.5 px-3 font-bold">Route</th>
@@ -5042,25 +5266,25 @@ export const DriverWebsite: React.FC = () => {
                         <th className="py-2.5 px-3 font-bold text-center">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800">
+                    <tbody className="divide-y divide-sky-100">
                       {myCompletedTrips.map((b, idx) => (
-                        <tr key={b.id || idx} className="hover:bg-slate-800/40">
-                          <td className="py-3 px-3 font-mono font-bold text-blue-300">#{b.booking_code || b.id}</td>
+                        <tr key={b.id || idx} className="hover:bg-sky-50/70">
+                          <td className="py-3 px-3 font-mono font-bold text-blue-700">#{b.booking_code || b.id}</td>
                           <td className="py-3 px-3">
-                            <span className="font-bold text-white block">{b.customer_name || b.customerName}</span>
-                            <span className="text-[10px] text-slate-400 font-mono">{b.customer_phone || b.customerPhone}</span>
+                            <span className="font-bold text-[#0F2A5A] block">{b.customer_name || b.customerName}</span>
+                            <span className="text-[10px] text-slate-500 font-mono">{b.customer_phone || b.customerPhone}</span>
                           </td>
-                          <td className="py-3 px-3 text-slate-300">
+                          <td className="py-3 px-3 text-slate-700">
                             {b.pickup} → {b.destination}
                           </td>
-                          <td className="py-3 px-3 text-slate-300">
+                          <td className="py-3 px-3 text-slate-700">
                             {b.payment_method || 'Cash / UPI Directly to Driver'}
                           </td>
-                          <td className="py-3 px-3 font-mono font-black text-right text-emerald-400">
+                          <td className="py-3 px-3 font-mono font-black text-right text-emerald-700">
                             ₹{b.quoted_amount || b.quotedAmount}
                           </td>
                           <td className="py-3 px-3 text-center">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                               Collected
                             </span>
                           </td>
@@ -5070,7 +5294,7 @@ export const DriverWebsite: React.FC = () => {
                   </table>
                 </div>
               ) : (
-                <div className="p-8 text-center text-slate-500 border border-dashed border-slate-800 rounded-2xl">
+                <div className="p-8 text-center text-slate-500 border border-dashed border-sky-200 rounded-2xl bg-sky-50/50">
                   No completed trips recorded yet. Once you complete a passenger trip, it will appear here.
                 </div>
               )}
@@ -5083,28 +5307,46 @@ export const DriverWebsite: React.FC = () => {
         {/* ============================================================ */}
         {isApprovedDriver && activeTab === 'HISTORY' && (
           <div className="space-y-6 animate-fade-in">
-            <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-xl space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div className="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-sky-100">
                 <div>
-                  <h3 className="text-base font-black text-white">Full Shift Duty History & Distance Ledger</h3>
-                  <p className="text-xs text-slate-400">Complete historical audit trail of all company duty shifts logged by {driverName}</p>
+                  <h3 className="text-base font-black text-[#0F2A5A]">Full Shift Duty History & Monthly Distance Ledger</h3>
+                  <p className="text-xs text-slate-600">Monthly & daily breakdown of all company duty shifts logged by {driverName}</p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="month"
+                    value={selectedDutyMonth === 'ALL' ? indiaToday.slice(0, 7) : selectedDutyMonth}
+                    onChange={e => setSelectedDutyMonth(e.target.value)}
+                    className="px-3 py-1.5 bg-sky-50 border border-sky-200 rounded-xl text-xs font-bold text-[#0F2A5A]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDutyMonth(prev => prev === 'ALL' ? indiaToday.slice(0, 7) : 'ALL')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
+                      selectedDutyMonth === 'ALL'
+                        ? 'bg-blue-600 text-white border-blue-600'
+                        : 'bg-sky-50 text-blue-800 border-sky-200 hover:bg-sky-100'
+                    }`}
+                  >
+                    {selectedDutyMonth === 'ALL' ? 'All Months Active' : 'Show All Months'}
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
-                      const headers = ['Date', 'Shift Name', 'Company Name', 'Start KM', 'End KM', 'Distance Run (KM)', 'Status'];
-                      const rows = myDutyLogs.map(d => [
-                        d.duty_date || d.dutyDate || (d.created_at || d.createdAt || '').slice(0, 10),
+                      const headers = ['Date', 'Shift Name', 'Company Name', 'Trip ID', 'Start KM', 'End KM', 'Distance Run (KM)', 'Status'];
+                      const rows = monthDuties.map(d => [
+                        getDutyIsoDate(d),
                         d.shift_name || d.shiftName || 'Company Duty',
                         d.companyName || d.company_name || 'Corporate',
+                        d.externalTripId || d.external_trip_id || '',
                         d.startKm || d.start_km || 0,
                         d.endKm || d.end_km || 0,
                         d.dailyKm ?? d.daily_km ?? 0,
                         d.status
                       ]);
-                      exportToExcel(`SJT_Driver_Shift_History_${driverName.replace(/\s+/g, '_')}`, headers, rows);
+                      exportToExcel(`SJT_Driver_Shift_History_${driverName.replace(/\s+/g, '_')}_${selectedDutyMonth}`, headers, rows);
                     }}
                     className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer"
                   >
@@ -5115,19 +5357,20 @@ export const DriverWebsite: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      const headers = ['Date', 'Shift Name', 'Company Name', 'Start KM', 'End KM', 'Run (KM)', 'Status'];
-                      const rows = myDutyLogs.map(d => [
-                        d.duty_date || d.dutyDate || (d.created_at || d.createdAt || '').slice(0, 10),
+                      const headers = ['Date', 'Shift Name', 'Company Name', 'Trip ID', 'Start KM', 'End KM', 'Run (KM)', 'Status'];
+                      const rows = monthDuties.map(d => [
+                        getDutyIsoDate(d),
                         d.shift_name || d.shiftName || 'Company Duty',
                         d.companyName || d.company_name || 'Corporate',
+                        d.externalTripId || d.external_trip_id || '',
                         d.startKm || d.start_km || 0,
                         d.endKm || d.end_km || 0,
                         `${d.dailyKm ?? d.daily_km ?? 0} KM`,
                         d.status
                       ]);
-                      printSectionTable('Driver Duty & Shift Ledger', `Driver: ${driverName} • Vehicle: ${vehicleReg}`, headers, rows);
+                      printSectionTable('Driver Duty & Shift Ledger', `Driver: ${driverName} • Month: ${selectedDutyMonth} • Total Shifts: ${monthDuties.length}`, headers, rows);
                     }}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-slate-700 shadow-xs transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-sky-100 hover:bg-sky-200 text-blue-900 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-sky-300 shadow-xs transition-all cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print PDF</span>
@@ -5135,35 +5378,78 @@ export const DriverWebsite: React.FC = () => {
                 </div>
               </div>
 
-              {myDutyLogs.length > 0 ? (
-                <div className="overflow-x-auto">
+              {/* Monthly KPI Summary Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+                  <span className="text-[10px] font-bold text-slate-600 uppercase block">Total Shifts Done</span>
+                  <strong className="text-2xl font-black text-[#0F2A5A] font-mono">{monthDuties.length}</strong>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <span className="text-[10px] font-bold text-emerald-800 uppercase block">Completed Shifts</span>
+                  <strong className="text-2xl font-black text-emerald-700 font-mono">{monthCompletedShiftsCount}</strong>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                  <span className="text-[10px] font-bold text-indigo-800 uppercase block">Days Worked</span>
+                  <strong className="text-2xl font-black text-indigo-700 font-mono">{monthDaysWorked}</strong>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+                  <span className="text-[10px] font-bold text-blue-800 uppercase block">Monthly Distance</span>
+                  <strong className="text-2xl font-black text-blue-700 font-mono">{monthTotalKm} KM</strong>
+                </div>
+              </div>
+
+              {/* Daily Count Summary Pills */}
+              {dailyGroupedMonthDuties.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {dailyGroupedMonthDuties.map(day => (
+                    <div key={day.date} className="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-xs flex items-center gap-2">
+                      <span className="font-mono font-bold text-[#0F2A5A]">{day.date}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-black">{day.shiftsCount} {day.shiftsCount === 1 ? 'Shift' : 'Shifts'}</span>
+                      <span className="font-mono font-bold text-emerald-700">{day.totalKm} KM</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {monthDuties.length > 0 ? (
+                <div className="overflow-x-auto border border-sky-200 rounded-2xl">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="bg-slate-800/60 text-slate-400 border-b border-slate-700">
+                      <tr className="bg-sky-50 text-slate-700 border-b border-sky-200">
                         <th className="py-2.5 px-3 font-bold">Duty Date</th>
                         <th className="py-2.5 px-3 font-bold">Shift Name</th>
-                        <th className="py-2.5 px-3 font-bold">Company / Client</th>
+                        <th className="py-2.5 px-3 font-bold">Company / Client & Trip ID</th>
+                        <th className="py-2.5 px-3 font-bold">In / Out Time (IST)</th>
                         <th className="py-2.5 px-3 font-bold">Start KM</th>
                         <th className="py-2.5 px-3 font-bold">End KM</th>
                         <th className="py-2.5 px-3 font-bold text-right">Distance (KM)</th>
                         <th className="py-2.5 px-3 font-bold text-center">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800">
-                      {myDutyLogs.map((d, idx) => {
+                    <tbody className="divide-y divide-sky-100">
+                      {monthDuties.map((d, idx) => {
                         const sKm = Number(d.dailyKm ?? d.daily_km ?? 0);
                         return (
-                          <tr key={d.id || idx} className="hover:bg-slate-800/40">
-                            <td className="py-3 px-3 font-mono text-slate-300">
-                              {d.duty_date || d.dutyDate || (d.created_at || d.createdAt || '').slice(0, 10)}
+                          <tr key={d.id || idx} className="hover:bg-sky-50/70">
+                            <td className="py-3 px-3 font-mono font-semibold text-slate-800">
+                              {getDutyIsoDate(d)}
                             </td>
-                            <td className="py-3 px-3 font-bold text-emerald-400">{d.shift_name || d.shiftName || `Shift`}</td>
-                            <td className="py-3 px-3 font-bold text-white">{d.companyName || d.company_name || 'Client Duty'}</td>
-                            <td className="py-3 px-3 font-mono text-slate-300">{d.startKm || d.start_km}</td>
-                            <td className="py-3 px-3 font-mono text-slate-300">{d.endKm || d.end_km || '—'}</td>
-                            <td className="py-3 px-3 font-mono font-black text-right text-emerald-400">{sKm} KM</td>
+                            <td className="py-3 px-3 font-black text-blue-700">{d.shift_name || d.shiftName || `Shift`}</td>
+                            <td className="py-3 px-3">
+                              <div className="font-bold text-[#0F2A5A]">{d.companyName || d.company_name || 'Client Duty'}</div>
+                              {(d.externalTripId || d.external_trip_id) && (
+                                <div className="text-[10px] font-mono text-indigo-700 font-bold">Trip: {d.externalTripId || d.external_trip_id}</div>
+                              )}
+                            </td>
+                            <td className="py-3 px-3 font-mono text-[11px] text-slate-600">
+                              <div>In: {formatIstTimeShort(d.loginTime || d.login_time)}</div>
+                              <div>Out: {(d.logoutTime || d.logout_time) ? formatIstTimeShort(d.logoutTime || d.logout_time) : 'Pending'}</div>
+                            </td>
+                            <td className="py-3 px-3 font-mono text-slate-700">{d.startKm || d.start_km}</td>
+                            <td className="py-3 px-3 font-mono text-slate-700">{d.endKm || d.end_km || '—'}</td>
+                            <td className="py-3 px-3 font-mono font-black text-right text-emerald-700">{sKm} KM</td>
                             <td className="py-3 px-3 text-center">
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-950 text-blue-300 border border-blue-800">
+                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
                                 {d.status}
                               </span>
                             </td>
@@ -5174,10 +5460,16 @@ export const DriverWebsite: React.FC = () => {
                   </table>
                 </div>
               ) : (
-                <div className="p-8 text-center text-slate-500 border border-dashed border-slate-800 rounded-2xl">
-                  No past duties found in the archive for this driver.
+                <div className="p-8 text-center text-slate-500 border border-dashed border-sky-200 rounded-2xl bg-sky-50/50">
+                  No duty shifts found for {selectedDutyMonth === 'ALL' ? 'this driver' : selectedDutyMonth}.
                 </div>
               )}
+
+              {/* Bottom Monthly Summary Footer */}
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                <span>Total Shifts Done ({selectedDutyMonth === 'ALL' ? 'All Months' : selectedDutyMonth}): <strong className="text-amber-200 font-mono text-sm">{monthDuties.length} Shifts</strong></span>
+                <span>Days Worked: <strong className="font-mono">{monthDaysWorked}</strong> • Total Monthly Distance: <strong className="text-amber-200 font-mono">{monthTotalKm} KM</strong></span>
+              </div>
             </div>
           </div>
         )}
@@ -5187,64 +5479,64 @@ export const DriverWebsite: React.FC = () => {
         {/* ============================================================ */}
         {activeTab === 'KYC' && (
           <div className="space-y-6 animate-fade-in">
-            <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 shadow-xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-md space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                 <div>
-                  <h3 className="text-base font-black text-white">Driver KYC Verification & Compliance Profile</h3>
-                  <p className="text-xs text-slate-400">RTO driving license, vehicle yellow board registration, and insurance verification</p>
+                  <h3 className="text-base font-black text-[#0F2A5A]">Driver KYC Verification & Compliance Profile</h3>
+                  <p className="text-xs text-slate-600">RTO driving license, vehicle yellow board registration, and insurance verification</p>
                 </div>
                 <span className={`px-3 py-1 rounded-xl text-xs font-bold border ${
                   isApprovedDriver 
-                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' 
-                    : 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300' 
+                    : 'bg-amber-50 text-amber-800 border-amber-300'
                 }`}>
                   {isApprovedDriver ? '✓ Verified Commercial Partner' : '⏳ KYC Audit Under Admin Review'}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Full Legal Name</span>
-                  <strong className="text-sm font-black text-white">{driverName}</strong>
+                <div className="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Full Legal Name</span>
+                  <strong className="text-sm font-black text-[#0F2A5A]">{driverName}</strong>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Registered Mobile Phone</span>
-                  <strong className="text-sm font-mono font-bold text-blue-300">{driverPhone}</strong>
+                <div className="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Registered Mobile Phone</span>
+                  <strong className="text-sm font-mono font-bold text-blue-700">{driverPhone}</strong>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Vehicle Registration #</span>
-                  <strong className="text-sm font-mono font-bold text-amber-300">{vehicleReg}</strong>
+                <div className="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Vehicle Registration #</span>
+                  <strong className="text-sm font-mono font-bold text-[#ED1735]">{vehicleReg}</strong>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Vehicle Category</span>
-                  <strong className="text-sm font-bold text-white">{vehicleType}</strong>
+                <div className="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Vehicle Category</span>
+                  <strong className="text-sm font-bold text-[#0F2A5A]">{vehicleType}</strong>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Commercial Permit</span>
-                  <strong className="text-sm font-bold text-emerald-400">Karnataka State All-India Tourist Permit</strong>
+                <div className="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Commercial Permit</span>
+                  <strong className="text-sm font-bold text-emerald-700">Karnataka State All-India Tourist Permit</strong>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Operating Base</span>
-                  <strong className="text-sm font-bold text-white">Bengaluru Commercial Hub</strong>
+                <div className="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Operating Base</span>
+                  <strong className="text-sm font-bold text-[#0F2A5A]">Bengaluru Commercial Hub</strong>
                 </div>
               </div>
 
               {/* Uploaded KYC & Vehicle Documents Viewer */}
-              <div className="pt-4 border-t border-slate-800 space-y-3">
+              <div className="pt-4 border-t border-sky-100 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-black text-white">Uploaded KYC & Vehicle Documents</h4>
-                    <p className="text-[11px] text-slate-400">Preview your submitted images and PDFs along with Admin verification status</p>
+                    <h4 className="text-sm font-black text-[#0F2A5A]">Uploaded KYC & Vehicle Documents</h4>
+                    <p className="text-[11px] text-slate-600">Preview your submitted images and PDFs along with Admin verification status</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => refreshDriverKyc().catch(() => {})}
-                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Refresh Docs</span>
@@ -5276,7 +5568,7 @@ export const DriverWebsite: React.FC = () => {
                   const entries = Object.entries(docMap).filter(([, item]) => Boolean(item));
                   if (entries.length === 0) {
                     return (
-                      <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400">
+                      <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-slate-600">
                         No uploaded document files attached to your active KYC record yet.
                       </div>
                     );
@@ -5289,30 +5581,30 @@ export const DriverWebsite: React.FC = () => {
                         const isPdf = docSrc.startsWith('data:application/pdf') || /\.pdf(\?|$)/i.test(docSrc) || /\.pdf$/i.test(item?.file_name || '');
                         const label = docLabels[key] || key.replace(/_/g, ' ').toUpperCase();
                         return (
-                          <div key={key} className="bg-slate-950 p-3 rounded-2xl border border-slate-800 flex items-center justify-between gap-3">
+                          <div key={key} className="bg-sky-50/70 p-3 rounded-2xl border border-sky-200 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2.5 min-w-0 flex-1">
                               {isImg ? (
                                 <button
                                   type="button"
                                   onClick={() => setPreviewingImage({ url: docSrc, title: label })}
-                                  className="w-11 h-11 rounded-xl overflow-hidden border border-slate-700 shrink-0 cursor-pointer hover:border-blue-400 transition"
+                                  className="w-11 h-11 rounded-xl overflow-hidden border border-sky-300 shrink-0 cursor-pointer hover:border-blue-500 transition bg-white"
                                 >
                                   <img src={docSrc} alt={label} className="w-full h-full object-cover" />
                                 </button>
                               ) : (
-                                <div className="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0 text-[10px] font-black text-blue-300">
+                                <div className="w-11 h-11 rounded-xl bg-white border border-sky-300 flex items-center justify-center shrink-0 text-[10px] font-black text-blue-700">
                                   {isPdf ? 'PDF' : 'DOC'}
                                 </div>
                               )}
                               <div className="min-w-0 flex-1">
-                                <div className="text-xs font-bold text-white truncate">{label}</div>
-                                <div className="text-[10px] text-slate-400 truncate">{item?.file_name || 'Uploaded document'}</div>
+                                <div className="text-xs font-bold text-[#0F2A5A] truncate">{label}</div>
+                                <div className="text-[10px] text-slate-500 truncate">{item?.file_name || 'Uploaded document'}</div>
                                 <span className={`inline-block mt-1 text-[9px] font-black px-1.5 py-0.5 rounded ${
                                   item?.status === 'APPROVED' || isApprovedDriver
-                                    ? 'bg-emerald-500/20 text-emerald-300'
+                                    ? 'bg-emerald-100 text-emerald-800'
                                     : item?.status === 'REJECTED'
-                                      ? 'bg-red-500/20 text-red-300'
-                                      : 'bg-amber-500/20 text-amber-300'
+                                      ? 'bg-red-100 text-red-800'
+                                      : 'bg-amber-100 text-amber-800'
                                 }`}>
                                   {item?.status || (isApprovedDriver ? 'APPROVED' : 'PENDING')}
                                 </span>
@@ -5329,7 +5621,7 @@ export const DriverWebsite: React.FC = () => {
                                   <span>View</span>
                                 </button>
                               )}
-                              <label className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">
+                              <label className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-blue-800 border border-sky-300 text-[11px] font-bold shrink-0 cursor-pointer">
                                 <span>Replace</span>
                                 <input
                                   type="file"
@@ -5385,29 +5677,29 @@ export const DriverWebsite: React.FC = () => {
       {/* TRIP COMPLETION RECEIPT MODAL */}
       {/* ============================================================ */}
       {tripCompletedReceipt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-slate-900 border border-emerald-500/40 rounded-3xl p-6 shadow-2xl text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-md bg-white border-2 border-emerald-300 rounded-3xl p-6 shadow-2xl text-center space-y-4">
+            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
-            <h3 className="text-xl font-black text-white">Trip Completed Successfully!</h3>
-            <p className="text-xs text-slate-300">
+            <h3 className="text-xl font-black text-[#0F2A5A]">Trip Completed Successfully!</h3>
+            <p className="text-xs text-slate-600">
               Booking #{tripCompletedReceipt.booking_code || tripCompletedReceipt.id} has ended and fare has been recorded.
             </p>
 
-            <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-left space-y-2 text-xs">
+            <div className="bg-sky-50 p-4 rounded-2xl border border-sky-200 text-left space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-400">Passenger:</span>
-                <strong className="text-white">{tripCompletedReceipt.customer_name || tripCompletedReceipt.customerName}</strong>
+                <span className="text-slate-500">Passenger:</span>
+                <strong className="text-[#0F2A5A]">{tripCompletedReceipt.customer_name || tripCompletedReceipt.customerName}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Route:</span>
-                <span className="text-slate-200 truncate max-w-[200px]">{tripCompletedReceipt.pickup} → {tripCompletedReceipt.destination}</span>
+                <span className="text-slate-500">Route:</span>
+                <span className="text-slate-700 truncate max-w-[200px]">{tripCompletedReceipt.pickup} → {tripCompletedReceipt.destination}</span>
               </div>
-              <div className="flex justify-between border-t border-slate-800 pt-2">
-                <span className="text-slate-400 font-bold">Total Fare Collected:</span>
-                <strong className="text-emerald-400 font-mono text-base font-black">
+              <div className="flex justify-between border-t border-sky-200 pt-2">
+                <span className="text-slate-600 font-bold">Total Fare Collected:</span>
+                <strong className="text-emerald-700 font-mono text-base font-black">
                   ₹{tripCompletedReceipt.quoted_amount || tripCompletedReceipt.quotedAmount}
                 </strong>
               </div>
@@ -5428,50 +5720,50 @@ export const DriverWebsite: React.FC = () => {
       {/* SHIFT COMPLETION SUMMARY & ADVANCE TO NEXT SHIFT MODAL */}
       {/* ============================================================ */}
       {completedShiftSummary && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-lg bg-slate-900 border border-emerald-500/50 rounded-3xl p-6 sm:p-7 shadow-2xl text-left space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-lg bg-white border-2 border-emerald-300 rounded-3xl p-6 sm:p-7 shadow-2xl text-left space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-sky-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-base font-black text-white">{completedShiftSummary.shiftName} Concluded!</h4>
-                  <p className="text-xs text-slate-400">Shift logged & synced to SJT Central ERP</p>
+                  <h4 className="text-base font-black text-[#0F2A5A]">{completedShiftSummary.shiftName} Concluded!</h4>
+                  <p className="text-xs text-slate-600">Automatically switched to {completedShiftSummary.nextShiftName} & synced to ERP</p>
                 </div>
               </div>
-              <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-full font-mono font-bold text-xs">
+              <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full font-mono font-bold text-xs">
                 ⏱ {completedShiftSummary.durationHours} Hours ({completedShiftSummary.durationFormatted})
               </span>
             </div>
 
             {/* Shift Details Breakdown */}
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Client / Company</span>
-                <strong className="text-white text-sm mt-0.5 block truncate">{completedShiftSummary.companyName}</strong>
+              <div className="bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
+                <span className="text-[10px] uppercase font-bold text-slate-500 block">Client / Company</span>
+                <strong className="text-[#0F2A5A] text-sm mt-0.5 block truncate">{completedShiftSummary.companyName}</strong>
               </div>
-              <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Distance Run</span>
-                <strong className="text-emerald-400 font-mono text-base font-black mt-0.5 block">
-                  {completedShiftSummary.kmRun} <span className="text-xs font-normal text-slate-300">KM</span>
+              <div className="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+                <span className="text-[10px] uppercase font-bold text-emerald-800 block">Distance Run</span>
+                <strong className="text-emerald-700 font-mono text-base font-black mt-0.5 block">
+                  {completedShiftSummary.kmRun} <span className="text-xs font-normal text-slate-600">KM</span>
                 </strong>
               </div>
-              <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Starting Odometer</span>
-                <span className="text-slate-200 font-mono font-bold text-xs mt-0.5 block">
+              <div className="bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
+                <span className="text-[10px] uppercase font-bold text-slate-500 block">Starting Odometer</span>
+                <span className="text-slate-800 font-mono font-bold text-xs mt-0.5 block">
                   {completedShiftSummary.startKm} KM
                 </span>
               </div>
-              <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Ending Odometer</span>
-                <span className="text-emerald-300 font-mono font-bold text-xs mt-0.5 block">
+              <div className="bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
+                <span className="text-[10px] uppercase font-bold text-slate-500 block">Ending Odometer</span>
+                <span className="text-emerald-700 font-mono font-bold text-xs mt-0.5 block">
                   {completedShiftSummary.endKm} KM
                 </span>
               </div>
-              <div className="col-span-2 bg-slate-950 p-3 rounded-2xl border border-slate-800">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Route Covered</span>
-                <span className="text-slate-200 text-xs mt-0.5 block truncate">
+              <div className="col-span-2 bg-sky-50 p-3 rounded-2xl border border-sky-200">
+                <span className="text-[10px] uppercase font-bold text-slate-500 block">Route Covered</span>
+                <span className="text-slate-700 font-semibold text-xs mt-0.5 block truncate">
                   {completedShiftSummary.route}
                 </span>
               </div>
@@ -5488,10 +5780,10 @@ export const DriverWebsite: React.FC = () => {
                     if (el) el.focus();
                   }, 100);
                 }}
-                className="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black text-sm rounded-2xl shadow-xl shadow-emerald-900/40 transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 active:scale-98 text-white font-black text-sm rounded-2xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <Play className="w-4 h-4 fill-white" />
-                <span>Continue to {completedShiftSummary.nextShiftName} ({completedShiftSummary.endKm} Start KM Pre-filled) ➔</span>
+                <span>Start {completedShiftSummary.nextShiftName} ({completedShiftSummary.endKm} KM Pre-filled) ➔</span>
               </button>
 
               <button
@@ -5500,9 +5792,9 @@ export const DriverWebsite: React.FC = () => {
                   setCompletedShiftSummary(null);
                   handleSwitchMode('REGULAR');
                 }}
-                className="w-full py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs rounded-xl border border-slate-700 transition cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 bg-sky-50 hover:bg-sky-100 text-blue-900 font-bold text-xs rounded-xl border border-sky-200 transition cursor-pointer flex items-center justify-center gap-2"
               >
-                <Car className="w-4 h-4 text-emerald-400" />
+                <Car className="w-4 h-4 text-emerald-600" />
                 <span>All Shift Duties Done for Today • Switch to Daily Trips Driver</span>
               </button>
             </div>
@@ -5515,24 +5807,24 @@ export const DriverWebsite: React.FC = () => {
       {/* ============================================================ */}
       {previewingImage && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-md animate-fade-in"
           onClick={() => setPreviewingImage(null)}
         >
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-3xl p-5 shadow-2xl space-y-4" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="w-full max-w-2xl bg-white border-2 border-sky-200 rounded-3xl p-5 shadow-2xl space-y-4" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between pb-3 border-b border-sky-100">
               <div className="flex items-center gap-2">
-                <FileCheck className="w-5 h-5 text-emerald-400" />
-                <h4 className="text-sm font-black text-white">{previewingImage.title}</h4>
+                <FileCheck className="w-5 h-5 text-emerald-600" />
+                <h4 className="text-sm font-black text-[#0F2A5A]">{previewingImage.title}</h4>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewingImage(null)}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+                className="p-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-slate-600 hover:text-[#0F2A5A] transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex items-center justify-center bg-slate-950 rounded-2xl p-3 border border-slate-800 min-h-[300px] max-h-[70vh] overflow-auto">
+            <div className="flex items-center justify-center bg-sky-50 rounded-2xl p-3 border border-sky-200 min-h-[300px] max-h-[70vh] overflow-auto">
               {previewingImage.url.startsWith('data:image') || /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(previewingImage.url) ? (
                 <img src={previewingImage.url} alt={previewingImage.title} className="max-h-[60vh] max-w-full object-contain rounded-xl shadow-lg" />
               ) : (
@@ -5565,12 +5857,12 @@ export const DriverWebsite: React.FC = () => {
       {/* BIG RAPIDO / PORTER STYLE INCOMING RIDE REQUEST POPUP (WHEN ONLINE) */}
       {/* ============================================================ */}
       {activeOfferPopupRide && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-fade-in select-none">
-          <div className="max-w-lg w-full bg-slate-900 border-2 border-amber-400 rounded-3xl p-5 sm:p-6 shadow-[0_0_50px_rgba(245,158,11,0.35)] relative overflow-hidden text-white space-y-4">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in select-none">
+          <div className="max-w-lg w-full bg-white border-2 border-blue-500 rounded-3xl p-5 sm:p-6 shadow-2xl relative overflow-hidden text-[#0F2A5A] space-y-4">
             {/* Top Animated Progress Countdown Bar */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-slate-800">
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-sky-100">
               <div
-                className="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-1000 ease-linear"
+                className="h-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-1000 ease-linear"
                 style={{ width: `${(offerCountdown / 30) * 100}%` }}
               />
             </div>
@@ -5578,34 +5870,34 @@ export const DriverWebsite: React.FC = () => {
             {/* Header: Alert Pulsing Badge & Countdown Timer */}
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-amber-400 animate-ping"></span>
-                <span className="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
-                  <Radio className="w-3.5 h-3.5 text-amber-400" />
+                <span className="w-3 h-3 rounded-full bg-amber-500 animate-ping"></span>
+                <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-amber-600" />
                   <span>New Ride Offer • Auto-Dispatch</span>
                 </span>
               </div>
-              <div className="flex items-center gap-1 bg-amber-950/80 border border-amber-500/50 text-amber-300 font-mono font-black text-xs px-2.5 py-1 rounded-xl">
+              <div className="flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-800 font-mono font-black text-xs px-2.5 py-1 rounded-xl">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{offerCountdown}s</span>
               </div>
             </div>
 
             {/* Big Quoted Fare Hero */}
-            <div className="bg-gradient-to-br from-emerald-950/60 via-slate-950 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 flex items-center justify-between">
+            <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-white border border-emerald-300 rounded-2xl p-4 flex items-center justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                <span className="text-[10px] uppercase font-bold text-slate-500 block tracking-wider">
                   Driver Earnings (Cash / UPI)
                 </span>
-                <div className="text-3xl sm:text-4xl font-black text-emerald-400 font-mono tracking-tight mt-0.5">
+                <div className="text-3xl sm:text-4xl font-black text-emerald-700 font-mono tracking-tight mt-0.5">
                   ₹{Number(activeOfferPopupRide.quoted_amount || activeOfferPopupRide.quotedAmount || 0).toLocaleString('en-IN')}
                 </div>
-                <span className="text-[10px] text-emerald-300/80 font-medium">Pay directly to you on trip completion</span>
+                <span className="text-[10px] text-emerald-700 font-medium">Pay directly to you on trip completion</span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] font-black px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30 block mb-1">
+                <span className="text-[10px] font-black px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 border border-blue-300 block mb-1">
                   {activeOfferPopupRide.trip_type || activeOfferPopupRide.tripType || 'Daily Trip'}
                 </span>
-                <span className="text-xs font-mono font-bold text-slate-400">
+                <span className="text-xs font-mono font-bold text-slate-500">
                   #{activeOfferPopupRide.booking_code || activeOfferPopupRide.bookingCode || activeOfferPopupRide.id?.slice(0, 8)}
                 </span>
               </div>
@@ -5615,21 +5907,21 @@ export const DriverWebsite: React.FC = () => {
             {(() => {
               const metrics = getBookingTripMetrics(activeOfferPopupRide);
               return (
-                <div className="bg-slate-950/90 rounded-2xl p-3 border border-amber-500/30 grid grid-cols-3 gap-2 text-center">
-                  <div className="bg-slate-900/90 rounded-xl p-2 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">🛣️ Trip Distance</span>
-                    <span className="text-base sm:text-lg font-black text-amber-400 font-mono block mt-0.5">{metrics.distanceDisplay}</span>
+                <div className="bg-sky-50 rounded-2xl p-3 border border-sky-200 grid grid-cols-3 gap-2 text-center">
+                  <div className="bg-white rounded-xl p-2 border border-sky-200">
+                    <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">🛣️ Trip Distance</span>
+                    <span className="text-base sm:text-lg font-black text-amber-700 font-mono block mt-0.5">{metrics.distanceDisplay}</span>
                     <span className="text-[9px] text-slate-500 block truncate">Accurate Road KM</span>
                   </div>
-                  <div className="bg-slate-900/90 rounded-xl p-2 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">⏱️ Est. Drive Time</span>
-                    <span className="text-base sm:text-lg font-black text-blue-400 font-mono block mt-0.5">{metrics.durationText}</span>
-                    <span className="text-[9px] text-slate-400 block truncate">{metrics.routeVia}</span>
+                  <div className="bg-white rounded-xl p-2 border border-sky-200">
+                    <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">⏱️ Est. Drive Time</span>
+                    <span className="text-base sm:text-lg font-black text-blue-700 font-mono block mt-0.5">{metrics.durationText}</span>
+                    <span className="text-[9px] text-slate-500 block truncate">{metrics.routeVia}</span>
                   </div>
-                  <div className="bg-slate-900/90 rounded-xl p-2 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">💰 Driver Yield</span>
-                    <span className="text-base sm:text-lg font-black text-emerald-400 font-mono block mt-0.5">{metrics.perKmRateText}</span>
-                    <span className="text-[9px] text-emerald-400/80 font-bold block truncate">Gross Net / KM</span>
+                  <div className="bg-white rounded-xl p-2 border border-sky-200">
+                    <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">💰 Driver Yield</span>
+                    <span className="text-base sm:text-lg font-black text-emerald-700 font-mono block mt-0.5">{metrics.perKmRateText}</span>
+                    <span className="text-[9px] text-emerald-700 font-bold block truncate">Gross Net / KM</span>
                   </div>
                 </div>
               );
@@ -5639,20 +5931,20 @@ export const DriverWebsite: React.FC = () => {
             {(() => {
               const loc = parseLocationDetails(activeOfferPopupRide);
               return (
-                <div className="bg-slate-950/90 rounded-2xl p-3.5 border border-slate-800 space-y-3 text-xs">
+                <div className="bg-sky-50/70 rounded-2xl p-3.5 border border-sky-200 space-y-3 text-xs">
                   {/* Pickup */}
                   <div className="flex items-start gap-2.5">
-                    <div className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
                       <Navigation className="w-3.5 h-3.5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[10px] font-bold text-slate-400 uppercase">Pickup Location</div>
-                      <div className="text-sm font-black text-white truncate">{loc.cleanPickup || activeOfferPopupRide.pickup}</div>
+                      <div className="text-[10px] font-bold text-slate-500 uppercase">Pickup Location</div>
+                      <div className="text-sm font-black text-[#0F2A5A] truncate">{loc.cleanPickup || activeOfferPopupRide.pickup}</div>
                       {loc.exactAddress && (
-                        <div className="mt-1 text-xs text-amber-300 bg-amber-500/15 border border-amber-500/30 rounded-xl p-2 font-medium flex items-start gap-1.5">
-                          <Home className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                        <div className="mt-1 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2 font-medium flex items-start gap-1.5">
+                          <Home className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-amber-200">Exact Doorstep / Flat:</strong> {loc.exactAddress}
+                            <strong className="text-amber-900">Exact Doorstep / Flat:</strong> {loc.exactAddress}
                           </div>
                         </div>
                       )}
@@ -5663,37 +5955,37 @@ export const DriverWebsite: React.FC = () => {
                   {(() => {
                     const metrics = getBookingTripMetrics(activeOfferPopupRide);
                     return (
-                      <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px]">
-                        <span className="flex items-center gap-1.5 text-amber-300 font-bold font-mono">
-                          <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                      <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white border border-sky-200 text-[11px]">
+                        <span className="flex items-center gap-1.5 text-amber-700 font-bold font-mono">
+                          <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                           <span>{metrics.distanceDisplay}</span>
                         </span>
-                        <span className="text-slate-300 font-medium">{metrics.durationText}</span>
-                        <span className="text-[10px] text-slate-400 truncate max-w-[160px]">via {metrics.routeVia}</span>
+                        <span className="text-slate-700 font-medium">{metrics.durationText}</span>
+                        <span className="text-[10px] text-slate-500 truncate max-w-[160px]">via {metrics.routeVia}</span>
                       </div>
                     );
                   })()}
 
                   {/* Drop */}
-                  <div className="flex items-start gap-2.5 pt-2 border-t border-slate-800/80">
-                    <div className="w-6 h-6 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="flex items-start gap-2.5 pt-2 border-t border-sky-200">
+                    <div className="w-6 h-6 rounded-full bg-red-100 text-red-600 border border-red-300 flex items-center justify-center shrink-0 mt-0.5">
                       <MapPin className="w-3.5 h-3.5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[10px] font-bold text-slate-400 uppercase">Drop Destination</div>
-                      <div className="text-sm font-black text-white truncate">{activeOfferPopupRide.destination}</div>
+                      <div className="text-[10px] font-bold text-slate-500 uppercase">Drop Destination</div>
+                      <div className="text-sm font-black text-[#0F2A5A] truncate">{activeOfferPopupRide.destination}</div>
                     </div>
                   </div>
 
                   {/* Passenger & Vehicle Info */}
-                  <div className="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                  <div className="pt-2 border-t border-sky-200 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Passenger:</span>
-                      <span className="font-bold text-white">{activeOfferPopupRide.customer_name || activeOfferPopupRide.customerName}</span>
+                      <span className="text-[10px] text-slate-500 block">Passenger:</span>
+                      <span className="font-bold text-[#0F2A5A]">{activeOfferPopupRide.customer_name || activeOfferPopupRide.customerName}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Vehicle:</span>
-                      <span className="font-bold text-white truncate block">{activeOfferPopupRide.vehicle_name || activeOfferPopupRide.vehicleName || 'Commercial Fleet'}</span>
+                      <span className="text-[10px] text-slate-500 block">Vehicle:</span>
+                      <span className="font-bold text-[#0F2A5A] truncate block">{activeOfferPopupRide.vehicle_name || activeOfferPopupRide.vehicleName || 'Commercial Fleet'}</span>
                     </div>
                   </div>
                 </div>
@@ -5705,7 +5997,7 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePopupDecline}
-                className="py-3.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-2xl border border-slate-700 cursor-pointer transition flex items-center justify-center gap-1.5"
+                className="py-3.5 px-3 bg-sky-100 hover:bg-sky-200 text-slate-700 font-bold text-xs rounded-2xl border border-sky-200 cursor-pointer transition flex items-center justify-center gap-1.5"
               >
                 <X className="w-4 h-4" />
                 <span>Pass</span>
@@ -5714,7 +6006,7 @@ export const DriverWebsite: React.FC = () => {
                 type="button"
                 onClick={handlePopupAccept}
                 disabled={Boolean(acceptingRideId)}
-                className="col-span-2 py-3.5 px-5 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-black text-sm rounded-2xl shadow-xl shadow-emerald-950/60 transition-all cursor-pointer flex items-center justify-center gap-2 transform active:scale-95"
+                className="col-span-2 py-3.5 px-5 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-sm rounded-2xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 transform active:scale-95"
               >
                 <Check className="w-5 h-5 stroke-[3]" />
                 <span>{acceptingRideId ? 'Accepting...' : 'ACCEPT RIDE NOW'}</span>
@@ -5729,18 +6021,18 @@ export const DriverWebsite: React.FC = () => {
       {/* ============================================================ */}
       {dutyAlertModal && dutyAlertModal.isOpen && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md animate-fade-in"
           onClick={() => setDutyAlertModal(null)}
         >
           <div 
-            className="w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-3xl p-6 shadow-2xl space-y-4 relative"
+            className="w-full max-w-md bg-white border-2 border-sky-200 rounded-3xl p-6 shadow-2xl space-y-4 relative"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-start gap-4">
               <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
                 dutyAlertModal.type === 'DAILY_TRIPS_LOCKED'
-                  ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                  : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                  ? 'bg-rose-100 text-rose-600 border border-rose-300'
+                  : 'bg-amber-100 text-amber-600 border border-amber-300'
               }`}>
                 {dutyAlertModal.type === 'DAILY_TRIPS_LOCKED' ? (
                   <Lock className="w-6 h-6" />
@@ -5749,14 +6041,14 @@ export const DriverWebsite: React.FC = () => {
                 )}
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-black text-white">{dutyAlertModal.title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{dutyAlertModal.message}</p>
+                <h3 className="text-base font-black text-[#0F2A5A]">{dutyAlertModal.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{dutyAlertModal.message}</p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800 text-[11px] text-slate-400 space-y-1.5">
-              <div className="font-bold text-white flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
+            <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-[11px] text-slate-600 space-y-1.5">
+              <div className="font-bold text-[#0F2A5A] flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
                 <span>SJT Operations Dispatch Rule</span>
               </div>
               <p>
@@ -5771,7 +6063,7 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="button"
                   onClick={dutyAlertModal.onAction}
-                  className="flex-1 py-3 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 text-white rounded-xl text-xs font-black shadow-lg cursor-pointer transition-all active:scale-95"
+                  className="flex-1 py-3 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 text-white rounded-xl text-xs font-black shadow-md cursor-pointer transition-all active:scale-95"
                 >
                   {dutyAlertModal.actionLabel}
                 </button>
@@ -5779,7 +6071,7 @@ export const DriverWebsite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setDutyAlertModal(null)}
-                className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-bold border border-slate-700 transition cursor-pointer"
+                className="py-3 px-4 bg-sky-100 hover:bg-sky-200 text-slate-700 hover:text-[#0F2A5A] rounded-xl text-xs font-bold border border-sky-200 transition cursor-pointer"
               >
                 Close
               </button>
@@ -5791,11 +6083,11 @@ export const DriverWebsite: React.FC = () => {
       {/* ============================================================ */}
       {/* FOOTER */}
       {/* ============================================================ */}
-      <footer className="bg-[#030c24] text-slate-500 text-xs py-4 border-t border-slate-900 mt-auto">
+      <footer className="bg-sky-100/90 text-slate-700 text-xs py-4 border-t border-sky-200 mt-auto">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© 2026 Sharanajyoti Tours & Travels Pvt. Ltd. • Driver & Commercial Fleet Operating System</span>
           <div className="flex items-center gap-3">
-            <a href="https://sjttarvels.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+            <a href="https://sjttarvels.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-bold hover:underline">
               Customer Website
             </a>
           </div>
