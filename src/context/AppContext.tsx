@@ -425,6 +425,7 @@ interface AppContextType {
   };
   openRazorpayModal: (bookingData: Partial<Booking>, amount: number, onSuccess: (paymentId: string) => void) => void;
   closeRazorpayModal: () => void;
+  applyVerifiedOnboardingFee: (verifiedKyc: Partial<DriverKycApplication> & { driver_phone?: string; driver_id?: string }) => void;
 
   invoiceModal: {
     open: boolean;
@@ -1932,6 +1933,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const closeRazorpayModal = () => setRazorpayModal({ open: false });
 
+  const applyVerifiedOnboardingFee = (patch: Partial<DriverKycApplication> & { driver_phone?: string; driver_id?: string }) => {
+    setDriverKyc(prev => {
+      const next = { ...(prev || {}), ...patch, onboarding_fee_paid: true, onboarding_fee_status: 'PAID' } as DriverKycApplication;
+      try { localStorage.setItem('sjt_driver_kyc', JSON.stringify(next)); } catch {}
+      return next;
+    });
+    setKycRequests(prev => {
+      const targetPhone = String(patch.driver_phone || '').replace(/\D/g, '').slice(-10);
+      const nextList = prev.map(item => {
+        const itemPhone = String(item.driver_phone || '').replace(/\D/g, '').slice(-10);
+        const matches =
+          (patch.id && String(item.id) === String(patch.id)) ||
+          (patch.driver_id && String(item.driver_id) === String(patch.driver_id)) ||
+          (targetPhone.length >= 10 && itemPhone === targetPhone);
+        return matches
+          ? { ...item, ...patch, onboarding_fee_paid: true, onboarding_fee_status: 'PAID' }
+          : item;
+      });
+      try { localStorage.setItem('sjt_kyc_list', JSON.stringify(nextList)); } catch {}
+      return nextList;
+    });
+  };
+
   const openInvoiceModal = (invoice: CorporateInvoice) => setInvoiceModal({ open: true, invoice });
   const closeInvoiceModal = () => setInvoiceModal({ open: false });
 
@@ -2126,6 +2150,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         razorpayModal,
         openRazorpayModal,
         closeRazorpayModal,
+        applyVerifiedOnboardingFee,
         invoiceModal,
         openInvoiceModal,
         closeInvoiceModal,
