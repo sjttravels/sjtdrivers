@@ -1843,37 +1843,38 @@ export const DriverWebsite: React.FC = () => {
   if (showAuthGate) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100 text-slate-900 flex flex-col justify-center items-center p-3 sm:p-6 relative overflow-x-hidden font-sans">
-        {/* Soft Ambient Light Blue Glows */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-sky-300/30 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-300/25 rounded-full blur-3xl pointer-events-none"></div>
+        {/* Soft Animated Ambient Light Blue & Indigo Glass Orbs */}
+        <div className="fixed top-12 left-10 w-80 h-80 bg-sky-300/40 rounded-full blur-3xl pointer-events-none animate-float-slow"></div>
+        <div className="fixed bottom-10 right-10 w-96 h-96 bg-indigo-300/30 rounded-full blur-3xl pointer-events-none animate-float-slow" style={{ animationDelay: '2.5s' }}></div>
+        <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-cyan-200/25 rounded-full blur-3xl pointer-events-none"></div>
 
-        {/* Central Authentication Modal Container */}
-        <div className={`w-full ${authMode === 'SIGNUP' ? 'max-w-2xl' : 'max-w-xl'} bg-white/95 backdrop-blur-xl border-2 border-sky-200 rounded-3xl shadow-xl p-4 sm:p-8 relative z-10 animate-fade-in my-4 sm:my-6`}>
+        {/* Central Frosted Glass Authentication & Induction Container */}
+        <div className={`w-full ${authMode === 'SIGNUP' ? 'max-w-2xl' : 'max-w-xl'} sjt-glass-card rounded-3xl p-4 sm:p-8 relative z-10 animate-sjt-entry my-4 sm:my-6`}>
           {/* Header & Logo */}
           <div className="text-center space-y-2 mb-5 sm:mb-6">
-            <div className="inline-flex p-3 rounded-2xl bg-sky-50 border border-sky-200 shadow-xs mb-1">
+            <div className="inline-flex p-3 rounded-2xl bg-white/85 backdrop-blur-md border border-white shadow-sm mb-1 transition-transform hover:scale-105">
               <img src="/sjt_logo.png" alt="SJT Logo" className="h-12 w-auto object-contain mx-auto" />
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-[#0F2A5A] tracking-tight flex flex-wrap items-center justify-center gap-2">
               <span>SJT DRIVER PORTAL</span>
-              <span className="bg-[#ED1735] text-white text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
+              <span className="bg-[#ED1735] text-white text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
                 Fleet Web
               </span>
             </h1>
             <p className="text-xs text-slate-600 font-medium">
-              Sharanajyoti Tours & Travels Pvt. Ltd. • Official Driver Dispatch & Shift Console
+              Sharanajyoti Tours &amp; Travels Pvt. Ltd. • Official Driver Dispatch &amp; Shift Console
             </p>
           </div>
 
           {/* Mode Switcher Pills: Driver Login vs Partner Induction vs Track KYC Status */}
-          <div className="grid grid-cols-3 gap-1.5 bg-sky-50 p-1.5 rounded-2xl border border-sky-200 mb-5 text-[11px] sm:text-xs">
+          <div className="grid grid-cols-3 gap-1.5 bg-white/65 backdrop-blur-md p-1.5 rounded-2xl border border-sky-200/80 shadow-inner mb-5 text-[11px] sm:text-xs">
             <button
               type="button"
               onClick={() => { setAuthMode('LOGIN'); setLoginError(''); }}
-              className={`py-2.5 px-2 rounded-xl font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
+              className={`py-2.5 px-2 rounded-xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                 authMode === 'LOGIN'
-                  ? 'bg-gradient-to-r from-blue-600 to-sky-600 text-white shadow-md'
-                  : 'text-slate-600 hover:text-blue-800 hover:bg-sky-100'
+                  ? 'bg-gradient-to-r from-blue-600 to-sky-600 text-white shadow-md scale-[1.01]'
+                  : 'text-slate-600 hover:text-blue-800 hover:bg-white/70'
               }`}
             >
               <User className="w-3.5 h-3.5 shrink-0" />
@@ -1882,10 +1883,10 @@ export const DriverWebsite: React.FC = () => {
             <button
               type="button"
               onClick={() => { setAuthMode('SIGNUP'); setRegError(''); }}
-              className={`py-2.5 px-2 rounded-xl font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
+              className={`py-2.5 px-2 rounded-xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                 authMode === 'SIGNUP'
-                  ? 'bg-gradient-to-r from-[#ED1735] to-rose-600 text-white shadow-md'
-                  : 'text-slate-600 hover:text-blue-800 hover:bg-sky-100'
+                  ? 'bg-gradient-to-r from-[#ED1735] to-rose-600 text-white shadow-md scale-[1.01]'
+                  : 'text-slate-600 hover:text-blue-800 hover:bg-white/70'
               }`}
             >
               <Award className="w-3.5 h-3.5 shrink-0" />
@@ -1894,10 +1895,10 @@ export const DriverWebsite: React.FC = () => {
             <button
               type="button"
               onClick={() => { setAuthMode('STATUS'); setStatusLookupError(''); }}
-              className={`py-2.5 px-2 rounded-xl font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
+              className={`py-2.5 px-2 rounded-xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                 authMode === 'STATUS'
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
-                  : 'text-slate-600 hover:text-blue-800 hover:bg-sky-100'
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md scale-[1.01]'
+                  : 'text-slate-600 hover:text-blue-800 hover:bg-white/70'
               }`}
             >
               <FileCheck className="w-3.5 h-3.5 shrink-0" />
@@ -1907,7 +1908,7 @@ export const DriverWebsite: React.FC = () => {
 
           {/* TAB A: DRIVER LOGIN */}
           {authMode === 'LOGIN' && (
-            <div className="space-y-5 animate-fade-in">
+            <div className="space-y-5 animate-slide-up">
               {/* Driver Credentials Login Form */}
               <form onSubmit={handleDriverLogin} className="space-y-4">
                 <div>
@@ -1915,14 +1916,14 @@ export const DriverWebsite: React.FC = () => {
                     Driver Mobile Number or Email
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
                     <input
                       type="text"
                       required
                       value={loginIdentifier}
                       onChange={e => setLoginIdentifier(e.target.value)}
                       placeholder="Enter registered mobile number or email"
-                      className="w-full pl-9 pr-3 py-3 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                      className="w-full pl-9 pr-3 py-3 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                     />
                   </div>
                 </div>
@@ -1932,14 +1933,14 @@ export const DriverWebsite: React.FC = () => {
                     Driver Security PIN / Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
                     <input
                       type={showPin ? 'text' : 'password'}
                       required
                       value={loginPin}
                       onChange={e => setLoginPin(e.target.value)}
                       placeholder="Enter driver password / PIN"
-                      className="w-full pl-9 pr-10 py-3 bg-sky-50/70 border border-sky-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-mono"
+                      className="w-full pl-9 pr-10 py-3 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400 font-mono"
                     />
                     <button
                       type="button"
@@ -1952,7 +1953,7 @@ export const DriverWebsite: React.FC = () => {
                 </div>
 
                 {loginError && (
-                  <div className="p-3 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-center gap-2 font-medium">
+                  <div className="p-3 rounded-xl bg-red-50/90 border border-red-300 text-red-700 text-xs flex items-center gap-2 font-medium animate-slide-up">
                     <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
                     <span>{loginError}</span>
                   </div>
@@ -1961,7 +1962,7 @@ export const DriverWebsite: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loginLoading}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 shadow-lg text-white font-black text-sm active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 shadow-lg shadow-blue-500/25 text-white font-black text-sm active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>{loginLoading ? 'Logging in…' : 'Login'}</span>
@@ -1972,7 +1973,7 @@ export const DriverWebsite: React.FC = () => {
 
           {/* TAB B: DRIVER PARTNER KYC ONBOARDING */}
           {authMode === 'SIGNUP' && (
-            <div className="space-y-4 animate-fade-in">
+            <div className="space-y-4 animate-slide-up">
               {submittedKycResult ? (
                 /* Step 2: Onboarding Fee Payment (Razorpay Company Account) & Submission Status */
                 (() => {
@@ -1980,28 +1981,28 @@ export const DriverWebsite: React.FC = () => {
                   const feeAmount = Number(submittedKycResult.onboarding_fee_amount || getOnboardingFeeRupees(feeMode));
                   const isFeePaid = Boolean(submittedKycResult.onboarding_fee_paid);
                   return (
-                    <div className="p-5 sm:p-6 bg-slate-950/90 rounded-3xl border border-emerald-500/40 text-center space-y-4">
-                      <div className={`w-14 h-14 rounded-full mx-auto flex items-center justify-center border ${
+                    <div className="p-5 sm:p-6 sjt-glass-section rounded-3xl border border-sky-200 text-center space-y-4 animate-slide-up">
+                      <div className={`w-14 h-14 rounded-full mx-auto flex items-center justify-center border shadow-sm ${
                         isFeePaid
-                          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                          : 'bg-sky-500/20 text-sky-400 border-sky-500/30'
+                          ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
+                          : 'bg-sky-100 text-blue-700 border-sky-300'
                       }`}>
                         {isFeePaid ? <CheckCircle className="w-8 h-8" /> : <CreditCard className="w-8 h-8" />}
                       </div>
                       <div className="space-y-1">
-                        <span className={`text-[10px] font-black tracking-widest uppercase px-2.5 py-1 rounded-full border ${
+                        <span className={`text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full border inline-block ${
                           isFeePaid
-                            ? 'text-emerald-400 bg-emerald-950/80 border-emerald-800'
-                            : 'text-amber-300 bg-amber-950/80 border-amber-700'
+                            ? 'text-emerald-800 bg-emerald-100 border-emerald-300'
+                            : 'text-amber-800 bg-amber-100 border-amber-300'
                         }`}>
                           {isFeePaid ? 'Step 2 Completed • KYC Sent for Approval' : 'Step 2 of 2 • Onboarding Fee Payment Required'}
                         </span>
-                        <h2 className="text-xl font-black text-white mt-2">
+                        <h2 className="text-xl font-black text-[#0F2A5A] mt-2">
                           {isFeePaid
                             ? 'Dossier & Fee Submitted for Admin Approval'
                             : `Pay SJT Onboarding Fee — ₹${feeAmount}`}
                         </h2>
-                        <p className="text-xs text-slate-300 max-w-md mx-auto">
+                        <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
                           {isFeePaid
                             ? 'Your KYC documents and Razorpay onboarding fee are verified and queued for SJT Central Operations approval.'
                             : `Your KYC documents have been uploaded. Complete the ₹${feeAmount} SJT Travels onboarding fee via Razorpay company account to finalize your verification submission.`}
@@ -2009,37 +2010,37 @@ export const DriverWebsite: React.FC = () => {
                       </div>
 
                       {/* Summary Box */}
-                      <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 text-left text-xs space-y-2 font-mono">
-                        <div className="flex justify-between gap-2 border-b border-slate-800 pb-1.5 font-sans">
-                          <span className="text-slate-400">Application Reference ID:</span>
-                          <strong className="text-amber-400 font-mono font-black break-all text-right">{submittedKycResult.application_id}</strong>
+                      <div className="p-4 sjt-glass-subcard rounded-2xl text-left text-xs space-y-2 font-mono">
+                        <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
+                          <span className="text-slate-500 font-semibold">Application Reference ID:</span>
+                          <strong className="text-blue-700 font-mono font-black break-all text-right">{submittedKycResult.application_id}</strong>
                         </div>
-                        <div className="flex justify-between gap-2 border-b border-slate-800 pb-1.5 font-sans">
-                          <span className="text-slate-400">Driver Partner:</span>
-                          <strong className="text-white text-right">{submittedKycResult.driver_name}</strong>
+                        <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
+                          <span className="text-slate-500 font-semibold">Driver Partner:</span>
+                          <strong className="text-[#0F2A5A] text-right">{submittedKycResult.driver_name}</strong>
                         </div>
-                        <div className="flex justify-between gap-2 border-b border-slate-800 pb-1.5 font-sans">
-                          <span className="text-slate-400">Duty Profile:</span>
-                          <strong className="text-sky-300 text-right">
+                        <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
+                          <span className="text-slate-500 font-semibold">Duty Profile:</span>
+                          <strong className="text-blue-700 text-right">
                             {feeMode === 'REGULAR' ? 'Daily Trips & Outstation Duty (₹499)' : 'Company Duty Driver (₹199)'}
                           </strong>
                         </div>
-                        <div className="flex justify-between gap-2 border-b border-slate-800 pb-1.5 font-sans">
-                          <span className="text-slate-400">Vehicle Registration:</span>
-                          <strong className="text-amber-300 text-right">{submittedKycResult.vehicle_reg || 'Company Fleet'}</strong>
+                        <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
+                          <span className="text-slate-500 font-semibold">Vehicle Registration:</span>
+                          <strong className="text-amber-700 text-right font-mono">{submittedKycResult.vehicle_reg || 'Company Fleet'}</strong>
                         </div>
-                        <div className="flex justify-between gap-2 border-b border-slate-800 pb-1.5 font-sans">
-                          <span className="text-slate-400">KYC Documents Status:</span>
-                          <span className="text-emerald-400 font-bold text-right">✓ Documents Submitted</span>
+                        <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
+                          <span className="text-slate-500 font-semibold">KYC Documents Status:</span>
+                          <span className="text-emerald-700 font-bold text-right">✓ Documents Submitted</span>
                         </div>
-                        <div className="flex justify-between gap-2 border-b border-slate-800 pb-1.5 font-sans">
-                          <span className="text-slate-400">SJT Onboarding Fee (Razorpay):</span>
+                        <div className="flex justify-between gap-2 pb-0.5 font-sans">
+                          <span className="text-slate-500 font-semibold">SJT Onboarding Fee (Razorpay):</span>
                           {isFeePaid ? (
-                            <span className="text-emerald-400 font-bold text-right">
+                            <span className="text-emerald-700 font-bold text-right">
                               ✓ Paid ₹{feeAmount} ({submittedKycResult.razorpay_payment_id || 'Verified'})
                             </span>
                           ) : (
-                            <span className="text-amber-400 font-bold bg-amber-950/80 px-2 py-0.5 rounded border border-amber-800/40">
+                            <span className="text-amber-800 font-bold bg-amber-100 px-2 py-0.5 rounded border border-amber-300">
                               ⏳ ₹{feeAmount} PAYMENT PENDING
                             </span>
                           )}
@@ -2047,23 +2048,23 @@ export const DriverWebsite: React.FC = () => {
                       </div>
 
                       {!isFeePaid ? (
-                        <div className="p-4 bg-gradient-to-br from-blue-950/80 to-indigo-950/80 border border-blue-500/40 rounded-2xl text-left space-y-3">
+                        <div className="p-4 bg-gradient-to-br from-sky-50/90 to-indigo-50/90 border-2 border-blue-300 rounded-2xl text-left space-y-3 shadow-sm">
                           <div className="flex items-center justify-between gap-2">
                             <div>
-                              <div className="text-xs font-black text-white flex items-center gap-1.5">
-                                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                              <div className="text-xs font-black text-[#0F2A5A] flex items-center gap-1.5">
+                                <ShieldCheck className="w-4 h-4 text-emerald-600" />
                                 <span>Pay to SJT Travels Company Account</span>
                               </div>
-                              <p className="text-[11px] text-sky-200 mt-0.5">
+                              <p className="text-[11px] text-slate-600 mt-0.5">
                                 Secured by Razorpay Standard Checkout (UPI, Cards, NetBanking)
                               </p>
                             </div>
-                            <span className="text-lg font-black font-mono text-amber-300 shrink-0">₹{feeAmount}</span>
+                            <span className="text-lg font-black font-mono text-blue-700 shrink-0">₹{feeAmount}</span>
                           </div>
 
                           {onboardingFeeError && (
-                            <div className="p-2.5 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs flex items-center gap-2">
-                              <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                            <div className="p-2.5 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-center gap-2">
+                              <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
                               <span>{onboardingFeeError}</span>
                             </div>
                           )}
@@ -2081,7 +2082,7 @@ export const DriverWebsite: React.FC = () => {
                                 dutyMode: feeMode
                               })
                             }
-                            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 disabled:opacity-60 text-white font-black text-sm shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+                            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-60 text-white font-black text-sm shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-2"
                           >
                             <CreditCard className="w-4 h-4" />
                             <span>
@@ -2092,13 +2093,13 @@ export const DriverWebsite: React.FC = () => {
                           </button>
                         </div>
                       ) : (
-                        <div className="p-3.5 bg-emerald-950/50 border border-emerald-500/40 rounded-2xl text-left text-xs text-emerald-200 space-y-1">
-                          <div className="font-black text-emerald-300 flex items-center gap-1.5">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <div className="p-3.5 bg-emerald-50/90 border border-emerald-300 rounded-2xl text-left text-xs text-emerald-900 space-y-1">
+                          <div className="font-black text-emerald-800 flex items-center gap-1.5">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                             <span>Payment Verified! Next: Admin KYC Approval</span>
                           </div>
-                          <p className="text-[11px] text-slate-300 leading-relaxed">
-                            Your ₹{feeAmount} onboarding fee (Payment ID: <span className="font-mono text-emerald-300">{submittedKycResult.razorpay_payment_id}</span>) is verified. Admin will review and activate your login right away.
+                          <p className="text-[11px] text-slate-700 leading-relaxed">
+                            Your ₹{feeAmount} onboarding fee (Payment ID: <span className="font-mono font-bold text-emerald-700">{submittedKycResult.razorpay_payment_id}</span>) is verified. Admin will review and activate your login right away.
                           </p>
                         </div>
                       )}
@@ -2108,7 +2109,7 @@ export const DriverWebsite: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setShowAuthGate(false)}
-                            className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                            className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
                           >
                             <ArrowRight className="w-3.5 h-3.5" />
                             <span>Enter Driver Audit Portal</span>
@@ -2120,7 +2121,7 @@ export const DriverWebsite: React.FC = () => {
                             setStatusLookupInput(submittedKycResult.phone || submittedKycResult.email);
                             setAuthMode('STATUS');
                           }}
-                          className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                          className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
                         >
                           <FileCheck className="w-3.5 h-3.5" />
                           <span>Track Verification Progress</span>
@@ -2131,7 +2132,7 @@ export const DriverWebsite: React.FC = () => {
                             setSubmittedKycResult(null);
                             setAuthMode('LOGIN');
                           }}
-                          className="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-black text-xs transition cursor-pointer"
+                          className="flex-1 py-3 bg-white hover:bg-sky-50 text-[#0F2A5A] border border-sky-200 rounded-xl font-black text-xs transition cursor-pointer"
                         >
                           Back to Driver Login
                         </button>
@@ -2140,10 +2141,10 @@ export const DriverWebsite: React.FC = () => {
                   );
                 })()
               ) : (
-                /* Complete Driver & Vehicle Induction Form */
+                /* Complete Driver & Vehicle Induction Form (Frosted Light Glass UI) */
                 <form onSubmit={handleDriverSignup} className="space-y-4">
                   {/* DUTY PROFILE SELECTOR — SHOWN ONLY DURING PARTNER INDUCTION */}
-                  <div className="bg-sky-50 p-3.5 rounded-2xl border border-sky-200 space-y-2.5">
+                  <div className="sjt-glass-section p-3.5 sm:p-4 rounded-2xl space-y-2.5 animate-slide-up">
                     <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-black uppercase tracking-wider text-[#0F2A5A]">
                       <span className="flex items-center gap-1.5 text-blue-700">
                         <Sliders className="w-3.5 h-3.5 shrink-0" />
@@ -2156,10 +2157,10 @@ export const DriverWebsite: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setAuthDutyChoice('COMPANY_DUTY')}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                           authDutyChoice === 'COMPANY_DUTY'
-                            ? 'bg-blue-600 border-blue-700 text-white shadow-md ring-2 ring-blue-300'
-                            : 'bg-white border-sky-200 text-slate-600 hover:text-[#0F2A5A] hover:bg-sky-100/70'
+                            ? 'bg-gradient-to-br from-blue-600 to-sky-600 border-blue-700 text-white shadow-lg shadow-blue-500/25 ring-2 ring-blue-300 scale-[1.01]'
+                            : 'sjt-glass-subcard text-slate-600 hover:text-[#0F2A5A]'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-black">
@@ -2170,7 +2171,7 @@ export const DriverWebsite: React.FC = () => {
                           {authDutyChoice === 'COMPANY_DUTY' && <Check className="w-4 h-4 text-white shrink-0" />}
                         </div>
                         <p className={`text-[11px] mt-1.5 leading-snug ${authDutyChoice === 'COMPANY_DUTY' ? 'text-sky-100' : 'text-slate-600'}`}>
-                          Corporate staff shifts, daily route & KM odometer logging (Shift 1 to 10+)
+                          Corporate staff shifts, daily route &amp; KM odometer logging (Shift 1 to 10+)
                         </p>
                         <div className={`mt-2 inline-block px-2 py-0.5 rounded-md text-[10px] font-black ${authDutyChoice === 'COMPANY_DUTY' ? 'bg-white/20 text-white' : 'bg-blue-50 text-blue-700 border border-blue-200'}`}>
                           Onboarding Fee: ₹199 (One-Time)
@@ -2180,10 +2181,10 @@ export const DriverWebsite: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setAuthDutyChoice('REGULAR')}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                           authDutyChoice === 'REGULAR'
-                            ? 'bg-emerald-600 border-emerald-700 text-white shadow-md ring-2 ring-emerald-300'
-                            : 'bg-white border-sky-200 text-slate-600 hover:text-[#0F2A5A] hover:bg-emerald-50/60'
+                            ? 'bg-gradient-to-br from-emerald-600 to-teal-600 border-emerald-700 text-white shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-300 scale-[1.01]'
+                            : 'sjt-glass-subcard text-slate-600 hover:text-[#0F2A5A]'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-black">
@@ -2204,17 +2205,17 @@ export const DriverWebsite: React.FC = () => {
                   </div>
 
                   {/* Official Induction Dossier Header */}
-                  <div className="p-3 bg-sky-50 rounded-2xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="p-3.5 sjt-glass-subcard rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 animate-slide-up" style={{ animationDelay: '60ms' }}>
                     <div className="min-w-0">
                       <div className="text-xs font-black text-[#0F2A5A] flex items-center gap-1.5">
                         <Award className="w-4 h-4 text-[#ED1735] shrink-0" />
-                        <span>Driver & Vehicle Induction Dossier (JCPenney / SJT Standards)</span>
+                        <span>Driver &amp; Vehicle Induction Dossier (JCPenney / SJT Standards)</span>
                       </div>
                       <p className="text-[10px] text-slate-600 mt-0.5">
                         Driver Details + Vehicle Details + Document Validity Dates + 18-Point Physical Safety Checklist
                       </p>
                     </div>
-                    <span className="text-[10px] font-bold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg shrink-0 self-start sm:self-center">
+                    <span className="text-[10px] font-bold text-amber-800 bg-amber-100/90 border border-amber-300 px-2.5 py-1 rounded-lg shrink-0 self-start sm:self-center">
                       Official KYC Dossier
                     </span>
                   </div>
@@ -2222,19 +2223,19 @@ export const DriverWebsite: React.FC = () => {
                   {/* ======================================================== */}
                   {/* FORM 1: DRIVER INDUCTION FORM (JCPenney / SJT) */}
                   {/* ======================================================== */}
-                  <div className="p-3.5 sm:p-4 bg-slate-950/80 rounded-2xl border border-blue-500/30 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-800 pb-2">
-                      <div className="text-xs font-black text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <User className="w-4 h-4 text-blue-400 shrink-0" />
+                  <div className="p-3.5 sm:p-4 sjt-glass-section rounded-2xl space-y-3 animate-slide-up" style={{ animationDelay: '90ms' }}>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-sky-200/80 pb-2">
+                      <div className="text-xs font-black text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
+                        <User className="w-4 h-4 text-blue-600 shrink-0" />
                         <span>FORM 1: DRIVER INDUCTION FORM (JCPenney / SJT)</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-bold">Personal Details & Statutory Docs</span>
+                      <span className="text-[10px] text-slate-500 font-bold">Personal Details &amp; Statutory Docs</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div className="sm:col-span-2">
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Vendor Name (Transporter Partner) <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Vendor Name (Transporter Partner) <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="text"
@@ -2242,12 +2243,12 @@ export const DriverWebsite: React.FC = () => {
                           value={regVendorName}
                           onChange={e => setRegVendorName(e.target.value)}
                           placeholder="Vendor / Transporter Name or Self"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Driver Name (Full Legal Name) <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Driver Name (Full Legal Name) <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="text"
@@ -2255,12 +2256,12 @@ export const DriverWebsite: React.FC = () => {
                           value={regName}
                           onChange={e => setRegName(e.target.value)}
                           placeholder="Full Name as per DL / Aadhaar"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Father's Name <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Father's Name <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="text"
@@ -2268,24 +2269,24 @@ export const DriverWebsite: React.FC = () => {
                           value={regFatherName}
                           onChange={e => setRegFatherName(e.target.value)}
                           placeholder="Father's Full Name"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Date of Birth (DOB) <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Date of Birth (DOB) <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="date"
                           required
                           value={regDob}
                           onChange={e => setRegDob(e.target.value)}
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Education Qualification <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Education Qualification <span className="text-[#ED1735]">*</span>
                         </label>
                         <select
                           value={regEducation}
@@ -2293,7 +2294,7 @@ export const DriverWebsite: React.FC = () => {
                             setRegEducation(e.target.value);
                             if (e.target.value !== 'Others') setRegOtherEducation('');
                           }}
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         >
                           <option value="SSLC / 10th Standard">SSLC / 10th Standard</option>
                           <option value="Pre-University (PUC / 12th Pass)">Pre-University (PUC / 12th Pass)</option>
@@ -2307,13 +2308,13 @@ export const DriverWebsite: React.FC = () => {
                             value={regOtherEducation}
                             onChange={e => setRegOtherEducation(e.target.value)}
                             placeholder="Enter your education qualification"
-                            className="mt-2 w-full px-3 py-2 bg-slate-800 border border-blue-500/50 rounded-xl text-xs font-bold text-white placeholder-slate-400 outline-none focus:border-blue-400"
+                            className="mt-2 w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                           />
                         )}
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Total Driving Experience (Years) <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Total Driving Experience (Years) <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="number"
@@ -2321,24 +2322,24 @@ export const DriverWebsite: React.FC = () => {
                           value={regTotalExp}
                           onChange={e => setRegTotalExp(e.target.value)}
                           placeholder="e.g. 10"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Inducted Date <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Inducted Date <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="date"
                           required
                           value={regInductedDate}
                           onChange={e => setRegInductedDate(e.target.value)}
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          WhatsApp Mobile Number <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          WhatsApp Mobile Number <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="tel"
@@ -2346,15 +2347,15 @@ export const DriverWebsite: React.FC = () => {
                           value={regPhone}
                           onChange={e => setRegPhone(e.target.value)}
                           placeholder="e.g. +91 98450 12345"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Create Driver Password / Security PIN <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Create Driver Password / Security PIN <span className="text-[#ED1735]">*</span>
                         </label>
                         <div className="relative">
-                          <Lock className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                          <Lock className="w-3.5 h-3.5 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
                           <input
                             type={showRegPassword ? 'text' : 'password'}
                             required
@@ -2362,19 +2363,19 @@ export const DriverWebsite: React.FC = () => {
                             value={regPassword}
                             onChange={e => setRegPassword(e.target.value)}
                             placeholder="Create secret PIN / password (min 4 chars)"
-                            className="w-full pl-9 pr-9 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500 font-mono"
+                            className="w-full pl-9 pr-9 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400 font-mono"
                           />
                           <button
                             type="button"
                             onClick={() => setShowRegPassword(!showRegPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-700 cursor-pointer"
                           >
                             {showRegPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                           </button>
                         </div>
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           Residential Address / Base Corridor
                         </label>
                         <input
@@ -2382,71 +2383,71 @@ export const DriverWebsite: React.FC = () => {
                           value={regBaseArea}
                           onChange={e => setRegBaseArea(e.target.value)}
                           placeholder="e.g. Nagasandra, Outer Ring Road, Hebbal, Airport"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                         />
                       </div>
                     </div>
 
-                    {/* Driver Document Details Table (DL, Govt ID, Police, Medical, BGV — PSV Badge Removed) */}
-                    <div className="pt-2 border-t border-slate-800/80 space-y-2.5">
-                      <div className="text-[11px] font-black text-blue-300 uppercase tracking-wider flex flex-wrap items-center justify-between gap-1">
-                        <span>Driver Document Details (Issued Date & Expiry Date):</span>
-                        <span className="text-[10px] text-slate-400 font-normal">Physical Document Verification</span>
+                    {/* Driver Document Details Table (DL, Govt ID, Police, Medical, BGV) */}
+                    <div className="pt-2 border-t border-sky-200/80 space-y-2.5">
+                      <div className="text-[11px] font-black text-blue-800 uppercase tracking-wider flex flex-wrap items-center justify-between gap-1">
+                        <span>Driver Document Details (Issued Date &amp; Expiry Date):</span>
+                        <span className="text-[10px] text-slate-500 font-semibold">Physical Document Verification</span>
                       </div>
 
                       <div className="space-y-2.5">
                         {/* 0. Driver Passport Photo */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-1 text-xs">
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-1 text-xs">
                           {renderDocUploadField('passport_photo', 'Driver Passport Size Photo / Uniform Selfie', 'driver_photo.jpg', 'Upload clear face photo in uniform', true)}
                         </div>
 
                         {/* 1. Driving Licence */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2 text-xs">
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2 text-xs">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <span className="font-bold text-slate-200">1. Driving Licence (DL)</span>
+                            <span className="font-bold text-[#0F2A5A]">1. Driving Licence (DL)</span>
                             <input
                               type="text"
                               value={regDl}
                               onChange={e => setRegDl(e.target.value)}
                               placeholder="DL # (e.g. KA-04-2018-0091823)"
-                              className="w-full sm:w-56 px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-mono text-amber-300"
+                              className="w-full sm:w-56 px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-mono font-bold text-blue-800"
                             />
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued Date:</span>
                               <input
                                 type="date"
                                 value={regDlIssueDate}
                                 onChange={e => setRegDlIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry Date:</span>
                               <input
                                 type="date"
                                 value={regDlExpiryDate}
                                 onChange={e => setRegDlExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 pt-2 border-t border-slate-800">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 pt-2 border-t border-sky-100">
                             {renderDocUploadField('dl', 'Driving Licence (Front Image)', 'dl_front.jpg', 'Upload DL front', true)}
                             {renderDocUploadField('dl_back', 'Driving Licence (Back Image)', 'dl_back.jpg', 'Upload DL back')}
                           </div>
                         </div>
 
                         {/* 2. Government ID Proof */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2 text-xs">
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2 text-xs">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2 min-w-0">
-                              <span className="font-bold text-slate-200 shrink-0">2. Government ID:</span>
+                              <span className="font-bold text-[#0F2A5A] shrink-0">2. Government ID:</span>
                               <select
                                 value={regGovtIdType}
                                 onChange={e => setRegGovtIdType(e.target.value)}
-                                className="w-full sm:w-auto px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-[11px] text-white min-w-0"
+                                className="w-full sm:w-auto px-2.5 py-1.5 sjt-glass-input rounded-lg text-[11px] font-bold min-w-0"
                               >
                                 <option value="Aadhaar">Aadhaar Card (UIDAI)</option>
                                 <option value="PAN">PAN Card (Income Tax)</option>
@@ -2462,54 +2463,54 @@ export const DriverWebsite: React.FC = () => {
                                 else setRegAadhaar(e.target.value);
                               }}
                               placeholder="ID Card Number"
-                              className="w-full sm:w-52 px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-mono text-white"
+                              className="w-full sm:w-52 px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-mono font-bold"
                             />
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued Date:</span>
                               <input
                                 type="date"
                                 value={regGovtIdIssueDate}
                                 onChange={e => setRegGovtIdIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry Date:</span>
                               <input
                                 type="date"
                                 value={regGovtIdExpiryDate}
                                 onChange={e => setRegGovtIdExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
-                          <div className="mt-2 pt-2 border-t border-slate-800">
+                          <div className="mt-2 pt-2 border-t border-sky-100">
                             {renderDocUploadField('aadhaar', `${regGovtIdType} Document Image`, 'govt_id.jpg', 'Upload ID card photo', true)}
                           </div>
                         </div>
 
                         {/* 3. Police Verification Certificate */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2 text-xs">
-                          <span className="font-bold text-slate-200 text-xs block">3. Police Verification Certificate</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2 text-xs">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">3. Police Verification Certificate</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued Date:</span>
                               <input
                                 type="date"
                                 value={regPoliceIssueDate}
                                 onChange={e => setRegPoliceIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry Date:</span>
                               <input
                                 type="date"
                                 value={regPoliceExpiryDate}
                                 onChange={e => setRegPoliceExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2517,25 +2518,25 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* 4. Medical Fitness Certificate */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2 text-xs">
-                          <span className="font-bold text-slate-200 text-xs block">4. Medical Fitness Certificate (Form 1-A)</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2 text-xs">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">4. Medical Fitness Certificate (Form 1-A)</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued Date:</span>
                               <input
                                 type="date"
                                 value={regMedicalIssueDate}
                                 onChange={e => setRegMedicalIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry Date:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry Date:</span>
                               <input
                                 type="date"
                                 value={regMedicalExpiryDate}
                                 onChange={e => setRegMedicalExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2543,37 +2544,37 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* 5. Background Verification Agency */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-1.5 text-xs">
-                          <span className="font-bold text-slate-200 text-xs block">5. Background Verification (BGV) Agency Name</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-1.5 text-xs">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">5. Background Verification (BGV) Agency Name</span>
                           <input
                             type="text"
                             value={regBgvAgency}
                             onChange={e => setRegBgvAgency(e.target.value)}
                             placeholder="Agency Name (e.g. AuthBridge / First Advantage / SJT Internal Ops)"
-                            className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-white"
+                            className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                           />
                         </div>
                       </div>
 
                       {/* Biometric Fingerprint & Signature acknowledgment */}
-                      <div className="p-3 bg-blue-950/40 border border-blue-500/30 rounded-xl space-y-2 text-xs">
-                        <label className="flex items-start sm:items-center gap-2 text-slate-200 cursor-pointer text-[11px]">
+                      <div className="p-3 bg-sky-50/90 border border-sky-200 rounded-xl space-y-2 text-xs">
+                        <label className="flex items-start sm:items-center gap-2 text-slate-800 font-semibold cursor-pointer text-[11px]">
                           <input
                             type="checkbox"
                             checked={regFingerprintAck}
                             onChange={e => setRegFingerprintAck(e.target.checked)}
-                            className="w-4 h-4 text-emerald-500 rounded shrink-0 mt-0.5 sm:mt-0"
+                            className="w-4 h-4 text-emerald-600 rounded shrink-0 mt-0.5 sm:mt-0"
                           />
-                          <span>✓ Biometric Hand Finger Prints (Right / Left) biometric consent verified & recorded</span>
+                          <span>✓ Biometric Hand Finger Prints (Right / Left) biometric consent verified &amp; recorded</span>
                         </label>
-                        <label className="flex items-start sm:items-center gap-2 text-slate-200 cursor-pointer text-[11px]">
+                        <label className="flex items-start sm:items-center gap-2 text-slate-800 font-semibold cursor-pointer text-[11px]">
                           <input
                             type="checkbox"
                             checked={regSignatureAck}
                             onChange={e => setRegSignatureAck(e.target.checked)}
-                            className="w-4 h-4 text-emerald-500 rounded shrink-0 mt-0.5 sm:mt-0"
+                            className="w-4 h-4 text-emerald-600 rounded shrink-0 mt-0.5 sm:mt-0"
                           />
-                          <span>✓ Driver Signature & legal undertaking accepted for corporate duties</span>
+                          <span>✓ Driver Signature &amp; legal undertaking accepted for corporate duties</span>
                         </label>
                       </div>
                     </div>
@@ -2582,19 +2583,19 @@ export const DriverWebsite: React.FC = () => {
                   {/* ======================================================== */}
                   {/* FORM 2: VEHICLE INDUCTION FORM (JCPenney / SJT) */}
                   {/* ======================================================== */}
-                  <div className="p-4 bg-slate-950/80 rounded-2xl border border-amber-500/30 space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <div className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <Car className="w-4 h-4 text-amber-400" />
+                  <div className="p-4 sm:p-5 sjt-glass-section rounded-2xl border-amber-200/80 space-y-3 animate-slide-up" style={{ animationDelay: '150ms' }}>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-amber-200/80 pb-2">
+                      <div className="text-xs font-black text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
+                        <Car className="w-4 h-4 text-amber-600" />
                         <span>FORM 2: VEHICLE INDUCTION FORM (JCPenney / SJT)</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-bold">Fleet Registration & RTO Validity</span>
+                      <span className="text-[10px] text-slate-500 font-bold">Fleet Registration &amp; RTO Validity</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Yellow-Board Registration # <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Yellow-Board Registration # <span className="text-[#ED1735]">*</span>
                         </label>
                         <input
                           type="text"
@@ -2602,17 +2603,17 @@ export const DriverWebsite: React.FC = () => {
                           value={regVehicleReg}
                           onChange={e => setRegVehicleReg(e.target.value.toUpperCase())}
                           placeholder="e.g. KA 05 AU 1234"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-black font-mono text-amber-300 placeholder-slate-500 outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-black font-mono text-amber-800 placeholder-slate-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           Vehicle Category
                         </label>
                         <select
                           value={regVehicleType}
                           onChange={e => setRegVehicleType(e.target.value)}
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         >
                           <option value="Tempo Traveller (17 Seater)">Tempo Traveller (17 Seater)</option>
                           <option value="Toyota Innova Crysta">Toyota Innova Crysta (7 Seater)</option>
@@ -2622,20 +2623,20 @@ export const DriverWebsite: React.FC = () => {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Vehicle Make & Model
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Vehicle Make &amp; Model
                         </label>
                         <input
                           type="text"
                           value={regMakeModel}
                           onChange={e => setRegMakeModel(e.target.value)}
                           placeholder="e.g. Force Tempo Traveller 3350 AC"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold placeholder-slate-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Seating Capacity & Year
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Seating Capacity &amp; Year
                         </label>
                         <div className="flex gap-2">
                           <input
@@ -2643,29 +2644,29 @@ export const DriverWebsite: React.FC = () => {
                             value={regSeats}
                             onChange={e => setRegSeats(e.target.value)}
                             placeholder="Seats"
-                            className="w-1/2 px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                            className="w-1/2 px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                           />
                           <input
                             type="number"
                             value={regYear}
                             onChange={e => setRegYear(e.target.value)}
                             placeholder="Year"
-                            className="w-1/2 px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                            className="w-1/2 px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                           />
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Ownership Status <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Ownership Status <span className="text-[#ED1735]">*</span>
                         </label>
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
                             onClick={() => setRegOwnership('ATTACHED')}
-                            className={`py-2 rounded-xl text-xs font-bold border transition ${
+                            className={`py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                               regOwnership === 'ATTACHED'
-                                ? 'bg-amber-600 border-amber-500 text-white'
-                                : 'bg-slate-800 border-slate-700 text-slate-300'
+                                ? 'bg-amber-600 border-amber-700 text-white shadow-sm'
+                                : 'bg-white/80 border-sky-200 text-slate-600 hover:bg-amber-50'
                             }`}
                           >
                             ATTACHED
@@ -2673,10 +2674,10 @@ export const DriverWebsite: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setRegOwnership('OWNED')}
-                            className={`py-2 rounded-xl text-xs font-bold border transition ${
+                            className={`py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                               regOwnership === 'OWNED'
-                                ? 'bg-amber-600 border-amber-500 text-white'
-                                : 'bg-slate-800 border-slate-700 text-slate-300'
+                                ? 'bg-amber-600 border-amber-700 text-white shadow-sm'
+                                : 'bg-white/80 border-sky-200 text-slate-600 hover:bg-amber-50'
                             }`}
                           >
                             OWNED
@@ -2684,8 +2685,8 @@ export const DriverWebsite: React.FC = () => {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Fuel Type <span className="text-red-400">*</span>
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Fuel Type <span className="text-[#ED1735]">*</span>
                         </label>
                         <div className="grid grid-cols-4 gap-1">
                           {(['Diesel', 'Petrol', 'CNG', 'EV'] as const).map(f => (
@@ -2693,10 +2694,10 @@ export const DriverWebsite: React.FC = () => {
                               key={f}
                               type="button"
                               onClick={() => setRegFuelType(f)}
-                              className={`py-2 rounded-lg text-[10px] font-bold border transition ${
+                              className={`py-2 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                                 regFuelType === f
-                                  ? 'bg-blue-600 border-blue-500 text-white'
-                                  : 'bg-slate-800 border-slate-700 text-slate-300'
+                                  ? 'bg-blue-600 border-blue-700 text-white shadow-sm'
+                                  : 'bg-white/80 border-sky-200 text-slate-600 hover:bg-sky-50'
                               }`}
                             >
                               {f}
@@ -2707,32 +2708,32 @@ export const DriverWebsite: React.FC = () => {
                     </div>
 
                     {/* Vehicle Document Details Table (RC, Insurance, FC, Permit, Tax, PUC) */}
-                    <div className="pt-2 border-t border-slate-800/80 space-y-2">
-                      <div className="text-[11px] font-black text-amber-300 uppercase tracking-wider">
-                        Vehicle Statutory Documents (Issued & Expiry Dates):
+                    <div className="pt-2 border-t border-amber-200/80 space-y-2">
+                      <div className="text-[11px] font-black text-amber-800 uppercase tracking-wider">
+                        Vehicle Statutory Documents (Issued &amp; Expiry Dates):
                       </div>
 
                       <div className="grid grid-cols-1 gap-2.5 text-xs">
                         {/* RC */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
-                          <span className="font-bold text-slate-200 text-xs block">1. Registration Copy (RC Details)</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">1. Registration Copy (RC Details)</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued:</span>
                               <input
                                 type="date"
                                 value={regRcIssueDate}
                                 onChange={e => setRegRcIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry:</span>
                               <input
                                 type="date"
                                 value={regRcExpiryDate}
                                 onChange={e => setRegRcExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2740,25 +2741,25 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* Insurance */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
-                          <span className="font-bold text-slate-200 text-xs block">2. Commercial Vehicle Insurance</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">2. Commercial Vehicle Insurance</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued:</span>
                               <input
                                 type="date"
                                 value={regInsuranceIssueDate}
                                 onChange={e => setRegInsuranceIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry:</span>
                               <input
                                 type="date"
                                 value={regInsuranceExpiryDate}
                                 onChange={e => setRegInsuranceExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2766,25 +2767,25 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* FC */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
-                          <span className="font-bold text-slate-200 text-xs block">3. Fitness Certificate (FC)</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">3. Fitness Certificate (FC)</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued:</span>
                               <input
                                 type="date"
                                 value={regFcIssueDate}
                                 onChange={e => setRegFcIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry:</span>
                               <input
                                 type="date"
                                 value={regFcExpiryDate}
                                 onChange={e => setRegFcExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2792,25 +2793,25 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* Permit */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
-                          <span className="font-bold text-slate-200 text-xs block">4. Commercial Permit (Tourist/State)</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">4. Commercial Permit (Tourist/State)</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued:</span>
                               <input
                                 type="date"
                                 value={regPermitIssueDate}
                                 onChange={e => setRegPermitIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry:</span>
                               <input
                                 type="date"
                                 value={regPermitExpiryDate}
                                 onChange={e => setRegPermitExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2818,25 +2819,25 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* Road Tax */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
-                          <span className="font-bold text-slate-200 text-xs block">5. Karnataka Road Tax</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">5. Karnataka Road Tax</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued:</span>
                               <input
                                 type="date"
                                 value={regTaxIssueDate}
                                 onChange={e => setRegTaxIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry:</span>
                               <input
                                 type="date"
                                 value={regTaxExpiryDate}
                                 onChange={e => setRegTaxExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2844,25 +2845,25 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* Emission Test */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
-                          <span className="font-bold text-slate-200 text-xs block">6. Emission Test (PUC)</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-2">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">6. Emission Test (PUC)</span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Issued:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Issued:</span>
                               <input
                                 type="date"
                                 value={regEmissionIssueDate}
                                 onChange={e => setRegEmissionIssueDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                             <div>
-                              <span className="text-slate-400 block mb-0.5">Expiry:</span>
+                              <span className="text-slate-600 font-semibold block mb-0.5">Expiry:</span>
                               <input
                                 type="date"
                                 value={regEmissionExpiryDate}
                                 onChange={e => setRegEmissionExpiryDate(e.target.value)}
-                                className="w-full px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-xs"
+                                className="w-full px-2.5 py-1.5 sjt-glass-input rounded-lg text-xs font-semibold"
                               />
                             </div>
                           </div>
@@ -2870,8 +2871,8 @@ export const DriverWebsite: React.FC = () => {
                         </div>
 
                         {/* Vehicle Photo */}
-                        <div className="p-2.5 sm:p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-1">
-                          <span className="font-bold text-slate-200 text-xs block">7. Vehicle Exterior & Yellow Plate Photo</span>
+                        <div className="p-2.5 sm:p-3 sjt-glass-subcard rounded-xl space-y-1">
+                          <span className="font-bold text-[#0F2A5A] text-xs block">7. Vehicle Exterior &amp; Yellow Plate Photo</span>
                           {renderDocUploadField('vehicle_photo', 'Yellow-Board Vehicle Front & Plate Photo', 'vehicle_plate.jpg', 'Upload exterior photo', true)}
                         </div>
                       </div>
@@ -2881,15 +2882,15 @@ export const DriverWebsite: React.FC = () => {
                   {/* ======================================================== */}
                   {/* FORM 3: MANDATORY ACCESSORIES & VEHICLE CONDITION */}
                   {/* ======================================================== */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 animate-slide-up" style={{ animationDelay: '210ms' }}>
                     {/* Left: ACCESSORIES (9 ITEMS) */}
-                    <div className="p-3.5 bg-slate-950/80 rounded-2xl border border-emerald-500/30 space-y-2.5">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
-                        <div className="text-[11px] font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                          <ShieldCheck className="w-3.5 h-3.5" />
+                    <div className="p-3.5 sjt-glass-section rounded-2xl border-emerald-200/80 space-y-2.5">
+                      <div className="flex items-center justify-between border-b border-emerald-200/80 pb-1.5">
+                        <div className="text-[11px] font-black text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                           <span>MANDATORY ACCESSORIES (YES / NO)</span>
                         </div>
-                        <span className="text-[10px] text-emerald-400 font-bold">9 Items</span>
+                        <span className="text-[10px] text-emerald-700 font-bold">9 Items</span>
                       </div>
 
                       <div className="space-y-1.5">
@@ -2904,14 +2905,14 @@ export const DriverWebsite: React.FC = () => {
                           ['fixed_gps', 'FIXED GPS (Vehicle Location Tracker)'],
                           ['fixed_panic_button', 'FIXED PANIC BUTTON (SOS Button)']
                         ].map(([k, label]) => (
-                          <div key={k} className="flex items-center justify-between p-1.5 bg-slate-900 rounded-lg text-xs">
-                            <span className="text-[11px] font-bold text-slate-300 truncate">{label}</span>
+                          <div key={k} className="flex items-center justify-between p-2 sjt-glass-subcard rounded-lg text-xs">
+                            <span className="text-[11px] font-bold text-slate-700 truncate">{label}</span>
                             <div className="flex gap-1 shrink-0 ml-2">
                               <button
                                 type="button"
                                 onClick={() => setRegAccessories(prev => ({ ...prev, [k]: true }))}
                                 className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
-                                  regAccessories[k] ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'
+                                  regAccessories[k] ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-500'
                                 }`}
                               >
                                 YES
@@ -2920,7 +2921,7 @@ export const DriverWebsite: React.FC = () => {
                                 type="button"
                                 onClick={() => setRegAccessories(prev => ({ ...prev, [k]: false }))}
                                 className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
-                                  !regAccessories[k] ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400'
+                                  !regAccessories[k] ? 'bg-red-600 text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-500'
                                 }`}
                               >
                                 NO
@@ -2932,13 +2933,13 @@ export const DriverWebsite: React.FC = () => {
                     </div>
 
                     {/* Right: VEHICLE CONDITION (9 ITEMS) */}
-                    <div className="p-3.5 bg-slate-950/80 rounded-2xl border border-emerald-500/30 space-y-2.5">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
-                        <div className="text-[11px] font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                    <div className="p-3.5 sjt-glass-section rounded-2xl border-emerald-200/80 space-y-2.5">
+                      <div className="flex items-center justify-between border-b border-emerald-200/80 pb-1.5">
+                        <div className="text-[11px] font-black text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                           <span>VEHICLE CONDITION (WORKING / ACCEPTED)</span>
                         </div>
-                        <span className="text-[10px] text-emerald-400 font-bold">9 Points</span>
+                        <span className="text-[10px] text-emerald-700 font-bold">9 Points</span>
                       </div>
 
                       <div className="space-y-1.5">
@@ -2953,14 +2954,14 @@ export const DriverWebsite: React.FC = () => {
                           ['seat_belts', 'SEAT BELTS (All Functional)'],
                           ['tool_kit', 'TOOL KIT (Jack & Spanner)']
                         ].map(([k, label]) => (
-                          <div key={k} className="flex items-center justify-between p-1.5 bg-slate-900 rounded-lg text-xs">
-                            <span className="text-[11px] font-bold text-slate-300 truncate">{label}</span>
+                          <div key={k} className="flex items-center justify-between p-2 sjt-glass-subcard rounded-lg text-xs">
+                            <span className="text-[11px] font-bold text-slate-700 truncate">{label}</span>
                             <div className="flex gap-1 shrink-0 ml-2">
                               <button
                                 type="button"
                                 onClick={() => setRegVehicleCondition(prev => ({ ...prev, [k]: true }))}
                                 className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
-                                  regVehicleCondition[k] ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'
+                                  regVehicleCondition[k] ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-500'
                                 }`}
                               >
                                 WORKING / ACCEPTED
@@ -2969,7 +2970,7 @@ export const DriverWebsite: React.FC = () => {
                                 type="button"
                                 onClick={() => setRegVehicleCondition(prev => ({ ...prev, [k]: false }))}
                                 className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
-                                  !regVehicleCondition[k] ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400'
+                                  !regVehicleCondition[k] ? 'bg-red-600 text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-500'
                                 }`}
                               >
                                 DEFECTIVE
@@ -2984,18 +2985,18 @@ export const DriverWebsite: React.FC = () => {
                   {/* ======================================================== */}
                   {/* FORM 4: DUTIES & PROFESSIONAL REFERENCES */}
                   {/* ======================================================== */}
-                  <div className="p-4 bg-slate-950/80 rounded-2xl border border-purple-500/30 space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <div className="text-xs font-black text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <Users className="w-4 h-4 text-purple-400" />
-                        <span>DUTIES & CORPORATE REFERENCES (JCPenney / SJT)</span>
+                  <div className="p-4 sm:p-5 sjt-glass-section rounded-2xl border-purple-200/80 space-y-3 animate-slide-up" style={{ animationDelay: '270ms' }}>
+                    <div className="flex items-center justify-between border-b border-purple-200/80 pb-2">
+                      <div className="text-xs font-black text-purple-800 uppercase tracking-wider flex items-center gap-1.5">
+                        <Users className="w-4 h-4 text-purple-600" />
+                        <span>DUTIES &amp; CORPORATE REFERENCES (JCPenney / SJT)</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-bold">Operations Schedule</span>
+                      <span className="text-[10px] text-slate-500 font-bold">Operations Schedule</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           No. of Duties Doing Per Day
                         </label>
                         <input
@@ -3003,11 +3004,11 @@ export const DriverWebsite: React.FC = () => {
                           value={regDutiesPerDay}
                           onChange={e => setRegDutiesPerDay(e.target.value)}
                           placeholder="e.g. 1 Shift, 2 Shifts, or General Shift"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           Companies Serving For
                         </label>
                         <input
@@ -3015,11 +3016,11 @@ export const DriverWebsite: React.FC = () => {
                           value={regCompaniesServing}
                           onChange={e => setRegCompaniesServing(e.target.value)}
                           placeholder="e.g. Corporate Client / Tech Park / SJT Fleet"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           Emergency Contact Person Name
                         </label>
                         <input
@@ -3027,11 +3028,11 @@ export const DriverWebsite: React.FC = () => {
                           value={regEmergencyContactName}
                           onChange={e => setRegEmergencyContactName(e.target.value)}
                           placeholder="Spouse / Parent / Family Contact Name"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           Emergency Contact Number
                         </label>
                         <input
@@ -3039,12 +3040,12 @@ export const DriverWebsite: React.FC = () => {
                           value={regEmergencyContactPhone}
                           onChange={e => setRegEmergencyContactPhone(e.target.value)}
                           placeholder="10-digit emergency mobile number"
-                          className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-white outline-none focus:border-blue-500"
+                          className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Reference 1 Name & Phone
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Reference 1 Name &amp; Phone
                         </label>
                         <div className="flex gap-2">
                           <input
@@ -3052,20 +3053,20 @@ export const DriverWebsite: React.FC = () => {
                             value={regRef1Name}
                             onChange={e => setRegRef1Name(e.target.value)}
                             placeholder="Reference 1 Name"
-                            className="w-1/2 px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white"
+                            className="w-1/2 px-2.5 py-2 sjt-glass-input rounded-xl text-xs font-semibold"
                           />
                           <input
                             type="tel"
                             value={regRef1Phone}
                             onChange={e => setRegRef1Phone(e.target.value)}
                             placeholder="Mobile No."
-                            className="w-1/2 px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white"
+                            className="w-1/2 px-2.5 py-2 sjt-glass-input rounded-xl text-xs font-semibold"
                           />
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-300 mb-1">
-                          Reference 2 Name & Phone
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                          Reference 2 Name &amp; Phone
                         </label>
                         <div className="flex gap-2">
                           <input
@@ -3073,14 +3074,14 @@ export const DriverWebsite: React.FC = () => {
                             value={regRef2Name}
                             onChange={e => setRegRef2Name(e.target.value)}
                             placeholder="Reference 2 Name"
-                            className="w-1/2 px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white"
+                            className="w-1/2 px-2.5 py-2 sjt-glass-input rounded-xl text-xs font-semibold"
                           />
                           <input
                             type="tel"
                             value={regRef2Phone}
                             onChange={e => setRegRef2Phone(e.target.value)}
                             placeholder="Mobile No."
-                            className="w-1/2 px-2.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white"
+                            className="w-1/2 px-2.5 py-2 sjt-glass-input rounded-xl text-xs font-semibold"
                           />
                         </div>
                       </div>
@@ -3088,8 +3089,8 @@ export const DriverWebsite: React.FC = () => {
                   </div>
 
                   {regError && (
-                    <div className="p-3 rounded-xl bg-red-950/60 border border-red-500/50 text-red-300 text-xs flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                    <div className="p-3 rounded-xl bg-red-50/90 border border-red-300 text-red-700 text-xs flex items-center gap-2 font-medium animate-slide-up">
+                      <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
                       <span>{regError}</span>
                     </div>
                   )}
@@ -3097,7 +3098,7 @@ export const DriverWebsite: React.FC = () => {
                   <button
                     type="submit"
                     disabled={regLoading}
-                    className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-[#ED1735] via-red-600 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-black text-sm shadow-xl shadow-red-900/40 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-[#ED1735] via-red-600 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-black text-sm shadow-xl shadow-red-500/25 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
                     <Award className="w-5 h-5" />
                     <span>
