@@ -87,7 +87,7 @@ export async function payOnboardingFeeWithRazorpay(params: OnboardingPaymentPara
     throw new Error(orderData?.error || 'Could not initialize Razorpay payment order.');
   }
 
-  const checkoutKey = import.meta.env.VITE_RAZORPAY_KEY_ID || orderData.key_id;
+  const checkoutKey = orderData.key_id || import.meta.env.VITE_RAZORPAY_KEY_ID;
   if (!checkoutKey) {
     throw new Error('Razorpay Key ID is not configured.');
   }
