@@ -1549,25 +1549,34 @@ export const DriverWebsite: React.FC = () => {
     }
   };
 
-  // End Trip & Collect Fare Handler (Idempotent)
-  const handleCompleteTrip = async (booking: any) => {
+  // End Trip & Collect Fare or Trigger Post-Ride Razorpay Settlement (Idempotent)
+  const handleCompleteTrip = async (booking: any, settleMode: 'CASH' | 'UPI' | 'RAZORPAY' = 'UPI') => {
     const bookingKey = String(booking.id || booking._id || '');
     try {
       const codeOrId = booking.booking_code || bookingKey;
       const fare = Number(booking.quoted_amount || booking.quotedAmount || 0);
+      const alreadyPaid = Number(booking.advance_paid ?? booking.advancePaid ?? 0);
+      const remainingDue = Math.max(0, fare - alreadyPaid);
+      const isOnlinePostRide = settleMode === 'RAZORPAY';
       await fetch(`${DRIVER_API_BASE}/api/bookings/${encodeURIComponent(codeOrId)}/complete-trip`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           end_odometer: 14539,
-          amount_collected: fare,
-          payment_method: 'UPI',
-          notes: 'Customer paid fare via UPI on trip completion.'
+          amount_collected: isOnlinePostRide ? 0 : remainingDue,
+          payment_method: isOnlinePostRide ? 'RAZORPAY' : settleMode,
+          notes: isOnlinePostRide
+            ? 'Ride completed — awaiting customer full fare online payment via Razorpay.'
+            : `Customer paid ₹${remainingDue} via ${settleMode} on trip completion.`
         })
       });
       await updateBookingStatus(bookingKey, 'COMPLETED');
       await refreshData();
-      setTripCompletedReceipt(booking);
+      setTripCompletedReceipt({
+        ...booking,
+        status: 'COMPLETED',
+        payment_status: isOnlinePostRide && remainingDue > 0 ? 'PENDING' : 'PAID'
+      });
     } catch (err: any) {
       alert(err.message || 'Could not complete trip.');
     }
@@ -5362,15 +5371,43 @@ export const DriverWebsite: React.FC = () => {
                               </div>
                             </div>
 
-                            {/* End Trip Action */}
-                            <button
-                              type="button"
-                              onClick={() => handleCompleteTrip(trip)}
-                              className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-xl shadow-blue-900/40 cursor-pointer flex items-center justify-center gap-2"
-                            >
-                              <Check className="w-5 h-5 stroke-[3]" />
-                              <span>Arrived at Destination • Complete Ride & Collect ₹{trip.quoted_amount || trip.quotedAmount}</span>
-                            </button>
+                            {/* End Trip Action: Customer Online Settlement (Razorpay) or Direct Cash/UPI Collection */}
+                            {(() => {
+                              const quoted = Number(trip.quoted_amount || trip.quotedAmount || 0);
+                              const alreadyPaid = Number(trip.advance_paid ?? trip.advancePaid ?? 0);
+                              const dueAmount = Math.max(0, quoted - alreadyPaid);
+                              const isLocalOrCity = ['POINT_TO_POINT', 'LOCAL'].includes(String(trip.trip_type || trip.tripType || '').toUpperCase());
+                              return (
+                                <div className="space-y-2.5">
+                                  {dueAmount > 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCompleteTrip(trip, 'RAZORPAY')}
+                                      className={`w-full py-3.5 px-4 text-white font-black text-sm rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2 ${
+                                        isLocalOrCity
+                                          ? 'bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C]'
+                                          : 'bg-gradient-to-r from-[#0284C7] to-[#1D4ED8] hover:from-[#0369A1] hover:to-[#1E40AF]'
+                                      }`}
+                                    >
+                                      <Check className="w-5 h-5 stroke-[3]" />
+                                      <span>End Ride • Customer Pays ₹{dueAmount.toLocaleString('en-IN')} Online (Razorpay)</span>
+                                    </button>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCompleteTrip(trip, 'UPI')}
+                                    className="w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2"
+                                  >
+                                    <Check className="w-4 h-4 stroke-[3]" />
+                                    <span>
+                                      {dueAmount > 0
+                                        ? `End Ride & Collected ₹${dueAmount.toLocaleString('en-IN')} Cash / UPI Directly`
+                                        : `Arrived at Destination • Complete Ride (₹${quoted.toLocaleString('en-IN')} Paid)`}
+                                    </span>
+                                  </button>
+                                </div>
+                              );
+                            })()}
                           </div>
                         )}
                       </div>
