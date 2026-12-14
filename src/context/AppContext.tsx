@@ -1936,7 +1936,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const applyVerifiedOnboardingFee = (patch: Partial<DriverKycApplication> & { driver_phone?: string; driver_id?: string }) => {
     setDriverKyc(prev => {
       const next = { ...(prev || {}), ...patch, onboarding_fee_paid: true, onboarding_fee_status: 'PAID' } as DriverKycApplication;
-      try { localStorage.setItem('sjt_driver_kyc', JSON.stringify(next)); } catch {}
+      try { localStorage.setItem('sjt_driver_kyc', JSON.stringify(next)); } catch { }
       return next;
     });
     setKycRequests(prev => {
@@ -1951,7 +1951,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ? { ...item, ...patch, onboarding_fee_paid: true, onboarding_fee_status: 'PAID' }
           : item;
       });
-      try { localStorage.setItem('sjt_kyc_list', JSON.stringify(nextList)); } catch {}
+      try { localStorage.setItem('sjt_kyc_list', JSON.stringify(nextList)); } catch { }
       return nextList;
     });
   };

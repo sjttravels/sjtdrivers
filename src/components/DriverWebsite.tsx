@@ -3586,6 +3586,8 @@ export const DriverWebsite: React.FC = () => {
                 <img 
                   src="/sjt_driver_app_launching_soon.jpg" 
                   alt="SJT Cabs Driver App Launching Soon" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-500"
                 />
               </div>
@@ -6234,8 +6236,8 @@ export const DriverWebsite: React.FC = () => {
       {/* BIG RAPIDO / PORTER STYLE INCOMING RIDE REQUEST POPUP (WHEN ONLINE) */}
       {/* ============================================================ */}
       {activeOfferPopupRide && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in select-none">
-          <div className="max-w-lg w-full bg-white border-2 border-blue-500 rounded-3xl p-5 sm:p-6 shadow-2xl relative overflow-hidden text-[#0F2A5A] space-y-4">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in select-none">
+          <div className="max-w-lg w-full max-h-[92vh] overflow-y-auto bg-white border-2 border-blue-500 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl relative text-[#0F2A5A] space-y-3.5 sm:space-y-4">
             {/* Top Animated Progress Countdown Bar */}
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-sky-100">
               <div
