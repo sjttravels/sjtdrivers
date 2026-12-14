@@ -931,7 +931,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [refreshData]);
 
   useEffect(() => {
-    const syncTimer = window.setInterval(() => refreshData(true), 3000);
+    const syncTimer = window.setInterval(() => refreshData(true), 5000);
     return () => window.clearInterval(syncTimer);
   }, [refreshData]);
 
