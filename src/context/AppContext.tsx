@@ -709,7 +709,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const shouldFetchFull = !silent;
       const [vRes, bRes, dRes, sRes, invRes, kycRes, drvRes, empRes, revRes, attRes, txRes, accRes, driverKycRes] = await Promise.all([
         shouldFetchFull ? fetch(`${API_BASE}/api/vehicles`).catch(() => null) : Promise.resolve(null),
-        fetch(bookingsUrl, { headers: sessionHeaders() }).catch(() => null),
+        fetch(bookingsUrl, { headers: sessionHeaders(), cache: 'no-store' }).catch(() => null),
         fetch(`${API_BASE}/api/duties`, { headers: sessionHeaders() }).catch(() => null),
         shouldFetchFull && hasSession && isAdmin
           ? fetch(`${API_BASE}/api/stats`, { headers: sessionHeaders() }).catch(() => null) : Promise.resolve(null),
@@ -931,7 +931,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [refreshData]);
 
   useEffect(() => {
-    const syncTimer = window.setInterval(() => refreshData(true), 8000);
+    const syncTimer = window.setInterval(() => refreshData(true), 3000);
     return () => window.clearInterval(syncTimer);
   }, [refreshData]);
 

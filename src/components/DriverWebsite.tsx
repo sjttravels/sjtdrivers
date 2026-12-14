@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
   Car, 
@@ -43,6 +43,7 @@ import {
   Radio,
   Send,
   Volume2,
+  VolumeX,
   Award,
   Users,
   Repeat,
@@ -629,6 +630,27 @@ export const DriverWebsite: React.FC = () => {
   const [activeOfferPopupRide, setActiveOfferPopupRide] = useState<any | null>(null);
   const [dismissedOfferIds, setDismissedOfferIds] = useState<Set<string>>(new Set());
   const [offerCountdown, setOfferCountdown] = useState<number>(30);
+  const [alarmMuted, setAlarmMuted] = useState<boolean>(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  useEffect(() => {
+    const unlockAudio = () => {
+      try {
+        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtxRef.current) audioCtxRef.current = new AudioCtx();
+        if (audioCtxRef.current.state === 'suspended') {
+          void audioCtxRef.current.resume();
+        }
+      } catch { }
+    };
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+  }, []);
 
   // Shift Duty Form State (Strictly empty by default - driver fills them)
   const [dutyShift, setDutyShift] = useState<string>('Shift 1');
@@ -866,13 +888,9 @@ export const DriverWebsite: React.FC = () => {
   }, [lastCompletedEndKm, currentActiveDuty]);
 
   // Passenger Bookings:
-  // 1. INCOMING / UNASSIGNED RIDE REQUESTS (Customer placed ride waiting for driver to accept)
-  const incomingRideRequests = useMemo(() => {
-    // When driver is OFFLINE, strictly hide all bookings
-    if (!isOnline) return [];
-
+  // 0. ALL OPEN UNASSIGNED BOOKINGS (used both when online AND for waiting-ride alert when offline)
+  const openAvailableBookings = useMemo(() => {
     return bookings.filter(b => {
-      // Exclude legacy mock / dummy records
       if (String(b.id || '').startsWith('bkg_')) return false;
       const code = b.booking_code || b.bookingCode || '';
       if (['SJT-544066', 'SJT-987128', 'SJT-766173'].includes(code)) return false;
@@ -884,7 +902,13 @@ export const DriverWebsite: React.FC = () => {
       const notFinished = b.status !== 'CANCELLED' && b.status !== 'COMPLETED';
       return isUnassigned && isPendingStatus && notFinished;
     });
-  }, [bookings, isOnline]);
+  }, [bookings]);
+
+  // 1. INCOMING / UNASSIGNED RIDE REQUESTS (When driver is Online)
+  const incomingRideRequests = useMemo(() => {
+    if (!isOnline) return [];
+    return openAvailableBookings;
+  }, [openAvailableBookings, isOnline]);
 
   // 2. MY ASSIGNED & ONGOING TRIPS (Rides accepted by this driver)
   const myAcceptedTrips = useMemo(() => {
@@ -1414,30 +1438,41 @@ export const DriverWebsite: React.FC = () => {
     }
   };
 
-  // Web Audio Chime synthesizer for Rapido/Porter style dispatch alert
+  // Ola / Rapido Style Loud Continuous Dispatch Alarm Synthesizer
   const playDispatchAlertTone = useCallback(() => {
+    if (alarmMuted) return;
     try {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
       if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const playTone = (freq: number, start: number, duration: number) => {
+      if (!audioCtxRef.current) audioCtxRef.current = new AudioCtx();
+      const ctx = audioCtxRef.current;
+      if (ctx.state === 'suspended') {
+        void ctx.resume();
+      }
+      const playTone = (freq: number, start: number, duration: number, vol = 0.35) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'triangle';
+        osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
-        gain.gain.setValueAtTime(0.25, ctx.currentTime + start);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + start);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(ctx.currentTime + start);
         osc.stop(ctx.currentTime + start + duration);
       };
-      playTone(659.25, 0.0, 0.15); // E5
-      playTone(880.00, 0.15, 0.35); // A5
+      // Classic Ola/Rapido 4-pulse dispatch alarm pattern
+      playTone(880.0, 0.0, 0.14);
+      playTone(1174.66, 0.16, 0.14);
+      playTone(987.77, 0.34, 0.14);
+      playTone(1318.51, 0.52, 0.32);
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate([260, 120, 260]);
+      }
     } catch (_) {}
-  }, []);
+  }, [alarmMuted]);
 
-  // Monitor incoming offers and trigger Rapido/Porter style alert when Online
+  // Monitor incoming offers and trigger Rapido/Ola style popup alert when Online
   useEffect(() => {
     if (!isOnline || driverMode !== 'REGULAR') {
       if (activeOfferPopupRide) setActiveOfferPopupRide(null);
@@ -1447,6 +1482,7 @@ export const DriverWebsite: React.FC = () => {
     const nextOffer = incomingRideRequests.find(r => !dismissedOfferIds.has(String(r.id || r.booking_code)));
     if (nextOffer) {
       if (!activeOfferPopupRide || (activeOfferPopupRide.id !== nextOffer.id && activeOfferPopupRide.booking_code !== nextOffer.booking_code)) {
+        setAlarmMuted(false);
         setActiveOfferPopupRide(nextOffer);
         setOfferCountdown(30);
         playDispatchAlertTone();
@@ -1455,6 +1491,15 @@ export const DriverWebsite: React.FC = () => {
       setActiveOfferPopupRide(null);
     }
   }, [isOnline, driverMode, incomingRideRequests, dismissedOfferIds, playDispatchAlertTone, activeOfferPopupRide]);
+
+  // Loop Ola/Rapido alarm continuously every 2s while popup modal is active
+  useEffect(() => {
+    if (!activeOfferPopupRide || alarmMuted) return;
+    const alarmTimer = setInterval(() => {
+      playDispatchAlertTone();
+    }, 2000);
+    return () => clearInterval(alarmTimer);
+  }, [activeOfferPopupRide, alarmMuted, playDispatchAlertTone]);
 
   // Offer countdown timer (30s)
   useEffect(() => {
@@ -3673,6 +3718,42 @@ export const DriverWebsite: React.FC = () => {
                 </div>
               )}
             </div>
+          </div>
+        )}
+
+        {/* ============================================================ */}
+        {/* OFFLINE DRIVER ALERT: WAITING PASSENGER RIDES -> 1-CLICK GO ONLINE & ACCEPT */}
+        {/* ============================================================ */}
+        {isApprovedDriver && !currentActiveDuty && !isOnline && openAvailableBookings.length > 0 && (
+          <div className="bg-gradient-to-r from-orange-50 via-amber-50 to-sky-50 border-2 border-orange-400 rounded-3xl p-4 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center shrink-0 shadow">
+                <Bell className="w-6 h-6 animate-bounce" />
+              </div>
+              <div>
+                <div className="text-xs font-black uppercase text-orange-800 tracking-wider">
+                  🚨 {openAvailableBookings.length} Live Customer Cab Booking Waiting!
+                </div>
+                <div className="text-sm font-black text-[#0F2A5A] mt-0.5">
+                  {openAvailableBookings[0].pickup} → {openAvailableBookings[0].destination}
+                </div>
+                <div className="text-xs text-slate-600">
+                  Fare: <strong className="text-emerald-700 font-mono">₹{openAvailableBookings[0].quoted_amount || openAvailableBookings[0].quotedAmount}</strong> • You are currently Offline
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={availabilitySaving}
+              onClick={async () => {
+                setDriverMode('REGULAR');
+                setActiveTab('TRIPS');
+                await saveDriverAvailability(true);
+              }}
+              className="px-5 py-3 bg-[#F97316] hover:bg-[#EA580C] text-white font-black text-xs rounded-2xl shadow-lg cursor-pointer shrink-0"
+            >
+              ⚡ Go Online &amp; Open Ride Alarm →
+            </button>
           </div>
         )}
 
@@ -6163,18 +6244,28 @@ export const DriverWebsite: React.FC = () => {
               />
             </div>
 
-            {/* Header: Alert Pulsing Badge & Countdown Timer */}
+            {/* Header: Alert Pulsing Badge, Mute Toggle & Countdown Timer */}
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-amber-500 animate-ping"></span>
+                <span className="w-3 h-3 rounded-full bg-orange-500 animate-ping"></span>
                 <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
                   <Radio className="w-3.5 h-3.5 text-amber-600" />
-                  <span>New Ride Offer • Auto-Dispatch</span>
+                  <span>{alarmMuted ? 'New Ride Offer (Muted)' : '🔔 RINGING • New Ride Offer'}</span>
                 </span>
               </div>
-              <div className="flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-800 font-mono font-black text-xs px-2.5 py-1 rounded-xl">
-                <Clock className="w-3.5 h-3.5" />
-                <span>{offerCountdown}s</span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setAlarmMuted(m => !m)}
+                  title={alarmMuted ? 'Unmute dispatch alarm' : 'Mute dispatch alarm'}
+                  className="p-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[#0284C7] hover:bg-sky-100 cursor-pointer"
+                >
+                  {alarmMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 animate-pulse" />}
+                </button>
+                <div className="flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-800 font-mono font-black text-xs px-2.5 py-1 rounded-xl">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{offerCountdown}s</span>
+                </div>
               </div>
             </div>
 

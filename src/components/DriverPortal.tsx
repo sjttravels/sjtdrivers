@@ -496,19 +496,26 @@ export const DriverPortal: React.FC = () => {
     }
   }, [availableRides, isOnline, canTakeDailyTrips, currentSlide, playDispatchAlertTone]);
 
-  // Countdown timer for Slide 9 (Incoming Request)
+  // Countdown timer & continuous Ola/Rapido alarm loop for Slide 9 (Incoming Request)
   useEffect(() => {
     let timer: any;
+    let alarmLoop: any;
     if (currentSlide === 9 && requestCountdown > 0) {
       timer = setInterval(() => {
         setRequestCountdown(prev => (prev > 0 ? prev - 1 : 0));
       }, 1000);
+      alarmLoop = setInterval(() => {
+        playDispatchAlertTone();
+      }, 2200);
     } else if (currentSlide === 9 && requestCountdown === 0) {
       // Auto-return to dashboard when timer expires
       setCurrentSlide(6);
     }
-    return () => clearInterval(timer);
-  }, [currentSlide, requestCountdown]);
+    return () => {
+      clearInterval(timer);
+      clearInterval(alarmLoop);
+    };
+  }, [currentSlide, requestCountdown, playDispatchAlertTone]);
 
   // Live timer for Slide 8 (Company Duty Active)
   useEffect(() => {
