@@ -1201,8 +1201,40 @@ export default async function handler(req, res) {
       const body = await parseBody(req);
       const endOdo = Number(body.end_odometer || body.endOdometer || 12485);
       const actualKm = Number(body.actual_km || body.actualKm || 35);
-      const paymentMethod = body.payment_method || body.paymentMethod || 'CASH';
+      const rawPayMethod = String(body.payment_method || body.paymentMethod || 'CASH').toUpperCase();
+      const isDeferredOnline = ['RAZORPAY', 'ONLINE', 'CUSTOMER_ONLINE', 'PENDING_ONLINE'].includes(rawPayMethod);
 
+      if (isDeferredOnline) {
+        const curQ = await db.query('SELECT * FROM bookings WHERE id::text = $1 OR UPPER(booking_code) = UPPER($1) LIMIT 1', [id]);
+        if (curQ.rows.length === 0) return res.status(404).json({ error: 'Booking not found' });
+        const cur = curQ.rows[0];
+        const quoted = Number(cur.quoted_amount || 0);
+        const alreadyPaid = Number(cur.advance_paid || 0);
+        const remainingDue = Math.max(0, quoted - alreadyPaid);
+        const updateOnlineQ = `
+          UPDATE bookings SET
+            status = 'COMPLETED',
+            payment_status = $1,
+            payment_method = 'FULL_PAY',
+            balance_amount = $2,
+            end_odometer = $3,
+            actual_km = $4,
+            completed_at = NOW(),
+            updated_at = NOW()
+          WHERE id = $5
+          RETURNING *;
+        `;
+        const resDb = await db.query(updateOnlineQ, [
+          remainingDue <= 0 ? 'PAID' : 'PENDING',
+          remainingDue,
+          endOdo,
+          actualKm,
+          cur.id
+        ]);
+        return res.status(200).json({ success: true, booking: formatBooking(resDb.rows[0]) });
+      }
+
+      const paymentMethod = rawPayMethod;
       const updateQ = `
         UPDATE bookings SET 
           status = 'COMPLETED',
@@ -1210,9 +1242,11 @@ export default async function handler(req, res) {
           end_odometer = $1,
           actual_km = $2,
           payment_method = $3,
+          advance_paid = quoted_amount,
+          balance_amount = 0,
           completed_at = NOW(),
           updated_at = NOW()
-        WHERE id::text = $4 OR booking_code = $4
+        WHERE id::text = $4 OR UPPER(booking_code) = UPPER($4)
         RETURNING *;
       `;
       const resDb = await db.query(updateQ, [endOdo, actualKm, paymentMethod, id]);
