@@ -61,7 +61,12 @@ import { TripType, DriverKycApplication } from '../types';
 import { getDefaultInductionDocuments } from '../utils/documentSamples';
 import { parseLocationDetails } from '../utils/locationUtils';
 import { getBookingTripMetrics } from '../services/distanceService';
-import { payOnboardingFeeWithRazorpay, getOnboardingFeeRupees } from '../utils/razorpayCheckout';
+import {
+  payOnboardingFeeWithRazorpay,
+  getOnboardingFeeRupees,
+  isOnboardingPaymentRequired,
+  preloadRazorpayCheckoutScript
+} from '../utils/razorpayCheckout';
 
 const DRIVER_API_BASE = import.meta.env.VITE_API_URL || (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   ? `${window.location.protocol}//${window.location.hostname}:5000`
@@ -1080,8 +1085,8 @@ export const DriverWebsite: React.FC = () => {
       localStorage.setItem('sjt_driver_logged_in', 'true');
       localStorage.setItem('sjt_driver_mode', chosenOnboardType);
       localStorage.setItem('sjt_driver_onboarded_type', chosenOnboardType);
-      await refreshData(true);
       setShowAuthGate(false);
+      void refreshData(true);
     } catch (err: any) {
       setLoginError(err.message || 'Failed to sign in. Please check your credentials.');
     } finally {
@@ -1240,6 +1245,7 @@ export const DriverWebsite: React.FC = () => {
       localStorage.setItem('sjt_driver_onboarded_type', authDutyChoice);
       localStorage.setItem('sjt_driver_mode', authDutyChoice);
 
+      const requiresFee = isOnboardingPaymentRequired(authDutyChoice);
       setSubmittedKycResult({
         application_id: savedKyc?.id || `IND-BLR-${Math.floor(1000 + Math.random() * 9000)}`,
         driver_id: savedKyc?.driver_id || customDriver.id,
@@ -1251,7 +1257,7 @@ export const DriverWebsite: React.FC = () => {
         companies: regCompaniesServing,
         duty_mode: authDutyChoice,
         onboarding_fee_amount: getOnboardingFeeRupees(authDutyChoice),
-        onboarding_fee_paid: Boolean(savedKyc?.onboarding_fee_paid),
+        onboarding_fee_paid: !requiresFee || Boolean(savedKyc?.onboarding_fee_paid),
         razorpay_payment_id: savedKyc?.razorpay_payment_id || null,
         submitted_at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
@@ -1259,8 +1265,8 @@ export const DriverWebsite: React.FC = () => {
       setShowAuthGate(true);
       setAuthMode('SIGNUP');
       resetOnboardingFormState();
-      await refreshData(true);
-      await refreshDriverKyc().catch(() => null);
+      void refreshData(true);
+      void refreshDriverKyc().catch(() => null);
     } catch (err: any) {
       setRegError(err.message || 'Could not complete registration.');
     } finally {
@@ -2032,8 +2038,9 @@ export const DriverWebsite: React.FC = () => {
                 /* Step 2: Onboarding Fee Payment (Razorpay Company Account) & Submission Status */
                 (() => {
                   const feeMode = submittedKycResult.duty_mode || authDutyChoice || 'COMPANY_DUTY';
-                  const feeAmount = Number(submittedKycResult.onboarding_fee_amount || getOnboardingFeeRupees(feeMode));
-                  const isFeePaid = Boolean(submittedKycResult.onboarding_fee_paid);
+                  const feeRequired = isOnboardingPaymentRequired(feeMode);
+                  const feeAmount = Number(submittedKycResult.onboarding_fee_amount ?? getOnboardingFeeRupees(feeMode));
+                  const isFeePaid = !feeRequired || Boolean(submittedKycResult.onboarding_fee_paid);
                   return (
                     <div className="p-5 sm:p-6 sjt-glass-section rounded-3xl border border-sky-200 text-center space-y-4 animate-slide-up">
                       <div className={`w-14 h-14 rounded-full mx-auto flex items-center justify-center border shadow-sm ${
@@ -2049,17 +2056,25 @@ export const DriverWebsite: React.FC = () => {
                             ? 'text-emerald-800 bg-emerald-100 border-emerald-300'
                             : 'text-amber-800 bg-amber-100 border-amber-300'
                         }`}>
-                          {isFeePaid ? 'Step 2 Completed • KYC Sent for Approval' : 'Step 2 of 2 • Onboarding Fee Payment Required'}
+                          {!feeRequired
+                            ? 'Free Company Duty Onboarding • KYC Sent for Approval'
+                            : isFeePaid
+                              ? 'Step 2 Completed • KYC Sent for Approval'
+                              : 'Step 2 of 2 • Onboarding Fee Payment Required'}
                         </span>
                         <h2 className="text-xl font-black text-[#0F2A5A] mt-2">
-                          {isFeePaid
-                            ? 'Dossier & Fee Submitted for Admin Approval'
-                            : `Pay SJT Onboarding Fee — ₹${feeAmount}`}
+                          {!feeRequired
+                            ? 'Company Duty KYC Submitted (Free Onboarding)'
+                            : isFeePaid
+                              ? 'Dossier & Fee Submitted for Admin Approval'
+                              : `Pay SJT Onboarding Fee — ₹${feeAmount}`}
                         </h2>
                         <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-                          {isFeePaid
-                            ? 'Your KYC documents and Razorpay onboarding fee are verified and queued for SJT Central Operations approval.'
-                            : `Your KYC documents have been uploaded. Complete the ₹${feeAmount} SJT Travels onboarding fee via Razorpay company account to finalize your verification submission.`}
+                          {!feeRequired
+                            ? 'Company Duty onboarding is 100% free. Your KYC documents have been submitted directly to SJT Central Operations for approval.'
+                            : isFeePaid
+                              ? 'Your KYC documents and Razorpay onboarding fee are verified and queued for SJT Central Operations approval.'
+                              : `Your KYC documents have been uploaded. Complete the ₹${feeAmount} SJT Travels onboarding fee via Razorpay company account to finalize your verification submission.`}
                         </p>
                       </div>
 
@@ -2076,7 +2091,7 @@ export const DriverWebsite: React.FC = () => {
                         <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
                           <span className="text-slate-500 font-semibold">Duty Profile:</span>
                           <strong className="text-blue-700 text-right">
-                            {feeMode === 'REGULAR' ? 'Daily Trips & Outstation Duty (₹499)' : 'Company Duty Driver (₹199)'}
+                            {feeRequired ? 'Daily Trips & Outstation Duty (₹499)' : 'Company Duty Driver (Free)'}
                           </strong>
                         </div>
                         <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
@@ -2088,8 +2103,12 @@ export const DriverWebsite: React.FC = () => {
                           <span className="text-emerald-700 font-bold text-right">✓ Documents Submitted</span>
                         </div>
                         <div className="flex justify-between gap-2 pb-0.5 font-sans">
-                          <span className="text-slate-500 font-semibold">SJT Onboarding Fee (Razorpay):</span>
-                          {isFeePaid ? (
+                          <span className="text-slate-500 font-semibold">SJT Onboarding Fee:</span>
+                          {!feeRequired ? (
+                            <span className="text-emerald-700 font-bold text-right">
+                              ✓ FREE (₹0 • No Payment Required)
+                            </span>
+                          ) : isFeePaid ? (
                             <span className="text-emerald-700 font-bold text-right">
                               ✓ Paid ₹{feeAmount} ({submittedKycResult.razorpay_payment_id || 'Verified'})
                             </span>
@@ -2101,7 +2120,7 @@ export const DriverWebsite: React.FC = () => {
                         </div>
                       </div>
 
-                      {!isFeePaid ? (
+                      {feeRequired && !isFeePaid ? (
                         <div className="p-4 bg-gradient-to-br from-sky-50/90 to-indigo-50/90 border-2 border-blue-300 rounded-2xl text-left space-y-3 shadow-sm">
                           <div className="flex items-center justify-between gap-2">
                             <div>
@@ -2150,10 +2169,20 @@ export const DriverWebsite: React.FC = () => {
                         <div className="p-3.5 bg-emerald-50/90 border border-emerald-300 rounded-2xl text-left text-xs text-emerald-900 space-y-1">
                           <div className="font-black text-emerald-800 flex items-center gap-1.5">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                            <span>Payment Verified! Next: Admin KYC Approval</span>
+                            <span>
+                              {!feeRequired
+                                ? 'Free Company Duty Application Submitted! Next: Admin KYC Approval'
+                                : 'Payment Verified! Next: Admin KYC Approval'}
+                            </span>
                           </div>
                           <p className="text-[11px] text-slate-700 leading-relaxed">
-                            Your ₹{feeAmount} onboarding fee (Payment ID: <span className="font-mono font-bold text-emerald-700">{submittedKycResult.razorpay_payment_id}</span>) is verified. Admin will review and activate your login right away.
+                            {!feeRequired
+                              ? 'Your Company Duty KYC dossier is in the Admin approval queue (no payment needed). Once approved, your shift dashboard unlocks automatically.'
+                              : (
+                                <>
+                                  Your ₹{feeAmount} onboarding fee (Payment ID: <span className="font-mono font-bold text-emerald-700">{submittedKycResult.razorpay_payment_id}</span>) is verified. Admin will review and activate your login right away.
+                                </>
+                              )}
                           </p>
                         </div>
                       )}
@@ -2227,14 +2256,14 @@ export const DriverWebsite: React.FC = () => {
                         <p className={`text-[11px] mt-1.5 leading-snug ${authDutyChoice === 'COMPANY_DUTY' ? 'text-sky-100' : 'text-slate-600'}`}>
                           Corporate staff shifts, daily route &amp; KM odometer logging (Shift 1 to 10+)
                         </p>
-                        <div className={`mt-2 inline-block px-2 py-0.5 rounded-md text-[10px] font-black ${authDutyChoice === 'COMPANY_DUTY' ? 'bg-white/20 text-white' : 'bg-blue-50 text-blue-700 border border-blue-200'}`}>
-                          Onboarding Fee: ₹199 (One-Time)
+                        <div className={`mt-2 inline-block px-2 py-0.5 rounded-md text-[10px] font-black ${authDutyChoice === 'COMPANY_DUTY' ? 'bg-emerald-500/30 text-white border border-white/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}`}>
+                          ✓ FREE Onboarding (₹0 Fee)
                         </div>
                       </button>
 
                       <button
                         type="button"
-                        onClick={() => setAuthDutyChoice('REGULAR')}
+                        onClick={() => { setAuthDutyChoice('REGULAR'); preloadRazorpayCheckoutScript(); }}
                         className={`p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                           authDutyChoice === 'REGULAR'
                             ? 'bg-gradient-to-br from-emerald-600 to-teal-600 border-emerald-700 text-white shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-300 scale-[1.01]'
@@ -3158,7 +3187,9 @@ export const DriverWebsite: React.FC = () => {
                     <span>
                       {regLoading
                         ? 'Submitting KYC Documents…'
-                        : `Submit Complete Induction Dossier & Proceed to ₹${authDutyChoice === 'REGULAR' ? '499' : '199'} Fee →`}
+                        : authDutyChoice === 'REGULAR'
+                          ? 'Submit Complete Induction Dossier & Proceed to ₹499 Fee →'
+                          : 'Submit Complete Induction Dossier (Free Onboarding) →'}
                     </span>
                   </button>
                 </form>
@@ -3273,18 +3304,21 @@ export const DriverWebsite: React.FC = () => {
 
                   {statusLookupResult.kyc_status === 'PENDING' && (
                     <div className="space-y-2.5">
-                      {!statusLookupResult.onboarding_fee_paid ? (
+                      {!isOnboardingPaymentRequired(statusLookupResult.duty_mode) ? (
+                        <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-[11px] flex items-center justify-between">
+                          <span className="font-bold">
+                            ✓ Company Duty Onboarding: FREE (₹0 • No Fee Required)
+                          </span>
+                          <span className="font-mono text-[10px] text-emerald-700">Free Induction</span>
+                        </div>
+                      ) : !statusLookupResult.onboarding_fee_paid ? (
                         <div className="p-3.5 bg-blue-50 border-2 border-blue-300 rounded-xl text-[#0F2A5A] text-[11px] space-y-2">
                           <div className="font-black text-blue-900 flex items-center justify-between">
                             <span>💳 Step 2 Pending: SJT Onboarding Fee Required</span>
-                            <span className="font-mono text-sm text-blue-700">
-                              ₹{Number(statusLookupResult.onboarding_fee_amount || getOnboardingFeeRupees(statusLookupResult.duty_mode))}
-                            </span>
+                            <span className="font-mono text-sm text-blue-700">₹499</span>
                           </div>
                           <p className="text-slate-600">
-                            Your documents are submitted. Complete your one-time SJT Travels onboarding fee via Razorpay (
-                            {statusLookupResult.duty_mode === 'REGULAR' ? 'Daily Trips / Outstation: ₹499' : 'Company Duty: ₹199'}
-                            ) to prioritize admin activation.
+                            Your documents are submitted. Complete your one-time ₹499 SJT Travels onboarding fee (Daily Trips / Outstation Duty) via Razorpay to prioritize admin activation.
                           </p>
                           {onboardingFeeError && (
                             <div className="p-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px]">
@@ -3301,7 +3335,7 @@ export const DriverWebsite: React.FC = () => {
                                 driverName: statusLookupResult.driver_name,
                                 driverPhone: statusLookupResult.driver_phone,
                                 driverEmail: statusLookupResult.driver_email,
-                                dutyMode: statusLookupResult.duty_mode || 'COMPANY_DUTY'
+                                dutyMode: statusLookupResult.duty_mode || 'REGULAR'
                               })
                             }
                             className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
@@ -3310,14 +3344,14 @@ export const DriverWebsite: React.FC = () => {
                             <span>
                               {onboardingFeePaying
                                 ? 'Opening Razorpay…'
-                                : `Pay ₹${Number(statusLookupResult.onboarding_fee_amount || getOnboardingFeeRupees(statusLookupResult.duty_mode))} Onboarding Fee via Razorpay`}
+                                : 'Pay ₹499 Onboarding Fee via Razorpay'}
                             </span>
                           </button>
                         </div>
                       ) : (
                         <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-[11px] flex items-center justify-between">
                           <span className="font-bold">
-                            ✓ Onboarding Fee Paid (₹{Number(statusLookupResult.onboarding_fee_amount || getOnboardingFeeRupees(statusLookupResult.duty_mode))})
+                            ✓ Onboarding Fee Paid (₹{Number(statusLookupResult.onboarding_fee_amount || 499)})
                           </span>
                           <span className="font-mono text-[10px] text-emerald-700">{statusLookupResult.razorpay_payment_id || 'Razorpay Verified'}</span>
                         </div>
@@ -3898,28 +3932,30 @@ export const DriverWebsite: React.FC = () => {
                     <span>UNDER REVIEW</span>
                   </div>
                   <div className="text-[10px] font-sans mt-1.5">
-                    {driverKyc?.onboarding_fee_paid ? (
+                    {!isOnboardingPaymentRequired(driverKyc?.duty_mode || driverOnboardedType) ? (
                       <span className="text-emerald-700 font-bold">
-                        ✓ Onboarding Fee Paid: ₹{Number(driverKyc?.onboarding_fee_amount || getOnboardingFeeRupees(driverKyc?.duty_mode || driverOnboardedType))} ({driverKyc?.razorpay_payment_id || 'Razorpay'})
+                        ✓ Company Duty Onboarding: FREE (₹0 Fee)
+                      </span>
+                    ) : driverKyc?.onboarding_fee_paid ? (
+                      <span className="text-emerald-700 font-bold">
+                        ✓ Onboarding Fee Paid: ₹{Number(driverKyc?.onboarding_fee_amount || 499)} ({driverKyc?.razorpay_payment_id || 'Razorpay'})
                       </span>
                     ) : (
                       <span className="text-rose-700 font-bold">
-                        ⏳ Onboarding Fee Pending: ₹{getOnboardingFeeRupees(driverKyc?.duty_mode || driverOnboardedType)}
+                        ⏳ Onboarding Fee Pending: ₹499
                       </span>
                     )}
                   </div>
                 </div>
               </div>
 
-              {!driverKyc?.onboarding_fee_paid && (
+              {isOnboardingPaymentRequired(driverKyc?.duty_mode || driverOnboardedType) && !driverKyc?.onboarding_fee_paid && (
                 <div className="mb-6 p-4 rounded-2xl border-2 border-blue-300 bg-gradient-to-r from-blue-50 via-sky-50 to-indigo-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="text-xs font-black text-blue-950 uppercase tracking-wider flex items-center gap-1.5">
                       <CreditCard className="w-4 h-4 text-blue-600" />
                       <span>
-                        Step 2 Required: Pay SJT Travels Onboarding Fee (
-                        {(driverKyc?.duty_mode || driverOnboardedType) === 'REGULAR' ? 'Daily Trips & Outstation: ₹499' : 'Company Duty Driver: ₹199'}
-                        )
+                        Step 2 Required: Pay SJT Travels Onboarding Fee (Daily Trips &amp; Outstation: ₹499)
                       </span>
                     </div>
                     <p className="text-xs text-slate-600">
@@ -3948,7 +3984,7 @@ export const DriverWebsite: React.FC = () => {
                     <span>
                       {onboardingFeePaying
                         ? 'Opening Razorpay…'
-                        : `Pay ₹${getOnboardingFeeRupees(driverKyc?.duty_mode || driverOnboardedType)} via Razorpay →`}
+                        : 'Pay ₹499 via Razorpay →'}
                     </span>
                   </button>
                 </div>

@@ -6,7 +6,15 @@ const getDriverApiBase = () =>
 
 export function getOnboardingFeeRupees(dutyMode?: string): number {
   const mode = String(dutyMode || '').toUpperCase();
-  return mode === 'REGULAR' || mode === 'DAILY_TRIPS' ? 499 : 199;
+  return mode === 'REGULAR' || mode === 'DAILY_TRIPS' || mode === 'OUTSTATION' ? 499 : 0;
+}
+
+export function isOnboardingPaymentRequired(dutyMode?: string): boolean {
+  return getOnboardingFeeRupees(dutyMode) > 0;
+}
+
+export function preloadRazorpayCheckoutScript(): void {
+  void loadRazorpayCheckoutScript();
 }
 
 function loadRazorpayCheckoutScript(): Promise<boolean> {
@@ -49,11 +57,15 @@ export interface VerifiedOnboardingPayment {
 
 export async function payOnboardingFeeWithRazorpay(params: OnboardingPaymentParams): Promise<VerifiedOnboardingPayment> {
   const apiBase = getDriverApiBase();
+  const rawMode = String(params.dutyMode || '').toUpperCase();
   const normalizedMode =
-    String(params.dutyMode || '').toUpperCase() === 'REGULAR' || String(params.dutyMode || '').toUpperCase() === 'DAILY_TRIPS'
+    rawMode === 'REGULAR' || rawMode === 'DAILY_TRIPS' || rawMode === 'OUTSTATION'
       ? 'REGULAR'
       : 'COMPANY_DUTY';
   const amountRupees = getOnboardingFeeRupees(normalizedMode);
+  if (amountRupees <= 0) {
+    throw new Error('Company Duty drivers onboard 100% FREE — no payment is required.');
+  }
   const amountPaise = amountRupees * 100;
 
   const scriptLoaded = await loadRazorpayCheckoutScript();
