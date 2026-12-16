@@ -59,6 +59,17 @@ export const KNOWN_COORDINATES: Record<string, { lat: number; lng: number }> = {
   'sarjapur': { lat: 12.8601, lng: 77.7865 },
   'bannerghatta road': { lat: 12.8900, lng: 77.5950 },
   'bannerghatta': { lat: 12.8009, lng: 77.5777 },
+  'gottigere': { lat: 12.8559, lng: 77.5886 },
+  'hulimavu': { lat: 12.8772, lng: 77.6004 },
+  'arekere': { lat: 12.8856, lng: 77.5970 },
+  'bilekahalli': { lat: 12.8992, lng: 77.6095 },
+  'begur': { lat: 12.8758, lng: 77.6305 },
+  'konanakunte': { lat: 12.8832, lng: 77.5675 },
+  'yelachenahalli': { lat: 12.8959, lng: 77.5701 },
+  'kumaraswamy layout': { lat: 12.9044, lng: 77.5618 },
+  'subramanyapura': { lat: 12.8981, lng: 77.5425 },
+  'kanakapura road': { lat: 12.8640, lng: 77.5350 },
+  'talaghattapura': { lat: 12.8622, lng: 77.5378 },
   'kengeri': { lat: 12.9081, lng: 77.4862 },
   'rr nagar': { lat: 12.9274, lng: 77.5154 },
   'rajarajeshwari nagar': { lat: 12.9274, lng: 77.5154 },
@@ -69,26 +80,74 @@ export const KNOWN_COORDINATES: Record<string, { lat: number; lng: number }> = {
   'rajajinagar': { lat: 12.9982, lng: 77.5530 },
   'malleshwaram': { lat: 13.0031, lng: 77.5643 },
   'peenya': { lat: 13.0285, lng: 77.5197 },
+  'dasarahalli': { lat: 13.0434, lng: 77.5122 },
+  'jalahalli': { lat: 13.0468, lng: 77.5469 },
   'nagasandra': { lat: 13.0450, lng: 77.5020 },
+  'mathikere': { lat: 13.0334, lng: 77.5579 },
+  'sadashivanagar': { lat: 13.0068, lng: 77.5813 },
   'hebbal': { lat: 13.0358, lng: 77.5970 },
+  'sahakarnagar': { lat: 13.0623, lng: 77.5900 },
+  'jakkur': { lat: 13.0764, lng: 77.6063 },
+  'yelahanka new town': { lat: 13.0956, lng: 77.5799 },
   'yelahanka': { lat: 13.1007, lng: 77.5963 },
+  'vidyaranyapura': { lat: 13.0815, lng: 77.5582 },
   'manyata tech park': { lat: 13.0480, lng: 77.6200 },
   'manyata': { lat: 13.0480, lng: 77.6200 },
+  'nagavara': { lat: 13.0430, lng: 77.6194 },
   'rt nagar': { lat: 13.0247, lng: 77.5948 },
+  'sanjay nagar': { lat: 13.0338, lng: 77.5764 },
   'kalyan nagar': { lat: 13.0280, lng: 77.6392 },
   'kammanahalli': { lat: 13.0159, lng: 77.6378 },
+  'banaswadi': { lat: 13.0104, lng: 77.6482 },
+  'horamavu': { lat: 13.0273, lng: 77.6619 },
+  'hennur': { lat: 13.0389, lng: 77.6425 },
+  'kothanur': { lat: 13.0616, lng: 77.6496 },
+  'thanisandra': { lat: 13.0558, lng: 77.6335 },
+  'ramamurthy nagar': { lat: 13.0163, lng: 77.6785 },
+  'kasturi nagar': { lat: 13.0056, lng: 77.6594 },
   'frazer town': { lat: 12.9972, lng: 77.6133 },
+  'ulsoor': { lat: 12.9817, lng: 77.6286 },
+  'halasuru': { lat: 12.9817, lng: 77.6286 },
   'mg road': { lat: 12.9756, lng: 77.6066 },
   'brigade road': { lat: 12.9720, lng: 77.6070 },
-  'shivajinagar': { lat: 12.9863, lng: 77.6047 },
+  'richmond town': { lat: 12.9660, lng: 77.6010 },
+  'wilson garden': { lat: 12.9482, lng: 77.5973 },
+  'adugodi': { lat: 12.9442, lng: 77.6085 },
+  'madiwala': { lat: 12.9226, lng: 77.6174 },
+  'bommanahalli': { lat: 12.9030, lng: 77.6247 },
+  'bommasandra': { lat: 12.8167, lng: 77.6845 },
+  'chandapura': { lat: 12.8016, lng: 77.7044 },
+  'attibele': { lat: 12.7785, lng: 77.7709 },
+  'anekal': { lat: 12.7111, lng: 77.6956 },
+  'mahadevapura': { lat: 12.9879, lng: 77.6897 },
+  'hoodi': { lat: 12.9922, lng: 77.7159 },
+  'brookefield': { lat: 12.9652, lng: 77.7176 },
+  'kundalahalli': { lat: 12.9628, lng: 77.7151 },
+  'varthur': { lat: 12.9406, lng: 77.7469 },
+  'panathur': { lat: 12.9369, lng: 77.7047 },
+  'kaggadasapura': { lat: 12.9815, lng: 77.6746 },
   'domlur': { lat: 12.9609, lng: 77.6387 },
   'cv raman nagar': { lat: 12.9855, lng: 77.6639 },
+  'devanahalli': { lat: 13.2466, lng: 77.7112 },
+  'bagalur': { lat: 13.1337, lng: 77.6579 },
   'nelamangala': { lat: 13.0968, lng: 77.3910 },
   'hosakote': { lat: 13.0712, lng: 77.7981 },
   'kanakapura': { lat: 12.5463, lng: 77.4206 },
   'ramanagara': { lat: 12.7209, lng: 77.2799 },
   'channapatna': { lat: 12.6518, lng: 77.2089 },
   'nandi hills': { lat: 13.3702, lng: 77.6835 },
+  '560083': { lat: 12.8559, lng: 77.5886 },
+  '560061': { lat: 12.9056, lng: 77.5458 },
+  '560076': { lat: 12.8856, lng: 77.5970 },
+  '560078': { lat: 12.8980, lng: 77.5840 },
+  '560100': { lat: 12.8399, lng: 77.6770 },
+  '560066': { lat: 12.9698, lng: 77.7499 },
+  '560037': { lat: 12.9591, lng: 77.6974 },
+  '560034': { lat: 12.9352, lng: 77.6245 },
+  '560038': { lat: 12.9784, lng: 77.6408 },
+  '560064': { lat: 13.1007, lng: 77.5963 },
+  '560024': { lat: 13.0358, lng: 77.5970 },
+  '560023': { lat: 12.9767, lng: 77.5713 },
   'bengaluru': { lat: 12.9716, lng: 77.5946 },
   'bangalore': { lat: 12.9716, lng: 77.5946 },
 
@@ -368,6 +427,16 @@ export const VERIFIED_HIGHWAY_PAIRS: Record<string, { km: number; durationText: 
   'kengeri_electronic city': { km: 24, durationText: '~45 mins', via: 'via NICE Ring Road' },
   'kengeri_indiranagar': { km: 21, durationText: '~55 mins', via: 'via Mysore Road' },
   'kengeri_yelahanka': { km: 31, durationText: '~1 hr 10 mins', via: 'via Outer Ring Rd' },
+  'gottigere_majestic': { km: 19, durationText: '~50 mins', via: 'via Bannerghatta Rd & Lalbagh' },
+  'gottigere_ksr bengaluru': { km: 19, durationText: '~50 mins', via: 'via Bannerghatta Rd & Lalbagh' },
+  'gottigere_indiranagar': { km: 18, durationText: '~48 mins', via: 'via Outer Ring Rd & Koramangala' },
+  'gottigere_whitefield': { km: 27, durationText: '~1 hr 5 mins', via: 'via NICE Rd & Sarjapur Outer Ring Rd' },
+  'gottigere_electronic city': { km: 15, durationText: '~32 mins', via: 'via NICE Ring Road' },
+  'gottigere_koramangala': { km: 12, durationText: '~30 mins', via: 'via Bannerghatta Rd & Dairy Circle' },
+  'gottigere_kempegowda airport': { km: 49, durationText: '~1 hr 20 mins', via: 'via Bellary Rd & Mekhri Circle' },
+  'gottigere_airport': { km: 49, durationText: '~1 hr 20 mins', via: 'via Bellary Rd & Mekhri Circle' },
+  'hulimavu_majestic': { km: 16, durationText: '~45 mins', via: 'via Bannerghatta Rd & JC Rd' },
+  'hulimavu_ksr bengaluru': { km: 16, durationText: '~45 mins', via: 'via Bannerghatta Rd & JC Rd' },
 
   'jp nagar_yelahanka': { km: 27, durationText: '~1 hr', via: 'via Bellary Road' },
   'jayanagar_yelahanka': { km: 24, durationText: '~55 mins', via: 'via Bellary Road' },
@@ -473,6 +542,13 @@ export const VERIFIED_HIGHWAY_PAIRS: Record<string, { km: number; durationText: 
 
 const GENERIC_CITY_KEYS = new Set(['bangalore', 'bengaluru', 'karnataka', 'city', 'india', 'state']);
 
+export function hasSpecificLocationKey(text: string): boolean {
+  const clean = String(text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!clean) return false;
+  const specificKeys = Object.keys(KNOWN_COORDINATES).filter(k => !GENERIC_CITY_KEYS.has(k));
+  return specificKeys.some(key => clean.includes(key));
+}
+
 export function extractLocationKey(text: string): string | null {
   const clean = String(text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!clean) return null;
@@ -500,9 +576,9 @@ export function calculateHaversineRoadKm(p1: { lat: number; lng: number }, p2: {
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   const airKm = R * c;
 
-  // Road factor based on distance class (higher tortuosity for inter-state & ghat roads)
-  const factor = airKm < 25 ? 1.38 : (airKm < 150 ? 1.25 : (airKm < 500 ? 1.30 : 1.33));
-  return Math.round(airKm * factor);
+  // Road factor calibrated against Google Maps / OSRM driving distances across Bangalore & highways
+  const factor = airKm < 25 ? 1.42 : (airKm < 150 ? 1.26 : (airKm < 500 ? 1.30 : 1.33));
+  return Math.round(airKm * factor * 10) / 10;
 }
 
 // Synchronous high-accuracy calculation matching Ola/Uber
@@ -726,7 +802,7 @@ export async function geocodeLocationIndia(query: string): Promise<{ lat: number
   const clean = String(query || '').trim();
   if (!clean) return null;
   const key = extractLocationKey(clean);
-  if (key && KNOWN_COORDINATES[key]) {
+  if (key && KNOWN_COORDINATES[key] && (hasSpecificLocationKey(clean) || clean.split(/\s+/).length <= 2)) {
     return { ...KNOWN_COORDINATES[key], displayName: key };
   }
 
@@ -778,9 +854,9 @@ export async function calculateRoute(pickup: string, destination: string, tripTy
     return syncResult;
   }
 
-  // Attempt live driving distance calculation via OSRM if coordinates exist locally
-  let c1 = k1 ? KNOWN_COORDINATES[k1] : undefined;
-  let c2 = k2 ? KNOWN_COORDINATES[k2] : undefined;
+  // Attempt live driving distance calculation via OSRM for exact Google Maps / OSRM road KM
+  let c1 = k1 && (hasSpecificLocationKey(pickup) || pickup.trim().split(/\s+/).length <= 2) ? KNOWN_COORDINATES[k1] : undefined;
+  let c2 = k2 && (hasSpecificLocationKey(destination) || destination.trim().split(/\s+/).length <= 2) ? KNOWN_COORDINATES[k2] : undefined;
 
   // If either coordinate is missing from dictionary, geocode dynamically anywhere in India
   if (!c1 || !c2) {
