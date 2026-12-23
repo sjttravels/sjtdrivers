@@ -1026,7 +1026,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     if (apiAuthRejected && !matchedRegistered && !matchedPreset) {
-      throw new Error(apiAuthError || 'Account not found or invalid credentials. New drivers can register via Partner Induction.');
+      throw new Error(apiAuthError || 'Account not found or invalid credentials. New drivers can register via Driver Account Create.');
     }
 
     const fallbackName = matchedRegistered?.name || matchedPreset?.name || (cleanEmail.includes('@') ? cleanEmail.split('@')[0] : `Driver ${phoneDigits.slice(-4) || cleanEmail}`);
@@ -1267,8 +1267,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     triggerNotification({
       type: 'KYC_SUBMITTED',
-      title: 'Partner Induction Submitted',
-      message: `Driver ${kycRecord.driver_name} submitted full Driver & Vehicle Induction forms for Admin verification.`,
+      title: 'Driver Account Created & KYC Submitted',
+      message: `Driver ${kycRecord.driver_name} created a driver account and submitted KYC documents for Admin verification.`,
       target: 'ADMIN',
       meta: { kyc: kycRecord }
     });

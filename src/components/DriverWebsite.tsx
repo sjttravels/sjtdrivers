@@ -377,23 +377,46 @@ export const DriverWebsite: React.FC = () => {
 
   const handleFileUpload = (docKey: string, file: File) => {
     if (!file) return;
-    if (file.size > 8 * 1024 * 1024) {
-      alert('File size exceeds 8 MB limit. Please select a smaller photo or document.');
+    if (file.size > 12 * 1024 * 1024) {
+      alert('File size exceeds 12 MB limit. Please select a smaller photo or document.');
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        const dataUri = reader.result;
+      if (typeof reader.result !== 'string') return;
+      const rawDataUri = reader.result;
+      const saveDoc = (finalUri: string) => {
         setRegDocs(prev => ({
           ...prev,
           [docKey]: {
             file_name: file.name,
-            data: dataUri,
+            data: finalUri,
             status: 'PENDING'
           }
         }));
+      };
+      // Compress large camera photos via Canvas so 12-doc uploads stay fast and never hit payload limits
+      if (file.type.startsWith('image/') && file.size > 120 * 1024) {
+        const img = new window.Image();
+        img.onload = () => {
+          const maxDim = 1100;
+          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            saveDoc(canvas.toDataURL('image/jpeg', 0.72));
+            return;
+          }
+          saveDoc(rawDataUri);
+        };
+        img.onerror = () => saveDoc(rawDataUri);
+        img.src = rawDataUri;
+        return;
       }
+      saveDoc(rawDataUri);
     };
     reader.readAsDataURL(file);
   };
@@ -1950,7 +1973,7 @@ export const DriverWebsite: React.FC = () => {
               }`}
             >
               <Award className="w-3.5 h-3.5 shrink-0" />
-              <span>Partner Induction</span>
+              <span>Driver Account Create</span>
             </button>
             <button
               type="button"
@@ -1968,7 +1991,16 @@ export const DriverWebsite: React.FC = () => {
 
           {/* TAB A: DRIVER LOGIN */}
           {authMode === 'LOGIN' && (
-            <div className="space-y-5 animate-slide-up">
+            <div className="space-y-4 animate-slide-up">
+              <div className="p-3 sjt-glass-subcard rounded-2xl flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-black text-[#0F2A5A]">Driver Login</h2>
+                  <p className="text-[11px] text-slate-600">Sign in with your registered mobile number or email and password</p>
+                </div>
+                <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg shrink-0">
+                  Existing Driver
+                </span>
+              </div>
               {/* Driver Credentials Login Form */}
               <form onSubmit={handleDriverLogin} className="space-y-4">
                 <div>
@@ -2287,30 +2319,30 @@ export const DriverWebsite: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Official Induction Dossier Header */}
+                  {/* Driver Account Create Header */}
                   <div className="p-3.5 sjt-glass-subcard rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 animate-slide-up" style={{ animationDelay: '60ms' }}>
                     <div className="min-w-0">
-                      <div className="text-xs font-black text-[#0F2A5A] flex items-center gap-1.5">
+                      <h2 className="text-sm font-black text-[#0F2A5A] flex items-center gap-1.5">
                         <Award className="w-4 h-4 text-[#ED1735] shrink-0" />
-                        <span>Driver &amp; Vehicle Induction Dossier (JCPenney / SJT Standards)</span>
-                      </div>
+                        <span>Driver Account Create</span>
+                      </h2>
                       <p className="text-[10px] text-slate-600 mt-0.5">
-                        Driver Details + Vehicle Details + Document Validity Dates + 18-Point Physical Safety Checklist
+                        Driver Details + Vehicle Details + Document Uploads + Safety Checklist
                       </p>
                     </div>
                     <span className="text-[10px] font-bold text-amber-800 bg-amber-100/90 border border-amber-300 px-2.5 py-1 rounded-lg shrink-0 self-start sm:self-center">
-                      Official KYC Dossier
+                      Driver KYC Form
                     </span>
                   </div>
 
                   {/* ======================================================== */}
-                  {/* FORM 1: DRIVER INDUCTION FORM (JCPenney / SJT) */}
+                  {/* STEP 1: DRIVER DETAILS & DOCUMENTS */}
                   {/* ======================================================== */}
                   <div className="p-3.5 sm:p-4 sjt-glass-section rounded-2xl space-y-3 animate-slide-up" style={{ animationDelay: '90ms' }}>
                     <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-sky-200/80 pb-2">
                       <div className="text-xs font-black text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
                         <User className="w-4 h-4 text-blue-600 shrink-0" />
-                        <span>FORM 1: DRIVER INDUCTION FORM (JCPenney / SJT)</span>
+                        <span>STEP 1: DRIVER DETAILS &amp; PERSONAL KYC</span>
                       </div>
                       <span className="text-[10px] text-slate-500 font-bold">Personal Details &amp; Statutory Docs</span>
                     </div>
@@ -2664,13 +2696,13 @@ export const DriverWebsite: React.FC = () => {
                   </div>
 
                   {/* ======================================================== */}
-                  {/* FORM 2: VEHICLE INDUCTION FORM (JCPenney / SJT) */}
+                  {/* STEP 2: VEHICLE DETAILS & DOCUMENTS */}
                   {/* ======================================================== */}
                   <div className="p-4 sm:p-5 sjt-glass-section rounded-2xl border-amber-200/80 space-y-3 animate-slide-up" style={{ animationDelay: '150ms' }}>
                     <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-amber-200/80 pb-2">
                       <div className="text-xs font-black text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
                         <Car className="w-4 h-4 text-amber-600" />
-                        <span>FORM 2: VEHICLE INDUCTION FORM (JCPenney / SJT)</span>
+                        <span>STEP 2: VEHICLE DETAILS &amp; DOCUMENTS</span>
                       </div>
                       <span className="text-[10px] text-slate-500 font-bold">Fleet Registration &amp; RTO Validity</span>
                     </div>
@@ -3072,7 +3104,7 @@ export const DriverWebsite: React.FC = () => {
                     <div className="flex items-center justify-between border-b border-purple-200/80 pb-2">
                       <div className="text-xs font-black text-purple-800 uppercase tracking-wider flex items-center gap-1.5">
                         <Users className="w-4 h-4 text-purple-600" />
-                        <span>DUTIES &amp; CORPORATE REFERENCES (JCPenney / SJT)</span>
+                        <span>STEP 3: DUTIES &amp; EMERGENCY REFERENCES</span>
                       </div>
                       <span className="text-[10px] text-slate-500 font-bold">Operations Schedule</span>
                     </div>
@@ -3186,10 +3218,10 @@ export const DriverWebsite: React.FC = () => {
                     <Award className="w-5 h-5" />
                     <span>
                       {regLoading
-                        ? 'Submitting KYC Documents…'
+                        ? 'Creating Driver Account & Saving KYC…'
                         : authDutyChoice === 'REGULAR'
-                          ? 'Submit Complete Induction Dossier & Proceed to ₹499 Fee →'
-                          : 'Submit Complete Induction Dossier (Free Onboarding) →'}
+                          ? 'Driver Account Create & Proceed to ₹499 Fee →'
+                          : 'Driver Account Create (Free Onboarding) →'}
                     </span>
                   </button>
                 </form>
@@ -3394,7 +3426,7 @@ export const DriverWebsite: React.FC = () => {
                 className="w-full py-3 px-4 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-200 text-xs text-blue-700 hover:text-blue-900 font-black transition cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <KeyRound className="w-4 h-4 text-blue-600" />
-                <span>Already Registered? Go to Driver Login</span>
+                <span>Already Registered? Driver Login</span>
               </button>
             ) : (
               <button
@@ -3407,7 +3439,7 @@ export const DriverWebsite: React.FC = () => {
                 className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rose-50 to-sky-50 hover:from-rose-100 hover:to-sky-100 border border-rose-300 text-xs text-rose-700 hover:text-rose-900 font-black transition cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <Award className="w-4 h-4 text-[#ED1735] shrink-0" />
-                <span>Driver Sign In • Partner Induction (Upload Documents)</span>
+                <span>New Driver? Driver Account Create (Upload Documents)</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
             )}
