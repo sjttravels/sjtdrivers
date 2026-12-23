@@ -228,6 +228,8 @@ export const DriverWebsite: React.FC = () => {
 
   // Working Mode chosen during Login / Signup
   const [authDutyChoice, setAuthDutyChoice] = useState<'COMPANY_DUTY' | 'REGULAR'>(driverMode);
+  const [dutyChoicePopupOpen, setDutyChoicePopupOpen] = useState<boolean>(false);
+  const [popupPreviewRole, setPopupPreviewRole] = useState<'COMPANY_DUTY' | 'REGULAR' | null>(null);
 
   // Driver Onboarding Type: 'COMPANY_DUTY' (Corporate Chauffeur) | 'REGULAR' (Daily Trips Only)
   const [driverOnboardedType, setDriverOnboardedType] = useState<'COMPANY_DUTY' | 'REGULAR'>(() => {
@@ -1965,7 +1967,13 @@ export const DriverWebsite: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => { setAuthMode('SIGNUP'); setRegError(''); }}
+              onClick={() => {
+                setAuthMode('SIGNUP');
+                setSubmittedKycResult(null);
+                setRegError('');
+                setPopupPreviewRole(null);
+                setDutyChoicePopupOpen(true);
+              }}
               className={`py-2.5 px-2 rounded-xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer text-center leading-tight ${
                 authMode === 'SIGNUP'
                   ? 'bg-gradient-to-r from-[#ED1735] to-rose-600 text-white shadow-md scale-[1.01]'
@@ -2070,43 +2078,23 @@ export const DriverWebsite: React.FC = () => {
                 /* Step 2: Onboarding Fee Payment (Razorpay Company Account) & Submission Status */
                 (() => {
                   const feeMode = submittedKycResult.duty_mode || authDutyChoice || 'COMPANY_DUTY';
-                  const feeRequired = isOnboardingPaymentRequired(feeMode);
-                  const feeAmount = Number(submittedKycResult.onboarding_fee_amount ?? getOnboardingFeeRupees(feeMode));
-                  const isFeePaid = !feeRequired || Boolean(submittedKycResult.onboarding_fee_paid);
+                  const isDailyMode = ['REGULAR', 'DAILY_TRIPS', 'OUTSTATION'].includes(String(feeMode).toUpperCase());
                   return (
-                    <div className="p-5 sm:p-6 sjt-glass-section rounded-3xl border border-sky-200 text-center space-y-4 animate-slide-up">
-                      <div className={`w-14 h-14 rounded-full mx-auto flex items-center justify-center border shadow-sm ${
-                        isFeePaid
-                          ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
-                          : 'bg-sky-100 text-blue-700 border-sky-300'
-                      }`}>
-                        {isFeePaid ? <CheckCircle className="w-8 h-8" /> : <CreditCard className="w-8 h-8" />}
+                    <div className="p-5 sm:p-6 sjt-glass-section rounded-3xl border border-emerald-200 text-center space-y-4 animate-slide-up">
+                      <div className="w-14 h-14 rounded-full mx-auto flex items-center justify-center border shadow-sm bg-emerald-100 text-emerald-700 border-emerald-300">
+                        <CheckCircle className="w-8 h-8" />
                       </div>
                       <div className="space-y-1">
-                        <span className={`text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full border inline-block ${
-                          isFeePaid
-                            ? 'text-emerald-800 bg-emerald-100 border-emerald-300'
-                            : 'text-amber-800 bg-amber-100 border-amber-300'
-                        }`}>
-                          {!feeRequired
-                            ? 'Free Company Duty Onboarding • KYC Sent for Approval'
-                            : isFeePaid
-                              ? 'Step 2 Completed • KYC Sent for Approval'
-                              : 'Step 2 of 2 • Onboarding Fee Payment Required'}
+                        <span className="text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full border inline-block text-emerald-800 bg-emerald-100 border-emerald-300">
+                          100% Free Onboarding • Account Created &amp; Sent for Approval
                         </span>
                         <h2 className="text-xl font-black text-[#0F2A5A] mt-2">
-                          {!feeRequired
-                            ? 'Company Duty KYC Submitted (Free Onboarding)'
-                            : isFeePaid
-                              ? 'Dossier & Fee Submitted for Admin Approval'
-                              : `Pay SJT Onboarding Fee — ₹${feeAmount}`}
+                          {isDailyMode
+                            ? 'Daily Trip / Outstation Account Created (Free Onboarding)'
+                            : 'Company Duty Account Created (Free Onboarding)'}
                         </h2>
                         <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-                          {!feeRequired
-                            ? 'Company Duty onboarding is 100% free. Your KYC documents have been submitted directly to SJT Central Operations for approval.'
-                            : isFeePaid
-                              ? 'Your KYC documents and Razorpay onboarding fee are verified and queued for SJT Central Operations approval.'
-                              : `Your KYC documents have been uploaded. Complete the ₹${feeAmount} SJT Travels onboarding fee via Razorpay company account to finalize your verification submission.`}
+                          Driver onboarding is 100% free for all drivers (₹0 Fee). Your KYC documents have been submitted directly to SJT Central Operations for quick activation.
                         </p>
                       </div>
 
@@ -2123,12 +2111,12 @@ export const DriverWebsite: React.FC = () => {
                         <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
                           <span className="text-slate-500 font-semibold">Duty Profile:</span>
                           <strong className="text-blue-700 text-right">
-                            {feeRequired ? 'Daily Trips & Outstation Duty (₹499)' : 'Company Duty Driver (Free)'}
+                            {isDailyMode ? 'Daily Trips & Outstation Driver (Free)' : 'Company Duty Driver (Free)'}
                           </strong>
                         </div>
                         <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
                           <span className="text-slate-500 font-semibold">Vehicle Registration:</span>
-                          <strong className="text-amber-700 text-right font-mono">{submittedKycResult.vehicle_reg || 'Company Fleet'}</strong>
+                          <strong className="text-amber-700 text-right font-mono">{submittedKycResult.vehicle_reg || 'Commercial Fleet'}</strong>
                         </div>
                         <div className="flex justify-between gap-2 border-b border-sky-100 pb-1.5 font-sans">
                           <span className="text-slate-500 font-semibold">KYC Documents Status:</span>
@@ -2136,100 +2124,31 @@ export const DriverWebsite: React.FC = () => {
                         </div>
                         <div className="flex justify-between gap-2 pb-0.5 font-sans">
                           <span className="text-slate-500 font-semibold">SJT Onboarding Fee:</span>
-                          {!feeRequired ? (
-                            <span className="text-emerald-700 font-bold text-right">
-                              ✓ FREE (₹0 • No Payment Required)
-                            </span>
-                          ) : isFeePaid ? (
-                            <span className="text-emerald-700 font-bold text-right">
-                              ✓ Paid ₹{feeAmount} ({submittedKycResult.razorpay_payment_id || 'Verified'})
-                            </span>
-                          ) : (
-                            <span className="text-amber-800 font-bold bg-amber-100 px-2 py-0.5 rounded border border-amber-300">
-                              ⏳ ₹{feeAmount} PAYMENT PENDING
-                            </span>
-                          )}
+                          <span className="text-emerald-700 font-bold text-right">
+                            ✓ FREE (₹0 • No Payment Required)
+                          </span>
                         </div>
                       </div>
 
-                      {feeRequired && !isFeePaid ? (
-                        <div className="p-4 bg-gradient-to-br from-sky-50/90 to-indigo-50/90 border-2 border-blue-300 rounded-2xl text-left space-y-3 shadow-sm">
-                          <div className="flex items-center justify-between gap-2">
-                            <div>
-                              <div className="text-xs font-black text-[#0F2A5A] flex items-center gap-1.5">
-                                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                                <span>Pay to SJT Travels Company Account</span>
-                              </div>
-                              <p className="text-[11px] text-slate-600 mt-0.5">
-                                Secured by Razorpay Standard Checkout (UPI, Cards, NetBanking)
-                              </p>
-                            </div>
-                            <span className="text-lg font-black font-mono text-blue-700 shrink-0">₹{feeAmount}</span>
-                          </div>
-
-                          {onboardingFeeError && (
-                            <div className="p-2.5 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-center gap-2">
-                              <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
-                              <span>{onboardingFeeError}</span>
-                            </div>
-                          )}
-
-                          <button
-                            type="button"
-                            disabled={onboardingFeePaying}
-                            onClick={() =>
-                              handlePayOnboardingFee({
-                                kycId: submittedKycResult.application_id,
-                                driverId: submittedKycResult.driver_id,
-                                driverName: submittedKycResult.driver_name,
-                                driverPhone: submittedKycResult.phone,
-                                driverEmail: submittedKycResult.email,
-                                dutyMode: feeMode
-                              })
-                            }
-                            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-60 text-white font-black text-sm shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-2"
-                          >
-                            <CreditCard className="w-4 h-4" />
-                            <span>
-                              {onboardingFeePaying
-                                ? 'Opening Razorpay Checkout…'
-                                : `Pay ₹${feeAmount} SJT Onboarding Fee via Razorpay →`}
-                            </span>
-                          </button>
+                      <div className="p-3.5 bg-emerald-50/90 border border-emerald-300 rounded-2xl text-left text-xs text-emerald-900 space-y-1">
+                        <div className="font-black text-emerald-800 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span>Free Driver Onboarding Confirmed! Next: Admin KYC Approval</span>
                         </div>
-                      ) : (
-                        <div className="p-3.5 bg-emerald-50/90 border border-emerald-300 rounded-2xl text-left text-xs text-emerald-900 space-y-1">
-                          <div className="font-black text-emerald-800 flex items-center gap-1.5">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                            <span>
-                              {!feeRequired
-                                ? 'Free Company Duty Application Submitted! Next: Admin KYC Approval'
-                                : 'Payment Verified! Next: Admin KYC Approval'}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-700 leading-relaxed">
-                            {!feeRequired
-                              ? 'Your Company Duty KYC dossier is in the Admin approval queue (no payment needed). Once approved, your shift dashboard unlocks automatically.'
-                              : (
-                                <>
-                                  Your ₹{feeAmount} onboarding fee (Payment ID: <span className="font-mono font-bold text-emerald-700">{submittedKycResult.razorpay_payment_id}</span>) is verified. Admin will review and activate your login right away.
-                                </>
-                              )}
-                          </p>
-                        </div>
-                      )}
+                        <p className="text-[11px] text-slate-700 leading-relaxed">
+                          Your driver account and KYC documents are in the SJT Operations approval queue (no onboarding fee needed). Once approved, your dispatch &amp; shift console unlocks automatically.
+                        </p>
+                      </div>
 
                       <div className="flex flex-col sm:flex-row gap-2 pt-2">
-                        {isFeePaid && (
-                          <button
-                            type="button"
-                            onClick={() => setShowAuthGate(false)}
-                            className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
-                          >
-                            <ArrowRight className="w-3.5 h-3.5" />
-                            <span>Enter Driver Audit Portal</span>
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => setShowAuthGate(false)}
+                          className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <ArrowRight className="w-3.5 h-3.5" />
+                          <span>Enter Driver Audit Portal</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => {
@@ -2258,65 +2177,99 @@ export const DriverWebsite: React.FC = () => {
               ) : (
                 /* Complete Driver & Vehicle Induction Form (Frosted Light Glass UI) */
                 <form onSubmit={handleDriverSignup} className="space-y-4">
-                  {/* DUTY PROFILE SELECTOR — SHOWN ONLY DURING PARTNER INDUCTION */}
+                  {/* DUTY PROFILE SELECTOR — 100% FREE ONBOARDING FOR ALL DRIVERS */}
                   <div className="sjt-glass-section p-3.5 sm:p-4 rounded-2xl space-y-2.5 animate-slide-up">
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-black uppercase tracking-wider text-[#0F2A5A]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-black uppercase tracking-wider text-[#0F2A5A]">
                       <span className="flex items-center gap-1.5 text-blue-700">
                         <Sliders className="w-3.5 h-3.5 shrink-0" />
                         <span>Select Working Duty Profile:</span>
                       </span>
-                      <span className="text-[10px] text-slate-500 lowercase">during onboarding</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPopupPreviewRole(null);
+                          setDutyChoicePopupOpen(true);
+                        }}
+                        className="text-[10px] font-black text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg cursor-pointer transition normal-case"
+                      >
+                        Quick Duty Selector Popup
+                      </button>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <button
                         type="button"
                         onClick={() => setAuthDutyChoice('COMPANY_DUTY')}
-                        className={`p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                        className={`p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                           authDutyChoice === 'COMPANY_DUTY'
                             ? 'bg-gradient-to-br from-blue-600 to-sky-600 border-blue-700 text-white shadow-lg shadow-blue-500/25 ring-2 ring-blue-300 scale-[1.01]'
                             : 'sjt-glass-subcard text-slate-600 hover:text-[#0F2A5A]'
                         }`}
                       >
-                        <div className="flex items-center justify-between text-xs font-black">
-                          <span className={`flex items-center gap-1.5 ${authDutyChoice === 'COMPANY_DUTY' ? 'text-white' : 'text-blue-700'}`}>
-                            <Building2 className="w-4 h-4 shrink-0" />
-                            <span>Company Duty</span>
-                          </span>
-                          {authDutyChoice === 'COMPANY_DUTY' && <Check className="w-4 h-4 text-white shrink-0" />}
+                        <div>
+                          <div className="flex items-center justify-between text-xs font-black">
+                            <span className={`flex items-center gap-1.5 ${authDutyChoice === 'COMPANY_DUTY' ? 'text-white' : 'text-blue-700'}`}>
+                              <Building2 className="w-4 h-4 shrink-0" />
+                              <span>Company Duty</span>
+                            </span>
+                            {authDutyChoice === 'COMPANY_DUTY' && <Check className="w-4 h-4 text-white shrink-0" />}
+                          </div>
+                          <p className={`text-[11px] mt-1.5 leading-snug ${authDutyChoice === 'COMPANY_DUTY' ? 'text-sky-100' : 'text-slate-600'}`}>
+                            Corporate staff shifts, daily route &amp; KM odometer logging (Shift 1 to 10+)
+                          </p>
                         </div>
-                        <p className={`text-[11px] mt-1.5 leading-snug ${authDutyChoice === 'COMPANY_DUTY' ? 'text-sky-100' : 'text-slate-600'}`}>
-                          Corporate staff shifts, daily route &amp; KM odometer logging (Shift 1 to 10+)
-                        </p>
-                        <div className={`mt-2 inline-block px-2 py-0.5 rounded-md text-[10px] font-black ${authDutyChoice === 'COMPANY_DUTY' ? 'bg-emerald-500/30 text-white border border-white/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}`}>
+                        <div className={`mt-2.5 inline-block self-start px-2.5 py-0.5 rounded-md text-[10px] font-black ${authDutyChoice === 'COMPANY_DUTY' ? 'bg-emerald-500/30 text-white border border-white/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}`}>
                           ✓ FREE Onboarding (₹0 Fee)
                         </div>
                       </button>
 
                       <button
                         type="button"
-                        onClick={() => { setAuthDutyChoice('REGULAR'); preloadRazorpayCheckoutScript(); }}
-                        className={`p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                        onClick={() => {
+                          setAuthDutyChoice('REGULAR');
+                          setPopupPreviewRole('REGULAR');
+                          setDutyChoicePopupOpen(true);
+                        }}
+                        className={`p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                           authDutyChoice === 'REGULAR'
                             ? 'bg-gradient-to-br from-emerald-600 to-teal-600 border-emerald-700 text-white shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-300 scale-[1.01]'
                             : 'sjt-glass-subcard text-slate-600 hover:text-[#0F2A5A]'
                         }`}
                       >
-                        <div className="flex items-center justify-between text-xs font-black">
-                          <span className={`flex items-center gap-1.5 ${authDutyChoice === 'REGULAR' ? 'text-white' : 'text-emerald-700'}`}>
-                            <Car className="w-4 h-4 shrink-0" />
-                            <span>Daily Trips / Outstation</span>
-                          </span>
-                          {authDutyChoice === 'REGULAR' && <Check className="w-4 h-4 text-white shrink-0" />}
+                        <div>
+                          <div className="flex items-center justify-between text-xs font-black">
+                            <span className={`flex items-center gap-1.5 ${authDutyChoice === 'REGULAR' ? 'text-white' : 'text-emerald-700'}`}>
+                              <Car className="w-4 h-4 shrink-0" />
+                              <span>Daily Trips / Outstation</span>
+                            </span>
+                            {authDutyChoice === 'REGULAR' && <Check className="w-4 h-4 text-white shrink-0" />}
+                          </div>
+                          <p className={`text-[11px] mt-1.5 leading-relaxed font-semibold ${authDutyChoice === 'REGULAR' ? 'text-emerald-50' : 'text-emerald-700'}`}>
+                            Local Trips • Outstation • Airport • Tourists • Packages • RAC
+                          </p>
                         </div>
-                        <p className={`text-[11px] mt-1.5 leading-relaxed font-semibold ${authDutyChoice === 'REGULAR' ? 'text-emerald-50' : 'text-emerald-700'}`}>
-                          Local Trips • Outstation • Airport • Tourists • Packages • RAC
-                        </p>
-                        <div className={`mt-2 inline-block px-2 py-0.5 rounded-md text-[10px] font-black ${authDutyChoice === 'REGULAR' ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}`}>
-                          Onboarding Fee: ₹499 (One-Time)
+                        <div className={`mt-2.5 inline-block self-start px-2.5 py-0.5 rounded-md text-[10px] font-black ${authDutyChoice === 'REGULAR' ? 'bg-white/25 text-white border border-white/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}`}>
+                          ✓ FREE Onboarding (₹0 Fee)
                         </div>
                       </button>
                     </div>
+
+                    {authDutyChoice === 'REGULAR' && (
+                      <div className="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-[11px] text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="space-y-0.5">
+                          <div className="font-black text-emerald-800 flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span>Daily Trips / Outstation Account Create Details Selected (Free • ₹0)</span>
+                          </div>
+                          <p className="text-[10px] text-emerald-800/90">
+                            Includes Local, City Ride, Airport &amp; Outstation live dispatch popups, OTP verification &amp; direct customer payouts.
+                          </p>
+                        </div>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white shrink-0 self-start sm:self-center">
+                          Daily / Outstation
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Driver Account Create Header */}
@@ -3112,25 +3065,25 @@ export const DriverWebsite: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       <div>
                         <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                          No. of Duties Doing Per Day
+                          {authDutyChoice === 'REGULAR' ? 'Daily Trip Availability (Local / Outstation)' : 'No. of Duties Doing Per Day'}
                         </label>
                         <input
                           type="text"
                           value={regDutiesPerDay}
                           onChange={e => setRegDutiesPerDay(e.target.value)}
-                          placeholder="e.g. 1 Shift, 2 Shifts, or General Shift"
+                          placeholder={authDutyChoice === 'REGULAR' ? 'e.g. Local City, Outstation & Airport Transfers' : 'e.g. 1 Shift, 2 Shifts, or General Shift'}
                           className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
                       <div>
                         <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                          Companies Serving For
+                          {authDutyChoice === 'REGULAR' ? 'Preferred Routes / Cities Covered' : 'Companies Serving For'}
                         </label>
                         <input
                           type="text"
                           value={regCompaniesServing}
                           onChange={e => setRegCompaniesServing(e.target.value)}
-                          placeholder="e.g. Corporate Client / Tech Park / SJT Fleet"
+                          placeholder={authDutyChoice === 'REGULAR' ? 'e.g. Bengaluru, Airport, Mysore, Ooty, Coorg' : 'e.g. Corporate Client / Tech Park / SJT Fleet'}
                           className="w-full px-3 py-2 sjt-glass-input rounded-xl text-xs font-bold"
                         />
                       </div>
@@ -3220,8 +3173,8 @@ export const DriverWebsite: React.FC = () => {
                       {regLoading
                         ? 'Creating Driver Account & Saving KYC…'
                         : authDutyChoice === 'REGULAR'
-                          ? 'Driver Account Create & Proceed to ₹499 Fee →'
-                          : 'Driver Account Create (Free Onboarding) →'}
+                          ? 'Create Daily Trip / Outstation Account (Free Onboarding) →'
+                          : 'Create Company Duty Account (Free Onboarding) →'}
                     </span>
                   </button>
                 </form>
@@ -3336,61 +3289,15 @@ export const DriverWebsite: React.FC = () => {
 
                   {statusLookupResult.kyc_status === 'PENDING' && (
                     <div className="space-y-2.5">
-                      {!isOnboardingPaymentRequired(statusLookupResult.duty_mode) ? (
-                        <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-[11px] flex items-center justify-between">
-                          <span className="font-bold">
-                            ✓ Company Duty Onboarding: FREE (₹0 • No Fee Required)
-                          </span>
-                          <span className="font-mono text-[10px] text-emerald-700">Free Induction</span>
-                        </div>
-                      ) : !statusLookupResult.onboarding_fee_paid ? (
-                        <div className="p-3.5 bg-blue-50 border-2 border-blue-300 rounded-xl text-[#0F2A5A] text-[11px] space-y-2">
-                          <div className="font-black text-blue-900 flex items-center justify-between">
-                            <span>💳 Step 2 Pending: SJT Onboarding Fee Required</span>
-                            <span className="font-mono text-sm text-blue-700">₹499</span>
-                          </div>
-                          <p className="text-slate-600">
-                            Your documents are submitted. Complete your one-time ₹499 SJT Travels onboarding fee (Daily Trips / Outstation Duty) via Razorpay to prioritize admin activation.
-                          </p>
-                          {onboardingFeeError && (
-                            <div className="p-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px]">
-                              {onboardingFeeError}
-                            </div>
-                          )}
-                          <button
-                            type="button"
-                            disabled={onboardingFeePaying}
-                            onClick={() =>
-                              handlePayOnboardingFee({
-                                kycId: statusLookupResult.id,
-                                driverId: statusLookupResult.driver_id,
-                                driverName: statusLookupResult.driver_name,
-                                driverPhone: statusLookupResult.driver_phone,
-                                driverEmail: statusLookupResult.driver_email,
-                                dutyMode: statusLookupResult.duty_mode || 'REGULAR'
-                              })
-                            }
-                            className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
-                          >
-                            <CreditCard className="w-3.5 h-3.5" />
-                            <span>
-                              {onboardingFeePaying
-                                ? 'Opening Razorpay…'
-                                : 'Pay ₹499 Onboarding Fee via Razorpay'}
-                            </span>
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-[11px] flex items-center justify-between">
-                          <span className="font-bold">
-                            ✓ Onboarding Fee Paid (₹{Number(statusLookupResult.onboarding_fee_amount || 499)})
-                          </span>
-                          <span className="font-mono text-[10px] text-emerald-700">{statusLookupResult.razorpay_payment_id || 'Razorpay Verified'}</span>
-                        </div>
-                      )}
+                      <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-[11px] flex items-center justify-between gap-2">
+                        <span className="font-bold">
+                          ✓ {statusLookupResult.duty_mode === 'REGULAR' ? 'Daily Trips / Outstation' : 'Company Duty'} Onboarding: FREE (₹0 • No Fee Required)
+                        </span>
+                        <span className="font-mono text-[10px] text-emerald-700 shrink-0">Free Onboarding</span>
+                      </div>
                       <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-[11px] space-y-1">
                         <div className="font-bold text-amber-800">⏳ Verification In Progress</div>
-                        <div>Your documents and vehicle induction application are currently under review by SJT Operations Admin. Once approved, you can log in directly using your mobile number and password.</div>
+                        <div>Your documents and vehicle onboarding application are currently under review by SJT Operations Admin. Once approved, you can log in directly using your mobile number and password.</div>
                       </div>
                     </div>
                   )}
@@ -3433,7 +3340,10 @@ export const DriverWebsite: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setAuthMode('SIGNUP');
+                  setSubmittedKycResult(null);
                   setRegError('');
+                  setPopupPreviewRole(null);
+                  setDutyChoicePopupOpen(true);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rose-50 to-sky-50 hover:from-rose-100 hover:to-sky-100 border border-rose-300 text-xs text-rose-700 hover:text-rose-900 font-black transition cursor-pointer inline-flex items-center justify-center gap-2"
@@ -3446,6 +3356,168 @@ export const DriverWebsite: React.FC = () => {
           </div>
 
         </div>
+
+        {/* Interactive Duty Profile Selection Popup (Company Duty vs Daily Trip / Outstation) */}
+        {dutyChoicePopupOpen && (
+          <div className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fade-in">
+            <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-sky-200 p-4 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto animate-sjt-entry">
+              <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block mb-1.5">
+                    100% Free Driver Onboarding (₹0 Fee)
+                  </span>
+                  <h3 className="text-base sm:text-lg font-black text-[#0F2A5A] leading-snug">
+                    {popupPreviewRole === 'REGULAR'
+                      ? 'Create Daily Trip / Outstation Account'
+                      : popupPreviewRole === 'COMPANY_DUTY'
+                        ? 'Create Company Duty Driver Account'
+                        : 'Are you a Company Duty or Daily Trip / Outstation Driver?'}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    {popupPreviewRole
+                      ? 'Review your account details below and click Continue to fill out your KYC form'
+                      : 'Choose your working role to open the tailored Driver Account Create form'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDutyChoicePopupOpen(false);
+                    setPopupPreviewRole(null);
+                  }}
+                  aria-label="Close popup"
+                  className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {popupPreviewRole === null ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setPopupPreviewRole('COMPANY_DUTY')}
+                    className="p-4 rounded-2xl border-2 border-blue-200 hover:border-blue-500 bg-gradient-to-br from-blue-50/90 to-sky-50 text-left space-y-2 transition cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                          <Building2 className="w-5 h-5" />
+                        </span>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                          FREE • ₹0
+                        </span>
+                      </div>
+                      <div className="text-sm font-black text-[#0F2A5A]">Company Duty Driver</div>
+                      <p className="text-[11px] text-slate-600 leading-relaxed">
+                        Corporate staff shifts (Shift 1–10+), company pickup/drop, Trip ID &amp; daily KM odometer logs.
+                      </p>
+                    </div>
+                    <div className="text-xs font-black text-blue-700 flex items-center gap-1 pt-1">
+                      <span>Select Company Duty</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPopupPreviewRole('REGULAR')}
+                    className="p-4 rounded-2xl border-2 border-emerald-200 hover:border-emerald-500 bg-gradient-to-br from-emerald-50/90 to-teal-50 text-left space-y-2 transition cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                          <Car className="w-5 h-5" />
+                        </span>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                          FREE • ₹0
+                        </span>
+                      </div>
+                      <div className="text-sm font-black text-[#0F2A5A]">Daily Trip / Outstation</div>
+                      <p className="text-[11px] text-slate-600 leading-relaxed">
+                        Local City Rides, Outstation One-Way / Round Trips, Airport Transfers, Tourists &amp; Packages.
+                      </p>
+                    </div>
+                    <div className="text-xs font-black text-emerald-700 flex items-center gap-1 pt-1">
+                      <span>Select Daily Trip / Outstation</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-3.5">
+                  <div className={`p-4 rounded-2xl border ${
+                    popupPreviewRole === 'REGULAR'
+                      ? 'bg-emerald-50/80 border-emerald-200'
+                      : 'bg-blue-50/80 border-blue-200'
+                  } space-y-2.5 text-xs`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-black text-[#0F2A5A] text-sm">
+                        {popupPreviewRole === 'REGULAR'
+                          ? 'Daily Trip / Outstation Account Details'
+                          : 'Company Duty Account Details'}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[10px]">
+                        ₹0 Free Onboarding
+                      </span>
+                    </div>
+                    <ul className="space-y-1.5 text-[11px] text-slate-700">
+                      {popupPreviewRole === 'REGULAR' ? (
+                        <>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /><span>Receive live City Ride, Local Hourly (2h–12h), Airport &amp; Outstation trip popups</span></li>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /><span>100% Free Driver Account Creation (No ₹499 onboarding fee required)</span></li>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /><span>Includes Google Maps doorstep navigation, OTP trip start &amp; instant payouts</span></li>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /><span>What you need next: Driver details, DL, Aadhaar/PAN, vehicle RC &amp; photos</span></li>
+                        </>
+                      ) : (
+                        <>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" /><span>Log corporate company shifts (Shift 1 to 10+), company name &amp; Trip ID</span></li>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" /><span>100% Free Driver Account Creation (No payment required)</span></li>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" /><span>Includes automatic next-shift switching, monthly duty totals &amp; fuel/salary ledger</span></li>
+                          <li className="flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" /><span>What you need next: Driver details, DL, Aadhaar/PAN, vehicle RC &amp; photos</span></li>
+                        </>
+                      )}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPopupPreviewRole(null)}
+                      className="sm:w-auto px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer transition text-center"
+                    >
+                      ← Switch Driver Type
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthDutyChoice(popupPreviewRole);
+                        if (popupPreviewRole === 'REGULAR' && !regDutiesPerDay.trim()) {
+                          setRegDutiesPerDay('Daily Trips, Outstation & Airport');
+                        } else if (popupPreviewRole === 'COMPANY_DUTY' && regDutiesPerDay === 'Daily Trips, Outstation & Airport') {
+                          setRegDutiesPerDay('');
+                        }
+                        setDutyChoicePopupOpen(false);
+                        setPopupPreviewRole(null);
+                      }}
+                      className={`flex-1 py-3 px-4 rounded-xl text-white font-black text-xs shadow-lg cursor-pointer transition flex items-center justify-center gap-1.5 ${
+                        popupPreviewRole === 'REGULAR'
+                          ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500'
+                          : 'bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500'
+                      }`}
+                    >
+                      <span>
+                        {popupPreviewRole === 'REGULAR'
+                          ? 'Continue to Daily Trip / Outstation Account Create →'
+                          : 'Continue to Company Duty Account Create →'}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -3964,63 +4036,12 @@ export const DriverWebsite: React.FC = () => {
                     <span>UNDER REVIEW</span>
                   </div>
                   <div className="text-[10px] font-sans mt-1.5">
-                    {!isOnboardingPaymentRequired(driverKyc?.duty_mode || driverOnboardedType) ? (
-                      <span className="text-emerald-700 font-bold">
-                        ✓ Company Duty Onboarding: FREE (₹0 Fee)
-                      </span>
-                    ) : driverKyc?.onboarding_fee_paid ? (
-                      <span className="text-emerald-700 font-bold">
-                        ✓ Onboarding Fee Paid: ₹{Number(driverKyc?.onboarding_fee_amount || 499)} ({driverKyc?.razorpay_payment_id || 'Razorpay'})
-                      </span>
-                    ) : (
-                      <span className="text-rose-700 font-bold">
-                        ⏳ Onboarding Fee Pending: ₹499
-                      </span>
-                    )}
+                    <span className="text-emerald-700 font-bold">
+                      ✓ Free Driver Onboarding (₹0 Fee • Approved via Admin KYC)
+                    </span>
                   </div>
                 </div>
               </div>
-
-              {isOnboardingPaymentRequired(driverKyc?.duty_mode || driverOnboardedType) && !driverKyc?.onboarding_fee_paid && (
-                <div className="mb-6 p-4 rounded-2xl border-2 border-blue-300 bg-gradient-to-r from-blue-50 via-sky-50 to-indigo-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="text-xs font-black text-blue-950 uppercase tracking-wider flex items-center gap-1.5">
-                      <CreditCard className="w-4 h-4 text-blue-600" />
-                      <span>
-                        Step 2 Required: Pay SJT Travels Onboarding Fee (Daily Trips &amp; Outstation: ₹499)
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600">
-                      Pay securely to SJT Tours &amp; Travels Razorpay Company Account to complete your driver onboarding verification.
-                    </p>
-                    {onboardingFeeError && (
-                      <p className="text-xs font-bold text-red-700">{onboardingFeeError}</p>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    disabled={onboardingFeePaying}
-                    onClick={() =>
-                      handlePayOnboardingFee({
-                        kycId: driverKyc?.id,
-                        driverId: driverKyc?.driver_id || currentUser?.id,
-                        driverName,
-                        driverPhone,
-                        driverEmail: currentUser?.email || driverKyc?.driver_email,
-                        dutyMode: driverKyc?.duty_mode || driverOnboardedType
-                      })
-                    }
-                    className="px-5 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
-                  >
-                    <CreditCard className="w-4 h-4" />
-                    <span>
-                      {onboardingFeePaying
-                        ? 'Opening Razorpay…'
-                        : 'Pay ₹499 via Razorpay →'}
-                    </span>
-                  </button>
-                </div>
-              )}
 
               {/* Submitted Documents Dossier with Live Preview */}
               <div className="space-y-3 pt-2 border-t border-sky-200">

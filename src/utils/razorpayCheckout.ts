@@ -4,13 +4,12 @@ const getDriverApiBase = () =>
     ? 'http://127.0.0.1:5000'
     : '');
 
-export function getOnboardingFeeRupees(dutyMode?: string): number {
-  const mode = String(dutyMode || '').toUpperCase();
-  return mode === 'REGULAR' || mode === 'DAILY_TRIPS' || mode === 'OUTSTATION' ? 499 : 0;
+export function getOnboardingFeeRupees(_dutyMode?: string): number {
+  return 0;
 }
 
-export function isOnboardingPaymentRequired(dutyMode?: string): boolean {
-  return getOnboardingFeeRupees(dutyMode) > 0;
+export function isOnboardingPaymentRequired(_dutyMode?: string): boolean {
+  return false;
 }
 
 export function preloadRazorpayCheckoutScript(): void {

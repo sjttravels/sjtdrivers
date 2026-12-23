@@ -1235,9 +1235,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       },
       kyc_status: 'PENDING',
       duty_mode: formData.duty_mode,
-      onboarding_fee_paid: !['REGULAR', 'DAILY_TRIPS', 'OUTSTATION'].includes(String(formData.duty_mode || '').toUpperCase()),
-      onboarding_fee_status: ['REGULAR', 'DAILY_TRIPS', 'OUTSTATION'].includes(String(formData.duty_mode || '').toUpperCase()) ? 'PENDING' : 'FREE',
-      onboarding_fee_amount: ['REGULAR', 'DAILY_TRIPS', 'OUTSTATION'].includes(String(formData.duty_mode || '').toUpperCase()) ? 499 : 0,
+      onboarding_fee_paid: true,
+      onboarding_fee_status: 'FREE',
+      onboarding_fee_amount: 0,
       submitted_at: new Date().toLocaleString('en-IN'),
       documents: formData.documents || {},
       face_document: formData.face_document || undefined

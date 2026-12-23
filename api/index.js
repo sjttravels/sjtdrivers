@@ -148,9 +148,6 @@ function normalizeKycRecord(row) {
   const docs = (row.documents && typeof row.documents === 'object') ? row.documents : {};
   const faceDoc = row.face_document || docs.passport_photo || null;
   const dutyMode = row.duty_mode || vd.duty_mode || 'COMPANY_DUTY';
-  const isPaidMode = ['REGULAR', 'DAILY_TRIPS', 'OUTSTATION'].includes(String(dutyMode).toUpperCase());
-  const defaultFee = isPaidMode ? 499 : 0;
-  const feePaid = !isPaidMode || Boolean(vd.onboarding_fee_paid || row.onboarding_fee_paid);
   return {
     ...vd,
     ...row,
@@ -164,10 +161,10 @@ function normalizeKycRecord(row) {
     duty_mode: dutyMode,
     vehicle_model: row.vehicle_model || vd.vehicle_model || vd.make_model || '',
     seating_capacity: row.seating_capacity || vd.seating_capacity || vd.seats || '',
-    onboarding_fee_required: isPaidMode,
-    onboarding_fee_paid: feePaid,
-    onboarding_fee_status: !isPaidMode ? 'FREE' : (feePaid ? 'PAID' : (vd.onboarding_fee_status || 'PENDING')),
-    onboarding_fee_amount: isPaidMode ? Number(vd.onboarding_fee_amount || row.onboarding_fee_amount || defaultFee) : 0,
+    onboarding_fee_required: false,
+    onboarding_fee_paid: true,
+    onboarding_fee_status: 'FREE',
+    onboarding_fee_amount: 0,
     razorpay_order_id: vd.razorpay_order_id || row.razorpay_order_id || null,
     razorpay_payment_id: vd.razorpay_payment_id || row.razorpay_payment_id || null,
     onboarding_fee_paid_at: vd.onboarding_fee_paid_at || row.onboarding_fee_paid_at || null
@@ -1871,7 +1868,6 @@ export default async function handler(req, res) {
         const preserveApproved = Boolean(existingRow?.kyc_status === 'APPROVED' && (validTokenDriver || tokenUser?.role === 'ADMIN'));
         const nextStatus = preserveApproved ? 'APPROVED' : 'PENDING';
         const effectiveDutyMode = dutyMode || oldVd.duty_mode || 'COMPANY_DUTY';
-        const isPaidOnboarding = ['REGULAR', 'DAILY_TRIPS', 'OUTSTATION'].includes(String(effectiveDutyMode).toUpperCase());
         const vehicleDetailsObj = {
           ...oldVd,
           ...(body.vehicle_details || {}),
@@ -1882,7 +1878,9 @@ export default async function handler(req, res) {
           ...(body.dob ? { dob: body.dob } : {}),
           ...(body.education ? { education: body.education } : {}),
           duty_mode: effectiveDutyMode,
-          ...(isPaidOnboarding ? {} : { onboarding_fee_paid: true, onboarding_fee_status: 'FREE', onboarding_fee_amount: 0 })
+          onboarding_fee_paid: true,
+          onboarding_fee_status: 'FREE',
+          onboarding_fee_amount: 0
         };
         const vehicleDetails = JSON.stringify(vehicleDetailsObj);
         const documentsJson = JSON.stringify(mergedDocs);
@@ -2154,15 +2152,10 @@ export default async function handler(req, res) {
         const body = await parseBody(req);
         const purpose = String(body.purpose || '').toUpperCase();
         const dutyMode = body.duty_mode ? String(body.duty_mode).toUpperCase() : '';
-        const isPaidOnboardingMode = ['REGULAR', 'DAILY_TRIPS', 'OUTSTATION'].includes(dutyMode);
-        if (purpose === 'DRIVER_ONBOARDING' && !isPaidOnboardingMode) {
-          return res.status(400).json({ error: 'Company Duty driver onboarding is FREE — no Razorpay payment is required.' });
+        if (purpose === 'DRIVER_ONBOARDING') {
+          return res.status(400).json({ error: 'Driver onboarding is 100% FREE for all drivers — no Razorpay payment is required.' });
         }
-        const modeAmountPaise = isPaidOnboardingMode ? 49900 : 0;
         let amountPaise = body.amount !== undefined && body.amount !== null ? Math.round(Number(body.amount)) : 0;
-        if ((!amountPaise && (purpose === 'DRIVER_ONBOARDING' || dutyMode)) || (purpose === 'DRIVER_ONBOARDING' && dutyMode)) {
-          amountPaise = modeAmountPaise;
-        }
         if (!Number.isFinite(amountPaise) || amountPaise < 100) {
           return res.status(400).json({ error: 'Invalid order amount. Minimum amount is 100 paise (INR 1).' });
         }
